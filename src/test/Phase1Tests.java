@@ -477,7 +477,7 @@ public final class Phase1Tests {
 				made = Task.addTask(Task.TEXT, "hello");
 				made2 = Task.addTask(Task.STATUS, Status.HEALTHY, "x", p);
 				Task.addSwapInTask(p, false);
-				Task.addSwapOutTask(p, false);
+				Task.addSwapOutTask(p, null, false);
 				Task.insertTask(new Task(Task.TEXT, "y"), 0);
 				Task.setTask(0, new Task(Task.TEXT, "z"));
 				got = Task.getTask(0);

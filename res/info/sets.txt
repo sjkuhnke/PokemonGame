@@ -1053,3 +1053,371 @@ Ability: Pixilate
 - Hyper Voice
 - Dark Pulse/Power Gem
 - U-Turn
+
+Malamar @ Sitrus Berry/Leftovers/Tanga Berry
+Jolly Nature
+Ability: Brainwash
+- Knock Off
+- Superpower
+- Psychic Fangs/Rest/Stored Power
+- Meteor Assault
+
+Malamar @ Sitrus Berry/Tanga Berry
+Timid Nature
+Ability: Brainwash
+- Psycho Boost
+- Dark Pulse
+- Close Combat
+- Thunderbolt/Spotlight Ray
+
+Malamar @ Tanga Berry/Heavy-Duty Boots/Red Card
+Brave/Relaxed Nature
+Ability: Illumination
+- Stealth Rock/Field Flip/Trick Room
+- Knock Off
+- Take Over/Parting Shot
+- Arcane Spell/Psychic Fangs
+
+Malamar @ Focus Sash
+Impish Nature
+Ability: Brainwash/Illumination
+- U-Turn
+- Stealth Rock/Trick Room/Gravity
+- Unseen Strangle/Knock Off
+- Hypnosis
+
+Barkflare @ Sitrus Berry/Heavy-Duty Boots
+Impish/Adamant/Jolly Nature
+Ability: Intimidate
+- U-Turn
+- Will-O-Wisp/Morning Sun
+- Extreme Speed
+- Flare Blitz
+
+Barkflare @ Life Orb/Shell Bell
+Jolly Nature
+Ability: Reckless
+- Flare Blitz
+- Double-Edge
+- Volt Tackle
+- Light Speed/U-Turn/Agility
+
+Barkflare @ Choice Band
+Jolly Nature
+Ability: Reckless
+- Flare Blitz
+- Double-Edge/Extreme Speed
+- Volt Tackle
+- Trick Tackle/U-Turn
+
+Detonape @ Liechi Berry
+Jolly Nature
+Ability: Flame Body/Unburden
+- Blaze Kick
+- Acrobatics
+- Close Combat
+- Zing Zap/Swords Dance
+
+Detonape @ Life Orb
+Jolly Nature
+Ability: Iron Fist
+- Close Combat
+- Power-Up Punch/Mach Punch
+- Fire Punch
+- Zing Zap/Swords Dance
+
+Detonape @ Focus Sash
+Adamant Nature
+Ability: Unburden
+- Counter
+- Acrobatics
+- Blaze Kick
+- Close Combat
+
+Magmaclang @ Choice Scarf
+Timid Nature
+Ability: Steelworker
+- Eruption
+- Switcheroo/Volt Switch
+- Shadow Ball/Earth Power
+- Iron Blast
+
+Magmaclang @ Sitrus Berry
+Bold Nature
+Ability: Second Helping
+- Arcane Spell/Metal Burst
+- Hex
+- Toxic
+- Lava Surf
+
+Magmaclang @ Sitrus Berry
+Bold Nature
+Ability: Second Helping
+- Trick Room
+- Eruption
+- Shadow Ball
+- Volt Switch
+
+Magmaclang @ Leftovers
+Bold Nature
+Ability: Second Helping
+- Iron Defense
+- Body Press
+- Lava Surf
+- Hex
+
+Magmaclang @ Leftovers
+Calm Nature
+Ability: Scorching Spirit
+- Rest
+- Sleep Talk
+- Hex
+- Arcane Spell/Volt Switch
+
+Blastflames @ Choice Scarf
+Modest Nature
+Ability: Levitate
+- Eruption
+- Draco Meteor
+- Volt Switch
+- Hyper Beam/Fire Blast
+
+Blastflames @ Life Orb
+Timid Nature
+Ability: Sheer Force
+- Fire Blast/Flamethrower
+- Dragon Pulse/Draco Meteor
+- Thunderbolt/Earth Power/Focus Blast
+- Dark Pulse/Tri-Attack/Psychic/Shadow Ball
+
+Blastflames @ Heavy-Duty Boots
+Timid Nature
+Ability: Levitate
+- Defog
+- Lava Surf
+- Draco Meteor
+- Volt Switch
+
+Lafloo @ Leftovers
+Bold/Calm Nature
+Ability: Solid Rock
+- Lava Lair
+- Magma Storm
+- Recover/Stealth Rock
+- Meteor Beam/Power Gem
+
+Lafloo @ Power Herb
+Calm Nature
+Ability: Solid Rock
+- Burn Up
+- Molten Consume/Recover
+- Meteor Beam
+- Earth Power
+
+Houndoom @ Heavy-Duty Boots/Life Orb
+Timid Nature
+Ability: Solar Power
+- Nasty Plot/Parting Shot
+- Fiery Wrath
+- Sunny Burst
+- Overheat/Heat Wave
+
+Houndoom @ Blunder Policy
+Modest Nature
+Ability: Flash Fire/Intimidate
+- Inferno
+- Fiery Wrath
+- Nasty Plot/Fire Blast
+- Light Drain/Sludge Bomb
+
+Houndoom @ Pamtre Berry
+Bold/Timid Nature
+Ability: Intimidate
+- Fiery Wrath
+- Overheat
+- Parting Shot
+- Will-O-Wisp/Photon Geyser
+
+Splame @ Enchanted Amulet/Leftovers/Chilan Berry
+Modest Nature
+Ability: Sleight Of Hand
+- Blue Flare
+- Magic Reflect
+- Arcane Spell/Vanishing Act
+- Alchemy/Deck Change
+
+Splame @ Life Orb/Choice Specs/Choice Scarf
+Modest Nature
+Ability: Magic Bounce
+- Blue Flare
+- Quick Spell
+- Spacial Rend
+- Freeze-Dry/Ice Beam
+
+Splame @ Chilan Berry
+Quiet Nature
+Ability: Shield Dust
+- Blue Flare
+- Magic Reflect
+- Spotlight Ray
+- Trick Room
+
+Fireblion @ Choice Band/Choice Scarf
+Adamant/Jolly Nature
+Ability: Drought
+- Solstice Blade
+- Flare Blitz
+- Sunsteel Strike
+- U-Turn/Trick Tackle
+
+Fireblion @ Life Orb/Heavy-Duty Boots
+Jolly/Adamant Nature
+Ability: Supreme Overlord
+- Swords Dance
+- Flare Blitz
+- Earthquake/Zing Zap
+- Light Speed
+
+Fireblion @ Leftovers
+Impish Nature
+Ability: Stamina
+- Protect/Will-O-Wisp
+- Morning Sun
+- Body Press
+- Flare Blitz/Heat Crash
+
+Flamebless @ Heavy-Duty Boots/Charcoal
+Timid Nature
+Ability: Competitive
+- Volt Switch
+- Sunny Burst
+- Morning Sun/Draco Meteor
+- Fire Blast
+
+Flamebless @ Heavy-Duty Boots/Passho Berry/Focus Sash
+Modest/Timid Nature
+Ability: Serene Grace
+- Fiery Dance
+- Chromo Beam
+- Scald/Galaxy Blast/Star Storm
+- Iron Blast/Glitter Dance
+
+Flamebless @ Leftovers/Heavy-Duty Boots/Sitrus Berry
+Bold/Timid Nature
+Ability: Pyromancer
+- Mystical Fire
+- Glitter Dance/Overheat
+- Morning Sun
+- Spotlight Ray
+
+Flamebless @ Eject Pack/Pamtre Berry
+Timid Nature
+Ability: Pyromancer
+- Overheat
+- Photon Geyser
+- Star Storm
+- Floodlight
+
+Flamebless @ Binding Band/Leftovers
+Bold Nature
+Ability: Pyromancer
+- Fire Spin
+- Protect
+- Light Drain/Spotlight Ray
+- Glitter Dance/Morning Sun/Aurora Glow
+
+Megawatt @ Air Balloon/Punching Glove/Life Orb
+Adamant Nature
+Ability: Huge Power
+- Plasma Fists
+- Meteor Mash
+- Shift Gear
+- Earthquake/Ice Spinner/U-Turn
+
+Megawatt @ Kee Berry
+Bold Nature
+Ability: Electric Surge
+- Rising Voltage
+- Iron Defense
+- Body Press
+- Iron Blast/Knock Off
+
+Megawatt @ Terrain Extender
+Modest Nature
+Ability: Electric Surge
+- Rising Voltage
+- Knock Off/Radio Burst
+- Volt Switch
+- Thunder Wave
+
+Megawatt @ Air Balloon
+Bold Nature
+Ability: Magnet Pull
+- Volt Switch
+- Thunderbolt/Parabolic Charge
+- Knock Off
+- Taunt/Metal Burst
+
+Superchargo @ Liechi Berry
+Adamant Nature
+Ability: Speed Boost
+- Endure
+- Zing Zap
+- Headlong Rush
+- Ice Spinner
+
+Superchargo @ Shell Bell/Expert Belt
+Adamant Nature
+Ability: Speed Boost
+- Swords Dance/Protect
+- Volt Tackle
+- Headlong Rush
+- Ice Spinner/U-Turn
+
+Superchargo @ White Herb
+Adamant Nature
+Ability: Speed Boost
+- Meteor Assault/Ice Spinner
+- Volt Tackle
+- Headlong Rush
+- Acrobatics/U-Turn
+
+Superchargo @ Leftovers
+Jolly Nature
+Ability: Fluffy
+- Rest/Ice Spinner
+- Sleep Talk/Thunder Wave
+- Bulk Up
+- Earthquake/Volt Tackle
+
+Superchargo @ Weakness Policy
+Adamant Nature
+Ability: Unerodible
+- Acrobatics
+- Volt Tackle
+- Headlong Rush
+- Light Speed
+
+Superchargo @ Kee Berry
+Jolly Nature
+Ability: Unerodible
+- Light Speed
+- Cotton Guard
+- Body Press
+- Zing Zap
+
+Thunderzap @ Big Root
+Bold/Calm Nature
+Ability: Sap Sipper/Volt Absorb
+- Chilly Reception/Volt Switch
+- Leech Seed/Strength Sap
+- Giga Drain
+- Parabolic Charge
+
+Thunderzap @ Covert Cloak/Sitrus Berry/Rocky Helmet
+Bold Nature
+Ability: Smoke Session
+- Fire Blast
+- Thunder/Zap Cannon
+- Leaf Storm/Nasty Plot
+- Leech Seed/Strength Sap

@@ -5533,13 +5533,6 @@ public class UI extends AbstractUI {
 		drawOutlinedText(ptLabel, leftColX, ptY, new Color(200, 200, 200), Color.BLACK);
 		drawOutlinedText(ptValue, leftColX + fm.stringWidth(ptLabel), ptY, textColor, Color.BLACK);
 		
-		// Quality of Life items setting (nuzlocke always has it on)
-		String qolLabel = "Quality of Life: ";
-		boolean qolOn = p.nuzlocke || p.qolItems;
-		int qolY = (int) (ptY + gp.tileSize * 0.6);
-		drawOutlinedText(qolLabel, leftColX, qolY, new Color(200, 200, 200), Color.BLACK);
-		drawOutlinedText(qolOn ? "On" : "Off", leftColX + fm.stringWidth(qolLabel), qolY, qolOn ? new Color(100, 255, 100) : new Color(255, 100, 100), Color.BLACK);
-		
 		// === RIGHT COLUMN ===
 		int rightColX = (int) (contentX + gp.tileSize * 3.75);
 		int rightColY = contentY + gp.tileSize;
@@ -5631,6 +5624,15 @@ public class UI extends AbstractUI {
 			
 			rightColY += gp.tileSize;
 		}
+		
+		// Quality of Life items setting (nuzlocke always has it on)
+		g2.setFont(g2.getFont().deriveFont(Font.BOLD, 20F));
+		fm = g2.getFontMetrics();
+		String qolLabel = "Quality of Life: ";
+		boolean qolOn = p.nuzlocke || p.qolItems;
+		int qolX = (int) (rightColX + gp.tileSize * 2.2);
+		drawOutlinedText(qolLabel, qolX, ptY, new Color(200, 200, 200), Color.BLACK);
+		drawOutlinedText(qolOn ? "On" : "Off", qolX + fm.stringWidth(qolLabel), ptY, qolOn ? new Color(100, 255, 100) : new Color(255, 100, 100), Color.BLACK);
 		
 		// === BOTTOM BUTTONS (Centered) ===
 		int buttonsY = panelY + gp.tileSize * 10;
@@ -5928,6 +5930,7 @@ public class UI extends AbstractUI {
 				gp.titleScreen.menuNum = TitleScreen.MAIN_CONTINUE;
 				gp.titleScreen.newGameMenuNum = TitleScreen.NG_SAVE_NAME;
 				gp.titleScreen.docOptions = new boolean[8];
+				gp.titleScreen.masterExcel = false;
 				gp.player = new PlayerCharacter(gp);
 				Xhenos.window.setTitle(Xhenos.gameTitle);
 				gp.setGameState(GamePanel.TITLE_STATE);

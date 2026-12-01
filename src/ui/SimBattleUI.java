@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+import java.util.Map;
 
 import overworld.GamePanel;
 import pokemon.*;
@@ -22,6 +23,23 @@ public class SimBattleUI extends BattleUI {
 	public Pair<Pokemon, Double> p2Moves;
 	public Pair<Pokemon, String> p1Switch;
 	public Pair<Pokemon, String> p2Switch;
+	public Pokemon p1SwitchTarget, p2SwitchTarget;
+	public boolean p1SwitchPivot, p2SwitchPivot;
+
+	public static final class MoveOdds {
+		public final Pokemon mon;
+		public final Move chosen;
+		public final Map<Move, Double> pct;
+
+		public MoveOdds(Pokemon mon, Move chosen, Map<Move, Double> pct) {
+			this.mon = mon;
+			this.chosen = chosen;
+			this.pct = pct;
+		}
+	}
+	
+	public MoveOdds p1MoveOdds;
+	public MoveOdds p2MoveOdds;
 
 	// AUTOPLAY STATE
 	BufferedImage autoplayOff;
@@ -765,14 +783,53 @@ public class SimBattleUI extends BattleUI {
 		super.drawMoves();
 	}
 	
+	/**
+	 * The reason line printed under "X withdrew Y!": the AI's recorded reason when it is withdrawing {@code p} for the mon it
+	 * planned, or, when a different mon comes in (a pivot that moved second gets a free switch, chosen after the foe's move),
+	 * a line naming both. Consumes {@code p}'s recorded plan, so a later swap-out of the same mon this turn gets no reason.
+	 * Called from {@code Task.addSwapOutTask} with the replacement {@code Trainer.swap} is about to bring in (null if unknown).
+	 */
+	public String takeSwitchReason(Pokemon p, Pokemon replacement) {
+		String rsn;
+		Pokemon planned;
+		boolean pivot;
+		if (p1Switch != null && p1Switch.getFirst() == p) {
+			rsn = p1Switch.getSecond();
+			planned = p1SwitchTarget;
+			pivot = p1SwitchPivot;
+			p1Switch = null;
+			p1SwitchTarget = null;
+			p1SwitchPivot = false;
+		} else if (p2Switch != null && p2Switch.getFirst() == p) {
+			rsn = p2Switch.getSecond();
+			planned = p2SwitchTarget;
+			pivot = p2SwitchPivot;
+			p2Switch = null;
+			p2SwitchTarget = null;
+			p2SwitchPivot = false;
+		} else {
+			return "";
+		}
+		if (planned == null || replacement == null || planned == replacement) return rsn;
+		String why = pivot ? "it moved after the foe, so the replacement was chosen for the new board"
+				: "the replacement differed from the plan";
+		return Item.breakString(String.format("[Planned %s, but %s came in: %s]\n", planned, replacement, why), 63);
+	}
+
 	public void turn() {
 		Pokemon p1 = user;
 		Pokemon p2 = foe;
 		
 		p1Moves = null;
 		p2Moves = null;
+		p1MoveOdds = null;
+		p2MoveOdds = null;
 		p1Switch = null;
 		p2Switch = null;
+		p1SwitchTarget = null;
+		p2SwitchTarget = null;
+		p1SwitchPivot = false;
+		p2SwitchPivot = false;
 		Move uMove = p1.resolveDecision(p1.bestMove2(p2, Player.HARD));
 		Move fMove = p2.resolveDecision(p2.bestMove2(p1, Player.HARD));
 		
@@ -830,7 +887,7 @@ public class SimBattleUI extends BattleUI {
 		
 		// Check for swap
 		if (faster.trainer.hasValidMembers(slower) && fastCanMove && !slower.trainer.wiped() && faster.hasStatus(Status.SWITCHING)) {
-			faster = faster.trainer.swapOut2(slower, fasterSwitchSlot, faster.lastMoveUsed == Move.BATON_PASS, faster.trainer.hasUser(user));
+			faster = faster.trainer.swapOut2(slower, faster.getStatusNum(Status.SWITCHING), faster.lastMoveUsed == Move.BATON_PASS, faster.trainer.hasUser(user)); // planned slot if it pivoted first (as BattleUI / SelfPlay); 0 = free switch
 		}
 		// Check for swap
 		if (slower.trainer.hasValidMembers(faster) && !faster.trainer.wiped() && slower.hasStatus(Status.SWITCHING)) {

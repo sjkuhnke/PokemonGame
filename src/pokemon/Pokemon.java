@@ -68,6 +68,7 @@ import puzzle.Puzzle;
 import ui.AbstractUI;
 import ui.BattleUI;
 import ui.CustomProgressBarUI;
+import ui.SimBattleUI;
 import util.DeepClonable;
 import util.JGradientButton;
 import util.Pair;
@@ -379,7 +380,8 @@ public class Pokemon implements Serializable {
 	
 	public static BufferedImage getSprite(String folder, int id) {
 		BufferedImage image = null;
-				String imageName = id == 0 ? "egg" : id + "";
+		
+		String imageName = id == 0 ? "egg" : id + "";
 		while (imageName.length() < 3) imageName = "0" + imageName;
 		
 		try {
@@ -2709,9 +2711,6 @@ public class Pokemon implements Serializable {
 			if (move == Move.COUNTER) {
 				if (this.damageTaken == null || !this.damageTaken.getSecond()) {
 					fail();
-					this.impressive = false;
-					this.moveMultiplier = 1;
-					this.metronome = -1;
 					return;
 				} else {
 					damage = this.damageTaken.getFirst() * 2;
@@ -2720,9 +2719,6 @@ public class Pokemon implements Serializable {
 			if (move == Move.MIRROR_COAT) {
 				if (this.damageTaken == null || this.damageTaken.getSecond()) {
 					fail();
-					this.impressive = false;
-					this.moveMultiplier = 1;
-					this.metronome = -1;
 					return;
 				} else {
 					damage = this.damageTaken.getFirst() * 2;
@@ -2731,9 +2727,6 @@ public class Pokemon implements Serializable {
 			if (move == Move.METAL_BURST) {
 				if (this.damageTaken == null) {
 					fail();
-					this.impressive = false;
-					this.moveMultiplier = 1;
-					this.metronome = -1;
 					return;
 				} else {
 					damage = (int) (this.damageTaken.getFirst() * 1.5);
@@ -2765,7 +2758,6 @@ public class Pokemon implements Serializable {
 				Task.addTask(Task.TEXT, foe.nickname + "'s shadow veil was broken!");
 			}
 			
-			int drainHeal = 0;
 			if (Move.getDraining().contains(move) && damage > 0) {
 				int healAmount = Math.min(damage, foe.currentHP);
 				if (move == Move.BLOODSHED_CLEAVE) {
@@ -2773,14 +2765,15 @@ public class Pokemon implements Serializable {
 				} else {
 					healAmount = Math.max((int) Math.ceil(healAmount / 2.0), 1);
 				}
+				
 				if (item == Item.BIG_ROOT) healAmount *= 1.3;
-				drainHeal = healAmount;
+				heal(healAmount, this.nickname + " sucked HP from " + foe.nickname + "!");
 			}
 			
-			int shellBellHeal = 0;
-			if (!sheer && this.getItem(field) == Item.SHELL_BELL && damage > 0) {
+			if (!sheer && this.getItem(field) == Item.SHELL_BELL && this.currentHP < this.getStat(0) && damage > 0) {
 				int healAmount = Math.min(damage, foe.currentHP);
-				shellBellHeal = Math.max((int) Math.ceil(healAmount / 4.0), 1);
+				healAmount = Math.max((int) Math.ceil(healAmount / 4.0), 1);
+				heal(healAmount, this.nickname + " recovered a little HP using its Shell Bell!");
 			}
 			
 			int recoil = 0;
@@ -2815,13 +2808,6 @@ public class Pokemon implements Serializable {
 				} else {
 					Task.addTask(Task.TEXT, damagePercentText);
 					foe.damage(damage, this, move, moveText, damageIndex, sturdy, this);
-				}
-			}
-			
-			if (this.currentHP > 0) {
-				if (drainHeal > 0) heal(drainHeal, this.nickname + " sucked HP from " + foe.nickname + "!");
-				if (shellBellHeal > 0 && this.currentHP < this.getStat(0)) {
-					heal(shellBellHeal, this.nickname + " recovered a little HP using its Shell Bell!");
 				}
 			}
 			
@@ -2949,6 +2935,7 @@ public class Pokemon implements Serializable {
 					if (move == Move.FELL_STINGER) stat(this, 0, 3, foe);
 				}
 				if (this.getAbility(field) == Ability.POISON_TOUCH && foe.status == Status.HEALTHY && checkSecondary(30)) {
+					Task.addAbilityTask(this);
 					foe.poison(false, this, this);
 				}
 				if (foeAbility == Ability.PERISH_BODY && this.perishCount == 0 && foe.perishCount == 0) {
@@ -3188,40 +3175,34 @@ public class Pokemon implements Serializable {
 	
 	private String announceMoveText(Move move, boolean announce) {
 		String msg = this.nickname + " used " + move.toString() + "!";
-		if (gp.gameState == GamePanel.SIM_BATTLE_STATE && !SimContext.active()) msg = writeMoveChance(msg);
+		if (gp.gameState == GamePanel.SIM_BATTLE_STATE && !SimContext.active()) msg = writeMoveChance(msg, move);
 		if (announce) Task.addTask(Task.TEXT, msg);
 		return msg;
 	}
 
-	private String writeMoveChance(String msg) {
-		Boolean p1Moves = null;
-		double chance = -999999;
-		if (gp.simBattleUI.p1Moves != null) {
-			if (this == gp.simBattleUI.p1Moves.getFirst()) p1Moves = true;
-		}
-		if (gp.simBattleUI.p2Moves != null) {
-			if (this == gp.simBattleUI.p2Moves.getFirst()) p1Moves = false;
-		}
-		
-		if (p1Moves != null) {
-			if (p1Moves) {
-				chance = gp.simBattleUI.p1Moves.getSecond();
-			} else {
-				chance = gp.simBattleUI.p2Moves.getSecond();
-			}
-		}
-		
-		if (chance == -999999) return msg;
-		
-		msg = String.format("%s\n[%.1f", msg, chance) + "% chance]";
-		
-		if (p1Moves) {
-			gp.simBattleUI.p1Moves = null;
+	/**
+	 * Betting UI: appends the AI's chance for the move that is actually being announced. The odds were recorded for the move
+	 * the AI chose at the start of the turn; if a different move comes out (Encore, ...) the chance shown is that move's share
+	 * of the AI's move mix, marked as forced, or just "forced move" when it was not one of the AI's options. Consumed on the
+	 * first announcement by this Pokemon, so a move it calls (Sleep Talk, Metronome, ...) or a later Dancer copy shows nothing.
+	 */
+	private String writeMoveChance(String msg, Move used) {
+		SimBattleUI sim = gp.simBattleUI;
+		boolean one = sim.p1MoveOdds != null && sim.p1MoveOdds.mon == this;
+		boolean two = sim.p2MoveOdds != null && sim.p2MoveOdds.mon == this;
+		if (!one && !two) return msg;
+		SimBattleUI.MoveOdds odds = one ? sim.p1MoveOdds : sim.p2MoveOdds;
+		if (one) {
+			sim.p1MoveOdds = null;
+			sim.p1Moves = null;
 		} else {
-			gp.simBattleUI.p2Moves = null;
+			sim.p2MoveOdds = null;
+			sim.p2Moves = null;
 		}
-		
-		return msg;
+		Double pct = odds.pct.get(used);
+		if (used == odds.chosen) return String.format("%s\n[%.1f", msg, pct == null ? 0.0 : pct) + "% chance]";
+		if (pct == null) return msg + "\n[forced move]";
+		return String.format("%s\n[forced move: %.1f", msg, pct) + "% chance]";
 	}
 
 	private void endMove() {
@@ -11028,7 +11009,7 @@ public class Pokemon implements Serializable {
 		
 		// Check for swap
 		if (faster.trainer.hasValidMembers(slower) && fastCanMove && !slower.trainer.wiped() && faster.hasStatus(Status.SWITCHING)) {
-			faster = faster.trainer.swapOut2(slower, fasterSwitchSlot, faster.lastMoveUsed == Move.BATON_PASS, false);
+			faster = faster.trainer.swapOut2(slower, faster.getStatusNum(Status.SWITCHING), faster.lastMoveUsed == Move.BATON_PASS, false); // planned slot if it pivoted first (as BattleUI / SelfPlay); 0 = free switch
 		}
 		// Check for swap
 		if (slower.trainer.hasValidMembers(faster) && !faster.trainer.wiped() && slower.hasStatus(Status.SWITCHING)) {

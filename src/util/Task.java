@@ -400,26 +400,17 @@ public class Task {
 			}
 		}
 	}
-	
-	public static void addSwapOutTask(Pokemon p, boolean playerSide) {
+
+	/**
+	 * {@code replacement} is the mon about to come in ({@code Trainer.swap} knows it), or null when unknown. In the betting
+	 * battle the text under "withdrew" is the AI's recorded reason, rewritten to name the actual replacement when it is not the
+	 * one the AI planned ({@link SimBattleUI#takeSwitchReason}).
+	 */
+	public static void addSwapOutTask(Pokemon p, Pokemon replacement, boolean playerSide) {
 		if (!Pokemon.createTask || SimContext.active()) return;
 		String message = p.playerOwned() ? p.nickname + ", come back!" : p.trainer.toString() + " withdrew " + p.nickname + "!";
 		if (gp.gameState == GamePanel.SIM_BATTLE_STATE) {
-			String rsn = "";
-			if (gp.simBattleUI.p1Switch != null) {
-				if (gp.simBattleUI.p1Switch.getFirst() == p) {
-					rsn = gp.simBattleUI.p1Switch.getSecond();
-					gp.simBattleUI.p2Switch = null;
-				}
-			}
-			if (gp.simBattleUI.p2Switch != null) {
-				if (gp.simBattleUI.p2Switch.getFirst() == p) {
-					rsn = gp.simBattleUI.p2Switch.getSecond();
-					gp.simBattleUI.p2Switch = null;
-				}
-			}
-			
-			message = String.format("%s\n%s", message, rsn);
+			message = String.format("%s\n%s", message, gp.simBattleUI.takeSwitchReason(p, replacement));
 		}
 		Task t = addTask(Task.SWAP_OUT, message, p);
 		if (t != null) {

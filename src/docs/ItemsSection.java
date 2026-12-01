@@ -39,6 +39,8 @@ public class ItemsSection implements DocSection {
 	private static final int COL_ICON = 0, COL_NAME = 1, COL_POCKET = 2, COL_BUY = 3, COL_SELL = 4, COL_DESC = 5;
 	private static final int ITEMS_LAST_COL = COL_DESC;
 	private static final int DESC_COL_CHARS = 60;
+	private static final int ICON_COL_WIDTH = 1250;   // ~39px, near-square with the row height below
+	private static final float ICON_ROW_HEIGHT = 26f; // points (~35px)
 	private static final int OW_LAST_COL = 8; // matches the 9-wide location banner
 
 	private final GamePanel gp;
@@ -72,7 +74,8 @@ public class ItemsSection implements DocSection {
 	}
 
 	private void icon(DocContext ctx, Sheet sheet, Item item, int col, int row) {
-		ctx.image(sheet, "item:" + item.name(), item::getImage, col, row, 1, 1, 0.7, 0.7);
+		// explicit anchor so the icon keeps its aspect ratio and fills the (near-square) cell
+		ctx.imageFit(sheet, "item:" + item.name(), item::getImage, col, row, 1, 1, 0.92, true);
 	}
 
 	// ----------------------------------------------------------------------
@@ -80,7 +83,7 @@ public class ItemsSection implements DocSection {
 	// ----------------------------------------------------------------------
 	private void writeItemsSheet(DocContext ctx) {
 		Sheet sheet = ctx.newSheet("Items");
-		sheet.setColumnWidth(COL_ICON, 1200);
+		sheet.setColumnWidth(COL_ICON, ICON_COL_WIDTH);
 		sheet.setColumnWidth(COL_NAME, 5800);
 		sheet.setColumnWidth(COL_POCKET, 3000);
 		sheet.setColumnWidth(COL_BUY, 1800);
@@ -107,7 +110,7 @@ public class ItemsSection implements DocSection {
 		int rowIndex = 1;
 		for (Item i : allItems) {
 			Row row = sheet.createRow(rowIndex);
-			row.setHeightInPoints(20);
+			row.setHeightInPoints(ICON_ROW_HEIGHT);
 
 			icon(ctx, sheet, i, COL_ICON, rowIndex);
 
@@ -223,7 +226,7 @@ public class ItemsSection implements DocSection {
 
 	private void writeOverworldItemsSheet(DocContext ctx) {
 		Sheet sheet = ctx.newSheet("Overworld Items");
-		sheet.setColumnWidth(0, 1800);
+		sheet.setColumnWidth(0, ICON_COL_WIDTH);
 		for (int c = 1; c <= OW_LAST_COL; c++) {
 			sheet.setColumnWidth(c, 2600);
 		}
@@ -272,7 +275,7 @@ public class ItemsSection implements DocSection {
 		}
 
 		Row row = sheet.createRow(rowIndex++);
-		row.setHeightInPoints(20);
+		row.setHeightInPoints(ICON_ROW_HEIGHT);
 		Item item = obj.item;
 		if (item != null) icon(ctx, sheet, item, 0, row.getRowNum());
 
@@ -315,7 +318,7 @@ public class ItemsSection implements DocSection {
 		for (int k = 0; k < inv.size(); k++) {
 			Item contained = inv.get(k);
 			Row r = sheet.createRow(rowIndex++);
-			r.setHeightInPoints(20);
+			r.setHeightInPoints(ICON_ROW_HEIGHT);
 
 			StyleSpec ns = plain(false, HorizontalAlignment.LEFT);
 			if (k == inv.size() - 1) ns = ns.borderBottom();
@@ -334,7 +337,7 @@ public class ItemsSection implements DocSection {
 		sheet.setColumnWidth(0, 5000);  // Shop
 		sheet.setColumnWidth(1, 1800);  // X
 		sheet.setColumnWidth(2, 1800);  // Y
-		sheet.setColumnWidth(3, 1200);  // Icon
+		sheet.setColumnWidth(3, ICON_COL_WIDTH);  // Icon
 		sheet.setColumnWidth(4, 5000);  // Item
 		sheet.setColumnWidth(5, 4500);  // Cost
 
@@ -368,7 +371,7 @@ public class ItemsSection implements DocSection {
 
 				for (Item item : shop.inventory) {
 					Row row = sheet.createRow(rowIndex);
-					row.setHeightInPoints(20);
+					row.setHeightInPoints(ICON_ROW_HEIGHT);
 
 					ctx.text(row, 0, shopName, plain(true, HorizontalAlignment.LEFT));
 					ctx.number(row, 1, x, plain(false, HorizontalAlignment.CENTER));

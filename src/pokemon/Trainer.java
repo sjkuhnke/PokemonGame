@@ -438,7 +438,7 @@ public class Trainer implements Serializable {
 	}
 	
 	private void swap(Pokemon oldP, Pokemon newP, boolean playerSide, Pokemon foe) {
-		Task.addSwapOutTask(oldP, playerSide);
+		Task.addSwapOutTask(oldP, newP, playerSide);
 		if (oldP.getAbility(Pokemon.field) == Ability.REGENERATOR && !oldP.isFainted()) {
 			oldP.currentHP += current.getStat(0) / 3;
 			oldP.verifyHP();

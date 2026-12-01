@@ -13,6 +13,7 @@ import org.apache.poi.ss.util.CellRangeAddress;
 
 import pokemon.Ability;
 import pokemon.Egg;
+import pokemon.ExpGroup;
 import pokemon.Item;
 import pokemon.Move;
 import pokemon.Node;
@@ -198,11 +199,12 @@ public class PokemonSection implements DocSection {
 		// ---- Weight / Catch / Egg ----
 		Row infoRow = sheet.createRow(startRow++);
 		infoRow.setHeightInPoints(16);
-		ctx.text(infoRow, 0, "Weight: " + p.weight + " lbs", infoStyle());
-		merge(sheet, infoRow, 0, 1);
-		ctx.text(infoRow, 2, "Catch: " + p.catchRate, infoStyle());
-		merge(sheet, infoRow, 2, 3);
-		ctx.text(infoRow, 4, "Egg Cyc: " + Egg.computeEggCycles(p.getFinalEvolution()), infoStyle());
+		// 8 columns: weight | catch | egg cycles | exp yield | exp group (2) | egg groups (2)
+		ctx.text(infoRow, 0, "Wt: " + p.weight + " lbs", infoStyle());
+		ctx.text(infoRow, 1, "Catch: " + p.catchRate, infoStyle());
+		ctx.text(infoRow, 2, "Egg Cyc: " + Egg.computeEggCycles(p.getFinalEvolution()), infoStyle());
+		ctx.text(infoRow, 3, "Exp Yld: " + Pokemon.getExpYield(originalId), infoStyle());
+		ctx.text(infoRow, 4, ExpGroup.getExpGroupName(Pokemon.getExpGroup(originalId)), infoStyle());
 		merge(sheet, infoRow, 4, 5);
 
 		ArrayList<EggGroup> eggGroups = Pokemon.getEggGroup(originalId);

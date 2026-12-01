@@ -270,16 +270,16 @@ public class Player extends Trainer implements Serializable {
 		p.trainer = this;
 		p.metAt = metAt;
 		if (nickname) {
-			if (!egg && pokedex[p.id] < 2) {
-				t = Task.createTask(Task.POKEDEX, "", p);
-				Task.insertTask(t, index++);
-			}
 			if (nuzlocke && !extraShiny && !canCatchPokemonHere(metAt, p)) {
 				String s = egg ? "receive " : "catch ";
 				String reason = isDupes(p) ? p.name() + " is a dupe!" : "you've already gotten an encounter at " + metAt + "!";
 				t = Task.createTask(Task.END, Item.breakString("Cannot " + s + p.name() + ", " + reason , UI.MAX_TEXTBOX));
 				Task.insertTask(t, index++);
 				return false;
+			}
+			if (!egg && pokedex[p.id] < 2) {
+				t = Task.createTask(Task.POKEDEX, "", p);
+				Task.insertTask(t, index++);
 			}
 			t = Task.createTask(Task.NICKNAME, "Would you like to nickname " + p.name() + "?", p);
 			t.wipe = true;
@@ -519,7 +519,7 @@ public class Player extends Trainer implements Serializable {
 	public void swapToFront(Pokemon pokemon, int index, Pokemon foe) {
 		Pokemon lead = current;
 		if (!lead.isFainted()) {
-			Task.addSwapOutTask(lead, true);
+			Task.addSwapOutTask(lead, pokemon, true);
 		}
 		if (lead.getAbility(Pokemon.field) == Ability.REGENERATOR && !lead.isFainted()) {
 			lead.currentHP += current.getStat(0) / 3;
@@ -1794,9 +1794,9 @@ public class Player extends Trainer implements Serializable {
 
 	public void update(GamePanel gp) {
 		if (this.trainersBeat.length != MAX_TRAINERS) updateTrainers();
-		flag[0][24] = false;
 		updateItems(gp.obj.length, gp.obj[1].length);
 		updateFlags();
+		flag[0][24] = false;
 		updatePokedex();
 		updateBag();
 		for (Pokemon p : getAllPokemon()) {

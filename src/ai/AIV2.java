@@ -3,6 +3,7 @@ package ai;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -288,7 +289,7 @@ public final class AIV2 implements TrainerAI {
 	}
 
 	/**
-	 * Fills the sim-battle UI's probability displays: {@code simBattleUI.p1Moves/p2Moves} (moves only, renormalized) and
+	 * Fills the sim-battle UI's probability displays: {@code simBattleUI.p1MoveOdds/p2MoveOdds} (per-move shares of the move mix, renormalized; {@code p1Moves/p2Moves} keep the chosen move's share) and
 	 * {@code p1Switch/p2Switch} reasons from {@code x}. The first AI to report in a turn takes slot one, the second slot two.
 	 * Only active in a simulated (betting) battle.
 	 */
@@ -303,12 +304,37 @@ public final class AIV2 implements TrainerAI {
 		if (chosenAct.kind == ActionKind.SWITCH || chosenAct.kind == ActionKind.MOVE_THEN_SWITCH) {
 			String rsn = reason(self, chosenAct, chosenProb, label);
 			Pair<Pokemon, String> p = new Pair<>(self, Item.breakString(rsn, 63));
-			if (slotOne) ui.p1Switch = p; else ui.p2Switch = p;
+			Pokemon target = self.trainer.team[chosenAct.slot];
+			boolean pivot = chosenAct.kind == ActionKind.MOVE_THEN_SWITCH;
+			if (slotOne) {
+				ui.p1Switch = p;
+				ui.p1SwitchTarget = target;
+				ui.p1SwitchPivot = pivot;
+			} else {
+				ui.p2Switch = p;
+				ui.p2SwitchTarget = target;
+				ui.p2SwitchPivot = pivot;
+			}
 		}
 		if (chosenAct.kind == ActionKind.MOVE || chosenAct.kind == ActionKind.MOVE_THEN_SWITCH) {
-			double pct = moveMass > 0 ? (chosenProb / moveMass) * 100.0 : chosenProb * 100.0;
-			Pair<Pokemon, Double> p = new Pair<>(self, pct);
-			if (slotOne) ui.p1Moves = p; else ui.p2Moves = p;
+			// Each move's share of the AI's move mix. A pivot move is spread over one row per switch target, so its rows are
+			// summed: the chance shown is the chance of the MOVE, not of one move-and-target row.
+			EnumMap<Move, Double> pct = new EnumMap<>(Move.class);
+			for (int i = 0; i < A.size(); i++) {
+				Action a = A.get(i);
+				if (a.kind == ActionKind.SWITCH || a.move == null) continue;
+				pct.merge(a.move, moveMass > 0 ? x[i] / moveMass * 100.0 : 0.0, Double::sum);
+			}
+			Double chosenPct = pct.get(chosenAct.move);
+			Pair<Pokemon, Double> p = new Pair<>(self, chosenPct != null ? chosenPct : chosenProb * 100.0);
+			SimBattleUI.MoveOdds odds = new SimBattleUI.MoveOdds(self, chosenAct.move, pct);
+			if (slotOne) {
+				ui.p1Moves = p;
+				ui.p1MoveOdds = odds;
+			} else {
+				ui.p2Moves = p;
+				ui.p2MoveOdds = odds;
+			}
 		}
 	}
 
