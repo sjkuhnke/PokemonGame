@@ -7,8 +7,10 @@ used to then not reveal the npc's name until they introduce themselves
 Make each trainer have individual money prizes instead of just all $100
 
 UPDATE LIST
-Make calc reset your cursor to the player's dropdown on open
 Add Klara and Fred's house to Sicab City
+Make player switching not have priority over AI's switching, make AI wait to pick switch at same time as player when both current Pokemon faint at the same time
+Fix doc market inventories still showing TMs even if the player already has them
+Fix ability pop ups not popping up if their effect does nothing because the foe is fainted
 
 Quality of Life
 Add exp trainer in Schrice City

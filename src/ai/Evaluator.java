@@ -46,7 +46,18 @@ public final class Evaluator {
 
 	/** Master switch for the sleep term (0 disables it, for A/B self-play). Not a style weight: EvalWeights has no field for it. */
 	static double W_SLEEP = 1.0;
-	/** Eval points for one turn the active mon loses to sleep (a free hit for the other side is worth about a quarter of a mon). */
+	/**
+	 * true: a lost turn is priced from the position's own exchange (see {@link #sleepCost(SideState, SideState, double[], double[], Field)}).
+	 * false: the flat {@link #SLEEP_TURN_VALUE} per turn, as before. For A/B self-play.
+	 */
+	static boolean EXCHANGE_SLEEP = true;
+	/**
+	 * true: {@link #matchupOf} gives {@code matchupScore} the knockout chances from the damage ranges ({@code accuracy x koProb}),
+	 * so a hit that takes 91% of a mon's HP is not read as a 91% chance to die. false: the damage fractions double as the chances,
+	 * as before. For A/B self-play; flip it only between battles ({@code SimCache.clear()}): the edge table holds values computed with it.
+	 */
+	static boolean KO_AWARE_MATCHUP = true;
+	/** Flat eval points for one turn the active mon loses to sleep (a free hit for the other side is worth about a quarter of a mon). Used when there is no foe to exchange with, or with {@link #EXCHANGE_SLEEP} off. */
 	static double SLEEP_TURN_VALUE = 25;
 	/** Expected turns lost to a sleep (the engine rolls 1-3). Used instead of the real counter: the counter is hidden information, and the simulator only draws one sample of it. */
 	static double SLEEP_MEAN_TURNS = 2.0;
@@ -102,7 +113,7 @@ public final class Evaluator {
 		v += forcedTurnPenalty(s);
 		v += chargeCredit(s.ai, s.player, s.field, playerWeights) - chargeCredit(s.player, s.ai, s.field, aiWeights);
 		v += style.wPending * pendingValue(s, aiWeights, playerWeights);
-		if (W_SLEEP != 0) v += W_SLEEP * (sleepCost(s.player, s.field) - sleepCost(s.ai, s.field));
+		if (W_SLEEP != 0) v += W_SLEEP * (sleepCost(s.player, s.ai, playerWeights, aiWeights, s.field) - sleepCost(s.ai, s.player, aiWeights, playerWeights, s.field));
 		if (W_BUFFER != 0) v -= W_BUFFER * hpBufferDiscount(s.ai, s.player, s.field, aiWeights);
 		return v;
 	}
@@ -159,7 +170,7 @@ public final class Evaluator {
 		t[6] = forcedTurnPenalty(s);
 		t[7] = chargeCredit(s.ai, s.player, s.field, pw) - chargeCredit(s.player, s.ai, s.field, aw);
 		t[8] = style.wPending * pendingValue(s, aw, pw);
-		t[9] = W_SLEEP != 0 ? W_SLEEP * (sleepCost(s.player, s.field) - sleepCost(s.ai, s.field)) : 0;
+		t[9] = W_SLEEP != 0 ? W_SLEEP * (sleepCost(s.player, s.ai, pw, aw, s.field) - sleepCost(s.ai, s.player, aw, pw, s.field)) : 0;
 		t[10] = W_BUFFER != 0 ? -W_BUFFER * hpBufferDiscount(s.ai, s.player, s.field, aw) : 0;
 		return t;
 	}
@@ -195,9 +206,58 @@ public final class Evaluator {
 			foeR = bestRange(plMon, aiMon, s.field);
 		}
 		boolean iAmFaster = aiMon.getFaster(plMon, 0, 0, s.field) == aiMon;
-		double myFrac = fracOf(myR, plMon.currentHP);
-		double foeFrac = fracOf(foeR, aiMon.currentHP);
-		return aiMon.matchupScore((int) Math.round(myFrac * 100), foeFrac * 100, iAmFaster);
+		return matchupOf(aiMon, myR, plMon, foeR, iAmFaster);
+	}
+
+	/**
+	 * Chance one use of the attacker's best move knocks out a defender with {@code hp} HP: accuracy x {@code koProb} (which has the
+	 * crit mixture and Sturdy / Focus Sash in it but not accuracy). 0 for a null range.
+	 */
+	static double koChance(DamageRange r, double hp) {
+		if (r == null || hp <= 0) return 0;
+		return Math.min(1.0, r.accuracy * r.koProb(hp));
+	}
+
+	/**
+	 * THE 1v1 matchup score, from {@code me}'s side: {@code me}'s best range against {@code foe} and {@code foe}'s against {@code me},
+	 * at both mons' CURRENT HP, and who moves first. {@code Evaluator.activeMatchup} (the leaf of every matrix cell),
+	 * {@code SwitchInScorer} (the static replacement scorer) and {@code MonWeights.duel} (the edge table) all call this, so a mon is
+	 * scored one way everywhere. Damage fractions feed the chip and exposure terms; the knockout chances ({@link #koChance}) feed
+	 * the kill and death terms, which is the same split the matrix's branches use. Either range may be null (nothing lands).
+	 */
+	static double matchupOf(Pokemon me, DamageRange myR, Pokemon foe, DamageRange foeR, boolean iAmFaster) {
+		double myFrac = fracOf(myR, foe.currentHP);
+		double foeFrac = fracOf(foeR, me.currentHP);
+		if (!KO_AWARE_MATCHUP) return me.matchupScore((int) Math.round(myFrac * 100), foeFrac * 100, iAmFaster);
+		return me.matchupScore(myFrac, koChance(myR, foe.currentHP), foeFrac, koChance(foeR, me.currentHP), iAmFaster);
+	}
+
+	/**
+	 * Debug only: the inputs {@link #activeMatchup} feeds to {@code matchupScore}, as {my best expected hit as a percent of the
+	 * foe's current HP, the foe's as a percent of mine, 1 if the AI acts first else 0, my knockout chance in percent, the foe's in
+	 * percent}. Null when there is no live matchup.
+	 */
+	static double[] matchupInputs(SimState s) {
+		Pokemon aiMon = s.ai.active(), plMon = s.player.active();
+		if (aiMon == null || plMon == null || aiMon.isFainted() || plMon.isFainted()) return null;
+		DamageRange myR, foeR;
+		try (SimContext.Scope sc = SimContext.enter(SimPolicy.DEFAULT)) {
+			myR = bestRange(aiMon, plMon, s.field);
+			foeR = bestRange(plMon, aiMon, s.field);
+		}
+		boolean iAmFaster = aiMon.getFaster(plMon, 0, 0, s.field) == aiMon;
+		return new double[] { 100 * fracOf(myR, plMon.currentHP), 100 * fracOf(foeR, aiMon.currentHP), iAmFaster ? 1 : 0,
+				100 * koChance(myR, plMon.currentHP), 100 * koChance(foeR, aiMon.currentHP) };
+	}
+
+	/** The attacker's best expected hit on {@code defender} as a fraction of the defender's max HP (capped at its current HP). Caller holds a SimContext scope. */
+	private static double hitFracOfMax(Pokemon attacker, Pokemon defender, Field field) {
+		DamageRange r = bestRange(attacker, defender, field);
+		return r == null ? 0 : r.expectedCapped(defender.currentHP) / (double) defender.getStat(0);
+	}
+
+	private static double weightOf(double[] w, int i) {
+		return (w != null && i >= 0 && i < w.length) ? w[i] : 1.0;
 	}
 
 	/**
@@ -440,21 +500,11 @@ public final class Evaluator {
 	}
 
 	/**
-	 * What sleep costs the side's ACTIVE mon, in eval points (positive = bad for that side). {@code calcRange} ignores a
-	 * sleeping attacker and {@link #benchStatusValue} only prices the bench, so without this term a mon that is asleep, or
-	 * about to be, is scored as a full threat. Two cases:
-	 * <ul>
-	 * <li>{@code ASLEEP} (with turns left): {@link #SLEEP_MEAN_TURNS} lost turns.</li>
-	 * <li>{@code YAWNING} / {@code DROWSY} and the mon could actually fall asleep ({@link #canFallAsleep}):
-	 * the same, times {@link #DROWSY_LAND}. This is what makes Yawn visible to a one-turn simulation.</li>
-	 * </ul>
-	 * Each lost turn is worth {@link #SLEEP_TURN_VALUE}, times {@link #SLEEP_HOLD} (the sleeper can switch), times the mon's
-	 * HP fraction (a nearly dead mon loses little), halved for a Sleep Talk user. A side's own Rest pays this too, which is
-	 * the honest price of Rest.
+	 * Expected turns the active mon loses to sleep right now, 0 when none: {@link #SLEEP_MEAN_TURNS} for an {@code ASLEEP} mon
+	 * with turns left, the same times {@link #DROWSY_LAND} for a {@code YAWNING} / {@code DROWSY} one that could actually fall
+	 * asleep ({@link #canFallAsleep}; this is what makes Yawn visible to a one-turn simulation), halved for a Sleep Talk user.
 	 */
-	public static double sleepCost(SideState side, Field field) {
-		Pokemon a = side.active();
-		if (a == null || a.isFainted()) return 0;
+	private static double sleepTurnsLost(Pokemon a, Field field) {
 		double turns;
 		if (a.status == Status.ASLEEP) {
 			if (a.sleepCounter <= 0) return 0; // wakes the next time it tries to move
@@ -473,8 +523,58 @@ public final class Evaluator {
 				}
 			}
 		}
+		return turns;
+	}
+
+	/**
+	 * The FLAT price of sleep for the side's ACTIVE mon: {@link #SLEEP_TURN_VALUE} per lost turn, times {@link #SLEEP_HOLD}, times
+	 * the mon's HP fraction. Kept for callers with no foe to exchange with and for {@link #EXCHANGE_SLEEP} off; eval uses
+	 * {@link #sleepCost(SideState, SideState, double[], double[], Field)}.
+	 */
+	public static double sleepCost(SideState side, Field field) {
+		Pokemon a = side.active();
+		if (a == null || a.isFainted()) return 0;
+		double turns = sleepTurnsLost(a, field);
+		if (turns <= 0) return 0;
 		double hpFrac = a.currentHP * 1.0 / a.getStat(0);
 		return SLEEP_TURN_VALUE * turns * SLEEP_HOLD * hpFrac;
+	}
+
+	/**
+	 * What sleep costs the side's ACTIVE mon, in eval points (positive = bad for that side), priced from the position instead of
+	 * a constant. {@code calcRange} ignores a sleeping attacker and {@link #benchStatusValue} only prices the bench, so without
+	 * this term a mon that is asleep, or about to be, is scored as a full threat. Each lost turn costs the exchange it misses:
+	 * <ul>
+	 * <li>a free hit from the foe: the foe's best expected hit on this mon, as {@code calcRange} computes it (so abilities and
+	 * items that change the hit are already in it), as a fraction of its max HP at its weight, capped at the HP it has left;</li>
+	 * <li>its own forgone hit: this mon's best expected hit on the foe (fraction of the foe's max HP, at the foe's weight, capped
+	 * at the foe's HP), scaled by this mon's HP fraction (a nearly dead mon would rarely get to use it).</li>
+	 * </ul>
+	 * Both times {@link #sleepTurnsLost} and {@link #SLEEP_HOLD} (the sleeper can switch out). Against a weak foe sleep is cheap,
+	 * against a strong one it is expensive, which a flat 25 per turn could not tell. A side's own Rest pays this too, which is the
+	 * honest price of Rest.
+	 */
+	public static double sleepCost(SideState side, SideState foeSide, double[] weights, double[] foeWeights, Field field) {
+		Pokemon a = side.active();
+		if (a == null || a.isFainted()) return 0;
+		double turns = sleepTurnsLost(a, field);
+		if (turns <= 0) return 0;
+		Pokemon foe = foeSide == null ? null : foeSide.active();
+		if (!EXCHANGE_SLEEP || foe == null || foe.isFainted()) return sleepCost(side, field);
+
+		double w = weightOf(weights, side.shell.indexOf(a));
+		double fw = weightOf(foeWeights, foeSide.shell.indexOf(foe));
+		double maxHp = a.getStat(0);
+		double taken, forgone;
+		try (SimContext.Scope sc = SimContext.enter(SimPolicy.DEFAULT)) {
+			double perHit = hitFracOfMax(foe, a, field);
+			taken = 100.0 * w * Math.min(turns * perHit, a.currentHP / maxHp);
+
+			double mine = hitFracOfMax(a, foe, field);
+			double foeLeft = foe.currentHP / (double) foe.getStat(0);
+			forgone = 100.0 * fw * Math.min(turns * mine, foeLeft) * (a.currentHP / maxHp);
+		}
+		return SLEEP_HOLD * (taken + forgone);
 	}
 
 	/**

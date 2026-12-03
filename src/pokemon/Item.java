@@ -53,6 +53,7 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingUtilities;
+import javax.swing.text.JTextComponent;
 
 import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 
@@ -1489,8 +1490,23 @@ public enum Item {
 			rootPane.setDefaultButton(okButton);
 			Xhenos.loadIcon(calcFrame, 5);
 			calcFrame.setVisible(true);
+			focusUserMons();
 		}
 		
+	}
+	
+	private static void focusUserMons() {
+		SwingUtilities.invokeLater(() -> {
+			if (calcFrame.getExtendedState() == Frame.ICONIFIED) calcFrame.setExtendedState(Frame.NORMAL);
+			calcFrame.toFront();
+			
+			// AutoCompleteDecorator makes the combo editable, so the text field inside it is what should get focus
+			Component target = userMons.isEditable() ? userMons.getEditor().getEditorComponent() : userMons;
+			target.requestFocusInWindow();
+			if (target instanceof JTextComponent) {
+				((JTextComponent) target).selectAll();
+			}
+		});
 	}
 
 	private static int getPokemonIndex(Pokemon p, JComboBox<Pokemon> mons) {

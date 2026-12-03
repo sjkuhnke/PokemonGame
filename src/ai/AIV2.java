@@ -546,8 +546,24 @@ public final class AIV2 implements TrainerAI {
 		double total = Evaluator.eval(root, cfg.style, weights);
 		Print.debug("[AIV2] weights ai=" + fmtW(weights.ai) + " player=" + fmtW(weights.player) + "\n");
 		Print.debug(String.format(Locale.ROOT,
-				"[AIV2] eval(root)=%.1f  material=%.1f matchup=%.1f (live %.1f) hazard=%.1f status=%.1f field=%.1f tempo=%.1f forced=%.1f%n",
-				total, mat, matchup, matchupLive, hazard, status, field, tempo, forced));
+				"[AIV2] eval(root)=%.1f  material=%.1f matchup=%.1f (live %.1f) hazard=%.1f status=%.1f field=%.1f tempo=%.1f forced=%.1f%s%n",
+				total, mat, matchup, matchupLive, hazard, status, field, tempo, forced, matchupIn(root) + otherTerms(root, cfg, weights, 7)));
+	}
+
+	/** " in(my X% ko A%, foe Y% ko B%, slower|faster)": the damage fractions and knockout chances the live matchup was computed from. */
+	private static String matchupIn(SimState s) {
+		double[] m = Evaluator.matchupInputs(s);
+		return m == null ? "" : String.format(Locale.ROOT, " in(my %.0f%% ko %.0f%%, foe %.0f%% ko %.0f%%, %s)", m[0], m[3], m[1], m[4], m[2] > 0 ? "faster" : "slower");
+	}
+
+	/** The eval terms the fixed lists leave out (forced, charge, pending, sleep, buffer, from index {@code from}), only when they are not zero, so the printed terms add up to the eval. */
+	private static String otherTerms(SimState s, AIConfig cfg, MonWeights w, int from) {
+		double[] b = Evaluator.breakdown(s, cfg.style, w);
+		StringBuilder sb = new StringBuilder();
+		for (int i = from; i < Evaluator.TERMS.length; i++) { // terms 0-5 are always printed by the callers; 6 (forced) by the root line only
+			if (Math.abs(b[i]) >= 0.05) sb.append(String.format(Locale.ROOT, " %s=%.1f", Evaluator.TERMS[i], b[i]));
+		}
+		return sb.toString();
 	}
 
 	/** One branch state's eval() split into its terms (same terms as the root breakdown), so a KO row can be compared with a chip row term by term. */
@@ -560,8 +576,8 @@ public final class AIV2 implements TrainerAI {
 		double status = Evaluator.benchStatusValue(s.player, s.field) - Evaluator.benchStatusValue(s.ai, s.field);
 		double field = Evaluator.fieldValue(s);
 		double tempo = Evaluator.tempo(s);
-		return String.format(Locale.ROOT, "eval=%.1f  [material=%.1f matchup=%.1f (live %.1f) hazard=%.1f status=%.1f field=%.1f tempo=%.1f]",
-				total, mat, matchup, matchupLive, hazard, status, field, tempo);
+		return String.format(Locale.ROOT, "eval=%.1f  [material=%.1f matchup=%.1f (live %.1f) hazard=%.1f status=%.1f field=%.1f tempo=%.1f%s]",
+				total, mat, matchup, matchupLive, hazard, status, field, tempo, matchupIn(s) + otherTerms(s, cfg, w, 6));
 	}
 
 	/**

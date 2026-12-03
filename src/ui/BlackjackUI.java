@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -29,6 +30,7 @@ public class BlackjackUI extends AbstractUI {
 	private Hand dealerHand;
 	private int bet;
 	private int lastBet;
+	private boolean insuranceOffered;
 	
 	private boolean gauntlet;
 	private String currency;
@@ -54,6 +56,7 @@ public class BlackjackUI extends AbstractUI {
 	private static final int MENU_STAND = 1;
 	private static final int MENU_DOUBLE = 2;
 	private static final int MENU_SPLIT = 3;
+	private static final int MENU_SURRENDER = 4;
 	
 	// Animation
 	private int animationCounter;
@@ -64,7 +67,7 @@ public class BlackjackUI extends AbstractUI {
 	// Stats display
 	private int statsScrollOffset;
 	private static final int STATS_LINE_HEIGHT = 24;
-	private static final int MAX_STATS_SCROLL = 42;
+	private static final int MAX_STATS_SCROLL = 46;
 	
 	private static final int DECK_SIZE = 104; // 2 decks
 	
@@ -237,6 +240,7 @@ public class BlackjackUI extends AbstractUI {
 	private void placeBet() {
 		if (bet < Player.BET_INC) bet = Player.BET_INC;
 		lastBet = bet;
+		insuranceOffered = false;
 		
 		if (p.blackjackStats[10] < p.coins) p.blackjackStats[10] = p.coins;
 		if (getDeckSize() <= 20) {
@@ -275,6 +279,7 @@ public class BlackjackUI extends AbstractUI {
 			
 			// Check for insurance
 			if (!isBlackjack(playerHands.get(0)) && dealerHand.cards.get(0).getRank() == 1 && bet / 2 > 0) {
+				insuranceOffered = true;
 				gameState = STATE_INSURANCE;
 				menuNum = 0;
 			} else {
@@ -335,22 +340,35 @@ public class BlackjackUI extends AbstractUI {
 			} else {
 				// Dealer blackjack
 				if (playerHand.insurance > 0) {
-					int insuranceWin = playerHand.insurance * 2;
-					showMessage("Insurance pays out!");
-					winHand(playerHand, insuranceWin + bet);
+					// Insurance pays 2:1 on the side bet. The side bet stake comes back too
+					// (3x total) while the original bet is lost, so the round nets out even.
+					int insuranceStake = playerHand.insurance;
+					int insuranceWinnings = insuranceStake * 2;
+					showMessage("Insurance pays 2:1 - you break even!");
+					p.addBetCurrency(gauntlet, insuranceStake + insuranceWinnings);
+					p.blackjackStats[2]++;                        // net push
+					p.blackjackStats[8] += insuranceWinnings;     // currency won
+					p.blackjackStats[9] += playerHand.bet;        // original bet lost
 					p.blackjackStats[16]++;
-					p.blackjackStats[17] += insuranceWin;
-					startPayout(playerHand.insurance, "INSURANCE WIN!");
+					p.blackjackStats[17] += insuranceStake + insuranceWinnings;
+					int net = insuranceWinnings - playerHand.bet;
+					startPayout(net, net == 0 ? "INSURANCE PUSH" : "INSURANCE PAYOUT");
 				} else {
 					showMessage("Dealer has Blackjack, you lose.");
 					loseHand(playerHand);
-					if (p.blackjackStats[14] > p.blackjackStats[15]) {
-						p.blackjackStats[18]++;
+					if (insuranceOffered) {
+						p.blackjackStats[18]++; // declined insurance and the dealer had it
 					}
 					startPayout(-bet, "DEALER BLACKJACK");
 				}
 				return;
 			}
+		}
+		
+		// No dealer blackjack: any insurance side bet is lost
+		if (playerHand.insurance > 0) {
+			p.blackjackStats[9] += playerHand.insurance;
+			showMessage("No Blackjack. Insurance lost.");
 		}
 		
 		// No blackjacks, start player turn
@@ -366,7 +384,7 @@ public class BlackjackUI extends AbstractUI {
 			showMessage("Blackjack! You win 3:2 payout!");
 		}
 		
-		if (currentHand.isStanding || currentHand.isBusted || currentHand.isBlackjack) {
+		if (currentHand.isStanding || currentHand.isBusted || currentHand.isBlackjack || currentHand.isSurrendered) {
 			moveToNextHand();
 			return;
 		}
@@ -432,6 +450,7 @@ public class BlackjackUI extends AbstractUI {
 	}
 	
 	private int getMaxMenuOption(Hand hand) {
+		if (canSurrender(hand)) return MENU_SURRENDER;
 		if (canSplit(hand)) return MENU_SPLIT;
 		if (canDouble(hand)) return MENU_DOUBLE;
 		return MENU_STAND;
@@ -446,6 +465,8 @@ public class BlackjackUI extends AbstractUI {
 			return canDouble(hand);
 		case MENU_SPLIT:
 			return canSplit(hand);
+		case MENU_SURRENDER:
+			return canSurrender(hand);
 		default:
 			return false;
 		}
@@ -455,10 +476,22 @@ public class BlackjackUI extends AbstractUI {
 		return hand.cards.size() == 2 && p.getBetCurrency(gauntlet) >= hand.bet;
 	}
 	
+	private boolean canSurrender(Hand hand) {
+		if (hand.cards.size() != 2) return false;
+		if (hand.isSplit) return false;
+		return true;
+	}
+	
+	// Value used for pairing: Ace = 1, 2-9 = face value, 10/J/Q/K = 10
+	private int getCardValue(Card card) {
+		return Math.min(card.getRank(), 10);
+	}
+	
 	private boolean canSplit(Hand hand) {
 		if (hand.cards.size() != 2) return false;
+		if (hand.isSplitAce) return false; // no re-splitting aces
 		if (p.getBetCurrency(gauntlet) < hand.bet) return false;
-		return hand.cards.get(0).getRank() == hand.cards.get(1).getRank();
+		return getCardValue(hand.cards.get(0)) == getCardValue(hand.cards.get(1));
 	}
 	
 	private void handlePlayerAction(int action) {
@@ -477,6 +510,9 @@ public class BlackjackUI extends AbstractUI {
 			break;
 		case MENU_SPLIT:
 			split(currentHand);
+			break;
+		case MENU_SURRENDER:
+			surrender(currentHand);
 			break;
 		}
 	}
@@ -525,7 +561,8 @@ public class BlackjackUI extends AbstractUI {
 	
 	private void split(Hand hand) {
 		// Split stats
-		int rank = hand.cards.get(0).getRank();
+		int rank = getCardValue(hand.cards.get(0)); // 1 = Aces, 10 = all ten-value cards
+		boolean splitAces = rank == 1;
 		p.blackjackStats[19]++;
 		p.blackjackStats[22 + rank]++;
 		
@@ -537,17 +574,41 @@ public class BlackjackUI extends AbstractUI {
 		newHand.bet = hand.bet;
 		newHand.addCard(hand.cards.remove(1));
 		newHand.isSplit = true;
+		newHand.isSplitAce = splitAces;
 		
 		// Deal one card to the first hand
 		hand.addCard(dealCard());
-		hand.isBlackjack = isBlackjack(hand);
+		hand.isBlackjack = false; // 21 after a split is not a natural blackjack
 		hand.isSplit = true;
+		hand.isSplitAce = splitAces;
+		if (splitAces) {
+			hand.isStanding = true; // split aces get exactly one more card
+		}
 		
 		// Insert new hand after current hand
 		playerHands.add(currentHandIndex + 1, newHand);
 		
 		waitingForInput = true;
 		menuNum = 0;
+	}
+	
+	private void surrender(Hand hand) {
+		int refund = hand.bet / 2;
+		int lost = hand.bet - refund;
+		hand.isSurrendered = true;
+		
+		p.addBetCurrency(gauntlet, refund);
+		p.blackjackStats[36]++;
+		
+		// Counts as a loss, but only half the bet is gone
+		p.winStreak = 0;
+		p.blackjackStats[9] += lost;
+		p.blackjackStats[12]++;
+		if (p.blackjackStats[12] > p.blackjackStats[13]) p.blackjackStats[13] = p.blackjackStats[12];
+		if (hand.isSplit) p.blackjackStats[21]++;
+		
+		showMessage("You surrendered. Half your bet is returned.");
+		moveToNextHand();
 	}
 	
 	private void moveToNextHand() {
@@ -561,24 +622,28 @@ public class BlackjackUI extends AbstractUI {
 			// Check if all hands busted
 			boolean allBusted = true;
 			for (Hand hand : playerHands) {
-				if (!hand.isBusted) {
+				if (!hand.isBusted && !hand.isSurrendered) {
 					allBusted = false;
 					break;
 				}
 			}
 			
 			if (allBusted) {
-				showMessage("You busted!");
+				boolean anyBusted = false;
+				for (Hand h : playerHands) anyBusted |= h.isBusted;
+				showMessage(anyBusted ? "You busted!" : "You surrendered.");
 				int totalLoss = 0;
 				for (Hand hand : playerHands) {
-					totalLoss += hand.bet;
+					totalLoss += hand.isSurrendered ? hand.bet - hand.bet / 2 : hand.bet;
 				}
-				startPayout(-totalLoss, "BUST!");
+				startPayout(-totalLoss, anyBusted ? "BUST!" : "SURRENDERED");
 			}
 		} else {
 			Hand currentHand = playerHands.get(currentHandIndex);
 			currentHand.addCard(dealCard());
-			currentHand.isBlackjack = isBlackjack(currentHand);
+			if (currentHand.isSplitAce) {
+				currentHand.isStanding = true; // split aces get exactly one card
+			}
 			menuNum = 0;
 			waitingForInput = true;
 		}
@@ -612,6 +677,11 @@ public class BlackjackUI extends AbstractUI {
 		
 		int netWinnings = 0;
 		for (Hand hand : playerHands) {
+			if (hand.isSurrendered) {
+				netWinnings -= hand.bet - hand.bet / 2;
+				continue;
+			}
+			
 			if (hand.isBusted) {
 				netWinnings -= hand.bet;
 				if (hand.isSplit) p.blackjackStats[21]++;
@@ -906,13 +976,15 @@ public class BlackjackUI extends AbstractUI {
 			
 			// Most split ranks
 			line.draw("", Color.WHITE);
-			line.draw("Splits by rank:", new Color(200, 200, 200));
+			line.draw("Splits by card value:", new Color(200, 200, 200));
 			
 			// Create array of rank counts with their indices
-			int[][] rankData = new int[13][2];
-			for (int i = 0; i < 13; i++) {
+			int[][] rankData = new int[10][2];
+			for (int i = 0; i < 10; i++) {
 				rankData[i][0] = i + 1; // rank
 				rankData[i][1] = p.blackjackStats[23 + i]; // count
+				// Older saves tracked Jack/Queen/King splits separately (slots 33-35); fold them into ten-value cards
+				if (i == 9) rankData[i][1] += p.blackjackStats[33] + p.blackjackStats[34] + p.blackjackStats[35];
 			}
 			
 			// Sort by count descending
@@ -920,7 +992,7 @@ public class BlackjackUI extends AbstractUI {
 			
 			// Show top 5 ranks
 			int shown = 0;
-			for (int i = 0; i < 13 && shown < 5; i++) {
+			for (int i = 0; i < 10 && shown < 5; i++) {
 				int rank = rankData[i][0];
 				int count = rankData[i][1];
 				if (count > 0) {
@@ -928,6 +1000,19 @@ public class BlackjackUI extends AbstractUI {
 					line.draw("  " + rankName + ": " + count + " (" + String.format("%.1f%%)", count * 100.0 / totalSplits), new Color(180, 220, 255));
 					shown++;
 				}
+			}
+		}
+		
+		// Surrenders section
+		int surrenders = p.blackjackStats[36];
+		if (surrenders > 0) {
+			line.draw("", Color.WHITE);
+			g2.setFont(gp.marumonica.deriveFont(Font.BOLD, 18F));
+			line.draw("SURRENDERS", new Color(255, 215, 0));
+			g2.setFont(gp.marumonica.deriveFont(Font.PLAIN, 16F));
+			line.draw("Total surrenders: " + surrenders, Color.WHITE);
+			if (games > 0) {
+				line.draw("Surrender rate: " + String.format("%.1f%%", surrenders * 100.0 / games), new Color(200, 200, 255));
 			}
 		}
 		
@@ -1014,8 +1099,8 @@ public class BlackjackUI extends AbstractUI {
 		}
 		
 		// Rules
-		int rulesX = gp.screenWidth - gp.tileSize * 3;
-		int rulesY = gp.screenHeight - (int) (gp.tileSize * 1.5);
+		int rulesX = gp.screenWidth - gp.tileSize * 4;
+		int rulesY = gp.screenHeight - (int) (gp.tileSize * 2.2);
 		g2.setFont(gp.marumonica.deriveFont(16F));
 		drawOutlinedText("• Bets: " + Player.BET_INC + " - " + Player.MAX_BET + " " + currency, rulesX, rulesY, new Color(170, 170, 170), Color.BLACK);
 		rulesY += gp.tileSize / 3;
@@ -1025,7 +1110,11 @@ public class BlackjackUI extends AbstractUI {
 		rulesY += gp.tileSize / 3;
 		drawOutlinedText("• Dealer hits soft 17", rulesX, rulesY, new Color(170, 170, 170), Color.BLACK);
 		rulesY += gp.tileSize / 3;
-		drawOutlinedText("• Can split any pair", rulesX, rulesY, new Color(170, 170, 170), Color.BLACK);
+		drawOutlinedText("• Split same-value cards", rulesX, rulesY, new Color(170, 170, 170), Color.BLACK);
+		rulesY += gp.tileSize / 3;
+		drawOutlinedText("• Split aces: 1 card each", rulesX, rulesY, new Color(170, 170, 170), Color.BLACK);
+		rulesY += gp.tileSize / 3;
+		drawOutlinedText("• Surrender: half back", rulesX, rulesY, new Color(170, 170, 170), Color.BLACK);
 	}
 	
 	private void drawDeck() {
@@ -1085,7 +1174,7 @@ public class BlackjackUI extends AbstractUI {
 		int minHandsWidth = 0;
 		for (int h = 0; h < playerHands.size(); h++) {
 			Hand hand = playerHands.get(h);
-			int handWidth = hand.cards.size() * cardWidth + (hand.cards.size() - 1) * cardSpacing;
+			int handWidth = getHandWidth(hand);
 			minHandsWidth += handWidth;
 		}
 		
@@ -1123,7 +1212,7 @@ public class BlackjackUI extends AbstractUI {
 				minHandsWidth = 0;
 				for (int h = 0; h < playerHands.size(); h++) {
 					Hand hand = playerHands.get(h);
-					int handWidth = hand.cards.size() * cardWidth + (hand.cards.size() - 1) * cardSpacing;
+					int handWidth = getHandWidth(hand);
 					minHandsWidth += handWidth;
 				}
 				totalHandsWidth = minHandsWidth + (playerHands.size() - 1) * dynamicHandSpacing;
@@ -1135,7 +1224,7 @@ public class BlackjackUI extends AbstractUI {
 		
 		for (int h = 0; h < playerHands.size(); h++) {
 			Hand hand = playerHands.get(h);
-			int handWidth = hand.cards.size() * cardWidth + (hand.cards.size() - 1) * cardSpacing;
+			int handWidth = getHandWidth(hand);
 			int handCenterX = currentX + handWidth / 2;
 			
 			// Draw hand indicator if multiple hands
@@ -1153,15 +1242,15 @@ public class BlackjackUI extends AbstractUI {
 			
 			// Draw cards
 			for (int i = 0; i < hand.cards.size(); i++) {
-				Card card = hand.cards.get(i);
 				int cardX = currentX + i * (cardWidth + cardSpacing);
-				g2.drawImage(card.getImage(), cardX, playerY, cardWidth, cardHeight, null);
+				drawHandCard(hand, i, cardX, playerY);
 			}
 			
 			// Draw hand total
 			int total = getHandTotal(hand);
 			String totalText = "Total: " + total;
 			if (hand.isBusted) totalText += " (BUST)";
+			if (hand.isSurrendered) totalText += " (Surrender)";
 			if (hand.isStanding) totalText += " (Stand)";
 			
 			g2.setFont(gp.marumonica.deriveFont(Font.BOLD, 16F));
@@ -1181,6 +1270,37 @@ public class BlackjackUI extends AbstractUI {
 		
 		// Reset cardSpacing to default for next frame
 		cardSpacing = -50;
+	}
+	
+	// Doubled hands: the single extra card is turned sideways. Split aces: the one dealt card is sideways.
+	private boolean isSidewaysCard(Hand hand, int index) {
+		return (hand.isDoubled && index == 2) || (hand.isSplitAce && index == 1);
+	}
+	
+	private int getHandWidth(Hand hand) {
+		int width = 0;
+		int n = hand.cards.size();
+		for (int i = 0; i < n; i++) {
+			width += isSidewaysCard(hand, i) ? cardHeight : cardWidth;
+			if (i < n - 1) width += cardSpacing;
+		}
+		return width;
+	}
+	
+	private void drawHandCard(Hand hand, int index, int x, int y) {
+		BufferedImage img = hand.cards.get(index).getImage();
+		if (!isSidewaysCard(hand, index)) {
+			g2.drawImage(img, x, y, cardWidth, cardHeight, null);
+			return;
+		}
+		
+		// Rotate 90 degrees around the center of the (wider) sideways slot
+		int centerX = x + cardHeight / 2;
+		int centerY = y + cardHeight / 2;
+		AffineTransform saved = g2.getTransform();
+		g2.rotate(Math.toRadians(90), centerX, centerY);
+		g2.drawImage(img, centerX - cardWidth / 2, centerY - cardHeight / 2, cardWidth, cardHeight, null);
+		g2.setTransform(saved);
 	}
 	
 	private void drawBettingUI() {
@@ -1312,9 +1432,9 @@ public class BlackjackUI extends AbstractUI {
 		Hand currentHand = playerHands.get(currentHandIndex);
 		
 		int panelWidth = gp.tileSize * 5;
-		int panelHeight = gp.tileSize * 5;
+		int panelHeight = gp.tileSize * 6;
 		int panelX = gp.tileSize / 2;
-		int panelY = gp.tileSize * 4;
+		int panelY = gp.tileSize * 3;
 		
 		drawPanelWithBorder(panelX, panelY, panelWidth, panelHeight, 200, Color.CYAN);
 		
@@ -1328,7 +1448,7 @@ public class BlackjackUI extends AbstractUI {
 		drawOutlinedText(title, titleX, titleY, Color.CYAN, Color.BLACK);
 		
 		// Menu options
-		String[] options = {"Hit", "Stand", "Double", "Split"};
+		String[] options = {"Hit", "Stand", "Double", "Split", "Surrender"};
 		int optionY = titleY + gp.tileSize / 4;
 		int optionX = panelX + gp.tileSize / 2;
 		
@@ -1355,6 +1475,11 @@ public class BlackjackUI extends AbstractUI {
 				g2.setFont(gp.marumonica.deriveFont(12F));
 				String doubleText = "(Double bet, hit once)";
 				drawOutlinedText(doubleText, optionX + 5, optionY + gp.tileSize / 3, new Color(200, 200, 200), Color.BLACK);
+				optionY += gp.tileSize / 4;
+			} else if (i == MENU_SURRENDER) {
+				g2.setFont(gp.marumonica.deriveFont(12F));
+				String surrenderText = "(Forfeit, get half back)";
+				drawOutlinedText(surrenderText, optionX + 5, optionY + gp.tileSize / 3, new Color(200, 200, 200), Color.BLACK);
 				optionY += gp.tileSize / 4;
 			} else if (i == MENU_SPLIT) {
 				g2.setFont(gp.marumonica.deriveFont(12F));
@@ -1500,7 +1625,7 @@ public class BlackjackUI extends AbstractUI {
 		p.winStreak++;
 		p.gamesWon++;
 		p.blackjackStats[1]++;
-		p.blackjackStats[8] += amt / 2;
+		p.blackjackStats[8] += amt - hand.bet; // profit only
 		if (p.coins > p.blackjackStats[10]) p.blackjackStats[10] = p.coins;
 		if (p.winStreak > p.blackjackStats[11]) p.blackjackStats[11] = p.winStreak;
 		p.blackjackStats[12] = 0;
@@ -1538,6 +1663,8 @@ public class BlackjackUI extends AbstractUI {
 		boolean isBusted;
 		boolean isDoubled;
 		boolean isSplit;
+		boolean isSplitAce;
+		boolean isSurrendered;
 		int insurance;
 		
 		public Hand() {
@@ -1629,7 +1756,7 @@ public class BlackjackUI extends AbstractUI {
 		case 7: return "Sevens";
 		case 8: return "Eights";
 		case 9: return "Nines";
-		case 10: return "Tens";
+		case 10: return "Ten-value cards";
 		case 11: return "Jacks";
 		case 12: return "Queens";
 		case 13: return "Kings";

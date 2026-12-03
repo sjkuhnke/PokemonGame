@@ -238,3 +238,70 @@ Not done (needs profiling first): memoizing `pickSlot` by post-faint state. The 
  
 Tests: the T30 fixtures with `PRUNE` on and off give the same pick; one `SelfPlay` run with `Perf.ON` for the counters; T22 unaffected (real battle path computes weights fresh).
  
+## 14. Betting-mode pivots honor the planned slot; move chance follows the move actually used
+Status: written, **not yet compiled or run**.
+ 
+### Pivot slot
+`BattleUI` (vs the human) and `SelfPlay` already send a side that pivots FIRST to the slot it planned (`faster.getStatusNum(Status.SWITCHING)`) and give a side that pivots second a free switch (`ReplacementChooser`). The two betting-mode turn loops, `SimBattleUI.turn()` and `Pokemon.simulateTurn` (the odds simulation behind `OddsRun`), still passed the pre-turn `fasterSwitchSlot` (always `FREE_SWITCH` for a pivot), so a planned pivot target was never honored there. That made the matrix's `Move->Switch->k` rows (which the simulator evaluates with the planned slot when the AI pivots first) disagree with what the betting battle played, and made the logged target wrong. Both loops now use the same expression as `BattleUI` / `SelfPlay`. `BattleUI.FREE_SWITCH = 0` and `NORMAL_SWITCH = 10`; a planned slot is stored as `-(slot + 1)` (-1..-6), so it cannot collide with either.
+ 
+When the AI pivots second the planned slot is still ignored by design: the replacement is chosen after the foe's move. The matrix already models this (its `->Switch->k` rows are identical in the columns where the foe outspeeds).
+ 
+### Move chance
+- `SimBattleUI.MoveOdds` (new): the chosen move and every move's share of the AI's move mix. `p1MoveOdds` / `p2MoveOdds` are reset each turn next to `p1Moves` / `p2Moves`, which are still filled (the chosen move's share) for any reader not seen here.
+- `AIV2.report` fills the odds. A pivot move is spread over one row per switch target, so the share shown is now the move's total over those rows (before: one row's share).
+- `Pokemon.writeMoveChance(msg, used)` prints the chance of the move that is actually announced. Same move as chosen: `[12.3% chance]` as before. A different move (Encore): `[forced move: 12.3% chance]`, or `[forced move]` if it was not one of the AI's options. The odds are consumed by the mon's first announcement, so a called move (Sleep Talk, Metronome) or a Dancer copy shows nothing, as before.
+### Switch reason text
+`Task.addSwapOutTask` printed `p1Switch` / `p2Switch` under "X withdrew Y!" for ANY swap-out of the recorded mon, naming the target the AI planned. Problems fixed:
+- When the AI pivots second the game brings out `ReplacementChooser`'s pick, so the line could name a different mon than the one that came in. `Trainer.swap` now passes the replacement to `Task.addSwapOutTask(oldP, newP, playerSide)`; if it is not the planned target the line reads `[Planned Osceloma, but Prismodon came in: it moved after the foe, so the replacement was chosen for the new board]`. The planned target and "was a pivot" are recorded with the reason (`p1SwitchTarget/p2SwitchTarget`, `p1SwitchPivot/p2SwitchPivot`, set by `AIV2.report`, reset each turn).
+- The consumption had a copy-paste slip: when `p1Switch` matched it cleared `p2Switch` and left `p1Switch` set, so the second AI's reason was lost when the first swapped, and the first's reason could be reused by a later swap-out of the same mon (Roar, a faint replacement). The logic moved into `SimBattleUI.takeSwitchReason(p, replacement)`, which clears only the matched plan.
+- The two-argument `Task.addSwapOutTask(p, playerSide)` is kept (replacement unknown, reason printed as recorded). `Trainer.swap` was its only caller in the files reviewed.
+## 15. Sleep priced from the exchange (the Multiscale part was reverted)
+Status: written, **not yet compiled or run**.
+ 
+### What stays
+`Evaluator.sleepCost(side, foeSide, weights, foeWeights, field)`: each lost turn costs the exchange it misses, from the same `bestRange` the matchup term reads. Free hits: the foe's best expected hit on the sleeper (as `calcRange` computes it, so abilities and items that change the hit are already in it), as a fraction of max HP at the sleeper's weight, capped at its remaining HP. Forgone offense: the sleeper's best expected hit on the foe, at the foe's weight, capped at the foe's HP, scaled by the sleeper's HP fraction. Times `sleepTurnsLost` and `SLEEP_HOLD`. Cheap against a weak foe, expensive against a strong one, applies to the foe's sleep too. The flat `sleepCost(side, field)` stays as the price when there is no foe to exchange with and for `EXCHANGE_SLEEP = false`.
+ 
+### What was reverted
+The Multiscale "one-hit asset" in the matchup term and in the sleep price (`oneHitAsset`, `hasFullHpReduction`, `unreducedFracOfMax`, `ONE_HIT_ASSETS`). It special-cased one ability on top of a damage range that already includes the reduction, and it did not address healing moves in general.
+ 
+### Debug output
+- The root and per-branch eval lines list the terms the fixed lists left out (`forced`, `charge`, `pending`, `sleep`, `buffer`) when not zero, so the printed terms add up to the eval.
+- They also print `in(my X% foe Y% slower|faster)`: the three inputs the live matchup was computed from (`Evaluator.matchupInputs`), so a matchup swing can be traced to the damage fractions and the speed order behind it.
+### Open: healing moves in general (see the Alchemy log)
+Poshorump (238/238, weight 1.99) against a foe expected to U-Turn (72%) or Spectral Thief (21%):
+ 
+| column | Alchemy | Ice Beam | Draco Meteor | Magic Missiles |
+|---|---|---|---|---|
+| U-Turn->Switch->4 | -177.8 | -179.9 | -185.9 | -194.0 |
+| Spectral Thief | -164.8 | -281.2 | -284.4 | -158.6 |
+ 
+- Against the predicted U-Turn the rows are within about 2 points. Ice Beam's branch gains +18.6 material (25% of its own HP lost, 54% of the incoming mon's dealt) and loses 21.4 on the matchup term (-74.2 against -52.8), so the two cancel.
+- Against Spectral Thief the attack rows lose about 116 (the 48% hit is charged as permanent) while Alchemy restores it. Alchemy is the row whose value barely depends on the foe's choice, so the equilibrium puts 93% on it.
+- The one-turn horizon only ever scores a heal row right after the heal (high HP) and an attack row right after the hit (low HP). The heal turn that an attack row would still have to spend later is not charged to it, and the hit is charged as if permanent.
+- Not decided yet: a general credit for HP a mon can restore with its own healing moves (read from the real move on a clone, not a per-move table), net of the turn it costs and gated by whether the mon survives to use it, applied to both sides. By the numbers above it would shrink the Spectral Thief gap but would not by itself change the U-Turn column, where the matchup term's HP sensitivity is the larger piece. The next run's `in(...)` output is meant to settle that before another change.
+### Tests
+`Phase8Tests` assertions on the flat sleep value (35 for an asleep full-HP mon) must be updated to the exchange price or run with `EXCHANGE_SLEEP = false`. `Evaluator.breakdown` still sums to `eval`. Add: a Rest row against a weak and a strong foe (the weak foe keeps Rest, the strong one drops it).
+ 
+## 16. The 1v1 matchup is scored once, with real knockout chances
+Status: written, **not yet compiled or run**. Needs the self-play A/B below before it is trusted: this term is a leaf of every evaluation.
+ 
+### Problem
+`Pokemon.matchupScore(myPercent, foePercent, iAmFaster)` read its two damage fractions as chances of a knockout ("defFrac is the chance the foe knocks me out before I act"), which expected damage is not. From the Alchemy log (Poshorump, `in(...)` output): the foe's best hit is about 164 HP in both rows, which the formula reads as 69% of my HP at 238/238 and 91% of my HP at 177/238, so losing 25% of its HP added about 22% "chance to die" and about -22 matchup points (-52.8 against -75.0), even though the foe has no real KO on either (crits aside) and the attack rows threaten a KO themselves. That swing cancelled the attack rows' +18.6 material gain and left a near-tie that healing won. The formula reproduces the logged number by hand: inputs (57%, 69%, slower) give -53.0 against the logged -52.8.
+ 
+The same formula was copied in three places: `Evaluator.activeMatchup` (leaf of every matrix cell), `SwitchInScorer` (the static replacement scorer and the simulator's candidate prefilter) and `MonWeights.duel` (the edge table behind mon weights and the escape cap).
+ 
+### Change
+- `Pokemon.matchupScore(atkFrac, atkKo, defFrac, defKo, iAmFaster)` (new): the damage fractions feed the chip and exposure terms, the knockout chances feed the kill, death and tempo terms. With each chance equal to its fraction it is exactly the old formula, and the old `matchupScore(int, double, boolean)` is now that call (same numbers).
+- `Evaluator.koChance(range, hp)` = `accuracy x koProb(hp)` (`koProb` has the crit mixture and Sturdy / Sash, not accuracy, as its doc says).
+- `Evaluator.matchupOf(me, myRange, foe, foeRange, iAmFaster)`: the one place that turns two ranges into a matchup score. `activeMatchup`, `SwitchInScorer.scoreEntered` and `MonWeights.duel` all call it now, so every static path scores a mon the way the leaf of a matrix cell does.
+- `Evaluator.KO_AWARE_MATCHUP` (on): off gives the old numbers for A/B self-play. Flip it only between battles (`SimCache.clear()`): the edge cache holds values computed with it.
+- `AIV2` debug: `in(my X% ko A%, foe Y% ko B%, slower|faster)`.
+### Behavior notes
+- A position where I threaten a KO and the foe does not now scores much better than before (rough hand estimate for the logged attack rows: about -75 before, positive before the cap after). The existing escape cap in `matchupTerm` bounds a winning live matchup by the foe's best bench answer, so how much of that survives depends on the foe's bench.
+- Chip and exposure are still HP-fraction based (the threat term charges 45 x the foe's hit as a fraction of my current HP), so a lower HP still costs something; it no longer costs a fake KO chance.
+- `MonWeights.duel` now uses `Evaluator.fracOf` (Sash / Sturdy aware) like the leaf does, instead of its own capped fraction, so edges of Sash and Sturdy holders at full HP change slightly.
+- The KO chance is that of the best-expected-damage move; a weaker move with a higher knockout chance is not scanned for.
+### Tests / checks
+- Tests that assert `matchupScore(int, double, boolean)` values still pass unchanged. Tests asserting live-matchup, `SwitchInScorer` or edge-table values need re-baselining.
+- Add: `matchupScore(a, a, d, d, f)` equals the old call; a slower mon facing a 91% hit that cannot KO scores above one facing a 91% hit that can; the Alchemy position (`in(...)` shows a small foe KO%, and the attack rows' live matchup is no longer worse than the heal row's).
+- Self-play: `KO_AWARE_MATCHUP` on vs off, same seeds, HARD, on (a) the usual teams and (b) heal-move teams: win rate, switch rate, how often a healing move is used at full HP, replacement agreement with the 4x4 cells.

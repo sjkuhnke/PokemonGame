@@ -242,7 +242,7 @@ public final class MonWeights {
 
 	/**
 	 * Both directions of one full-HP duel from ONE pair of best-range computations: {edge(m vs q), edge(q vs m)}, each as
-	 * matchupScore / 90. getFaster runs inside the scope so a speed tie is the deterministic id tiebreak, never a real Rng draw.
+	 * Evaluator.matchupOf / 90. getFaster runs inside the scope so a speed tie is the deterministic id tiebreak, never a real Rng draw.
 	 */
 	private static double[] duel(Pokemon mBase, Pokemon qBase, Field field) {
 		DamageRange mine, theirs;
@@ -253,11 +253,10 @@ public final class MonWeights {
 			mFaster = mBase.getFaster(qBase, 0, 0, field) == mBase;
 			qFaster = qBase.getFaster(mBase, 0, 0, field) == qBase;
 		}
-		double mFrac = mine == null ? 0 : Math.min(1.0, mine.expectedCapped(qBase.getStat(0)) / qBase.getStat(0));
-		double qFrac = theirs == null ? 0 : Math.min(1.0, theirs.expectedCapped(mBase.getStat(0)) / mBase.getStat(0));
+		// Full-HP baselines (currentHP == max), scored by the same function as the matrix's leaf.
 		return new double[] {
-				mBase.matchupScore((int) Math.round(mFrac * 100), qFrac * 100, mFaster) / 90.0,
-				qBase.matchupScore((int) Math.round(qFrac * 100), mFrac * 100, qFaster) / 90.0 };
+				Evaluator.matchupOf(mBase, mine, qBase, theirs, mFaster) / 90.0,
+				Evaluator.matchupOf(qBase, theirs, mBase, mine, qFaster) / 90.0 };
 	}
 
 	/**

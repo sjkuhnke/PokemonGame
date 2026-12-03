@@ -576,33 +576,56 @@ public class Pokemon implements Serializable {
 
 	/**
 	 * Continuous expected-value score for a 1v1 matchup exchange, roughly -90 to +90 (positive = good for me).
+	 * <p>
+	 * This overload reads the two damage fractions ALSO as the chances of a knockout, which they are not: an expected hit of 91% of
+	 * my HP is almost never a KO, and one of 69% never is. Callers that have a {@code DamageRange} should use
+	 * {@link #matchupScore(double, double, double, double, boolean)} (see {@code Evaluator.matchupOf}). Kept for callers that only
+	 * have the fractions; it is that method with each chance set equal to its fraction.
 	 * @param myMaxMoveScore      my best move's damage against the foe, as a percent of the foe's current HP (callers pass the expected damage, capped at the HP)
 	 * @param foeMaxDamagePercent the foe's best move's damage against me, as a percent of my current HP
 	 * @param iAmFaster           whether I act first this turn
 	 */
 	public double matchupScore(int myMaxMoveScore, double foeMaxDamagePercent, boolean iAmFaster) {
-		double atkFrac = Math.min(myMaxMoveScore, 100.0) / 100.0;
-		double defFrac = Math.min(foeMaxDamagePercent, 100) / 100.0;
-		
+		double atk = Math.min(myMaxMoveScore, 100.0) / 100.0;
+		double def = Math.min(foeMaxDamagePercent, 100) / 100.0;
+		return matchupScore(atk, atk, def, def, iAmFaster);
+	}
+
+	/**
+	 * The same exchange with each quantity in the role it plays: the damage FRACTIONS (how much of the other's HP the best move
+	 * takes: chip credit for me, exposure for me) and the KNOCKOUT chances (whether the exchange ends: a kill, or my death).
+	 * With both chances equal to their fractions this is exactly the older {@link #matchupScore(int, double, boolean)}.
+	 * @param atkFrac my best move's expected damage as a fraction (0..1) of the foe's current HP
+	 * @param atkKo   chance one use of that move knocks the foe out (0..1)
+	 * @param defFrac the foe's best move's expected damage as a fraction (0..1) of my current HP
+	 * @param defKo   chance one use of the foe's move knocks me out (0..1)
+	 * @param iAmFaster whether I act first this turn
+	 */
+	public double matchupScore(double atkFrac, double atkKo, double defFrac, double defKo, boolean iAmFaster) {
+		atkFrac = Math.max(0, Math.min(1, atkFrac));
+		atkKo = Math.max(0, Math.min(1, atkKo));
+		defFrac = Math.max(0, Math.min(1, defFrac));
+		defKo = Math.max(0, Math.min(1, defKo));
+
 		double value;
 		if (iAmFaster) {
-			// atkFrac is the chance I knock the foe out before it acts at all.
+			// atkKo is the chance I knock the foe out before it acts at all.
 			double ifSurvivedFoeTurn = atkFrac * CHIP_WEIGHT
-					- defFrac * Math.abs(DEATH_VALUE)
-					- (1 - defFrac) * defFrac * THREAT_WEIGHT;
-			value = atkFrac * KILL_VALUE + (1 - atkFrac) * ifSurvivedFoeTurn;
+					- defKo * Math.abs(DEATH_VALUE)
+					- (1 - defKo) * defFrac * THREAT_WEIGHT;
+			value = atkKo * KILL_VALUE + (1 - atkKo) * ifSurvivedFoeTurn;
 		} else {
-			// defFrac is the chance the foe knocks me out before I act at all.
-			double ifSurvivedToAct = atkFrac * (KILL_VALUE - defFrac * DELAY_WEIGHT)
-					+ (1 - atkFrac) * (atkFrac * CHIP_WEIGHT - defFrac * THREAT_WEIGHT);
-			value = defFrac * DEATH_VALUE + (1 - defFrac) * ifSurvivedToAct;
+			// defKo is the chance the foe knocks me out before I act at all.
+			double ifSurvivedToAct = atkKo * (KILL_VALUE - defFrac * DELAY_WEIGHT)
+					+ (1 - atkKo) * (atkFrac * CHIP_WEIGHT - defFrac * THREAT_WEIGHT);
+			value = defKo * DEATH_VALUE + (1 - defKo) * ifSurvivedToAct;
 		}
-		
+
 		// Pure tempo value only matters in the genuine "nothing dies" region -
 		// fades out as kill probabilities take over, since in that region the
 		// KO/DEATH terms already dominate.
-		value += (iAmFaster ? TEMPO_WEIGHT : -TEMPO_WEIGHT) * (1 - atkFrac) * (1 - defFrac);
-		
+		value += (iAmFaster ? TEMPO_WEIGHT : -TEMPO_WEIGHT) * (1 - atkKo) * (1 - defKo);
+
 		return value;
 	}
 	/**
@@ -1957,32 +1980,21 @@ public class Pokemon implements Serializable {
 		}
 		double effectiveAccuracy = getEffectiveAccuracy(move, foe, field, foeAbility, first);
 
-		if (effectiveAccuracy <= 1.0 && move != Move.POP_POP && (!hit(effectiveAccuracy * 100) || foe.hasStatus(Status.SEMI_INV))) {
+		if (move != Move.POP_POP && !rollAccuracy(effectiveAccuracy, foe)) {
 			ctx.moveType = MoveType.MISS;
 			ctx.shouldAnimate = false;
 			announceMove(move, foe, ctx);
-			Task.addTask(Task.TEXT, move.getMissString(this, foe));
-			if (recordsStats()) field.misses++;
-			if (move == Move.HI_JUMP_KICK) {
-				this.damage(this.getStat(0) / 2.0, foe, this.nickname + " kept going and crashed!");
-				if (this.currentHP < 0) {
-					this.faint(true, foe);
-				}
-			}
-			if (this.getItem(field) == Item.BLUNDER_POLICY) {
-				Task.addTask(Task.TEXT, this.nickname + " used its " + item.toString() + "!");
-				stat(this, 4, 2, foe);
-				this.consumeItem(foe);
-			}
-			endMove();
-			this.outCount = 0;
-			this.moveMultiplier = 1;
-			this.rollCount = 1;
-			this.metronome = -1;
-			return; // Check for miss
+			handleMiss(move, foe);
+			return;
 		}
 		
 		int numHits = move.getNumHits(this, this.trainer == null ? null : this.trainer.team);
+		
+		boolean hitLands = move != Move.POP_POP || rollAccuracy(effectiveAccuracy, foe);
+		if (!hitLands) {
+			ctx.moveType = MoveType.MISS;
+			ctx.shouldAnimate = false;
+		}
 		
 		if (noTarget && !(move.cat == 2 && acc > 100)) ctx.shouldAnimate = false;
 		String moveText = announceMove(move, foe, ctx);
@@ -2005,29 +2017,17 @@ public class Pokemon implements Serializable {
 				break;
 			}
 			
-			if (hit > 1 && move.cat != 2) {
+			if (move == Move.POP_POP && hit > 1) hitLands = rollAccuracy(effectiveAccuracy, foe);
+			
+			if (hit > 1 && move.cat != 2 && hitLands) {
 				Task t = Task.addMoveAnimTask(move, "", this, foe, ctx.phase, ctx.resolvedType);
 				t.wipe = true;
 			}
 			
-			if (move == Move.POP_POP) {
-				if (effectiveAccuracy <= 1.0 && (!hit(effectiveAccuracy * 100) || foe.hasStatus(Status.SEMI_INV))) {
-					ctx.moveType = MoveType.MISS;
-					ctx.shouldAnimate = false;
-					Task.addTask(Task.TEXT, move.getMissString(this, foe));
-					if (recordsStats()) field.misses++;
-					if (this.getItem(field) == Item.BLUNDER_POLICY) {
-						stat(this, 4, 2, foe);
-						this.consumeItem(foe);
-					}
-					endMove();
-					this.outCount = 0;
-					this.moveMultiplier = 1;
-					this.rollCount = 1;
-					this.metronome = -1;
-					hits--;
-					continue; // Check for miss
-				}
+			if (!hitLands) {
+				handleMiss(move, foe);
+				hits--;
+				continue;
 			}
 			
 			if (moveType == PType.FIRE && foeAbility == Ability.FLASH_FIRE && !(move.cat == 2 && acc > 100) && foe.getItem(field) != Item.RING_TARGET) {
@@ -3178,6 +3178,29 @@ public class Pokemon implements Serializable {
 		if (gp.gameState == GamePanel.SIM_BATTLE_STATE && !SimContext.active()) msg = writeMoveChance(msg, move);
 		if (announce) Task.addTask(Task.TEXT, msg);
 		return msg;
+	}
+	
+	private boolean rollAccuracy(double effectiveAccuracy, Pokemon foe) {
+		return effectiveAccuracy > 1.0 || (hit(effectiveAccuracy * 100) && !foe.hasStatus(Status.SEMI_INV));
+	}
+	
+	private void handleMiss(Move move, Pokemon foe) {
+		Task.addTask(Task.TEXT, move.getMissString(this, foe));
+		if (recordsStats()) field.misses++;
+		if (move == Move.HI_JUMP_KICK) {
+			this.damage(this.getStat(0) / 2.0, foe, this.nickname + " kept going and crashed!");
+			if (this.currentHP < 0) this.faint(true, foe);
+		}
+		if (this.getItem(field) == Item.BLUNDER_POLICY) {
+			Task.addTask(Task.TEXT, this.nickname + " used its " + item.toString() + "!");
+			stat(this, 4, 2, foe);
+			this.consumeItem(foe);
+		}
+		endMove();
+		this.outCount = 0;
+		this.moveMultiplier = 1;
+		this.rollCount = 1;
+		this.metronome = -1;
 	}
 
 	/**

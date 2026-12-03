@@ -11,7 +11,7 @@ import pokemon.Trainer;
  * The entry-quality half of {@link ReplacementChooser} (the one forced-replacement function shared by the real battle and
  * the simulator): how good is this bench mon against the foe once it has been sent in?
  * <p>
- * score = {@code matchupScore} of the candidate against {@code foe} AFTER it has switched in (entry hazards and entry
+ * score = {@link Evaluator#matchupOf} (the same 1v1 score the matrix's leaf uses) of the candidate against {@code foe} AFTER it has switched in (entry hazards and entry
  * abilities applied, in a private sim shell and a {@link SimContext} so no Task/UI/recorder/RNG side effects), from the
  * two sides' best expected-damage moves ({@link Evaluator#bestRange}) and who moves first. Higher is better. The scale
  * is {@code matchupScore}'s (about -90..+90).
@@ -67,9 +67,7 @@ public final class SwitchInScorer {
 			DamageRange myR = Evaluator.bestRange(me, foeClone, fc);
 			DamageRange foeR = Evaluator.bestRange(foeClone, me, fc);
 			boolean iAmFaster = me.getFaster(foeClone, 0, 0, fc) == me;
-			double myFrac = Evaluator.fracOf(myR, foeClone.currentHP);
-			double foeFrac = Evaluator.fracOf(foeR, me.currentHP);
-			return (int) Math.round(me.matchupScore((int) Math.round(myFrac * 100), foeFrac * 100, iAmFaster));
+			return (int) Math.round(Evaluator.matchupOf(me, myR, foeClone, foeR, iAmFaster));
 		} finally {
 			Pokemon.field = prevField;
 		}
