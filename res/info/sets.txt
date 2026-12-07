@@ -1421,3 +1421,291 @@ Ability: Smoke Session
 - Thunder/Zap Cannon
 - Leaf Storm/Nasty Plot
 - Leech Seed/Strength Sap
+
+Cinneroph @ Belue Berry/White Herb
+Adamant Nature
+Ability: Weak Armor
+- Iron Head
+- Hex Claw/Mana Punch
+- Acrobatics
+- Swords Dance
+
+Cinneroph @ Rocky Helmet
+Impish Nature
+Ability: Iron Barbs
+- Spiky Shield
+- U-Turn
+- Snarl/Captivate
+- Mana Punch
+
+Cinneroph @ Choice Band
+Jolly Nature
+Ability: Tough Claws
+- Iron Head
+- Hex Claw/Mana Punch/Trick Tackle
+- Light Speed/Liquidation
+- U-Turn
+
+Suvinero @ Terrain Extender
+Naughty Nature
+Ability: Electric Surge
+- Plasma Fists
+- Hex Claw/Mana Punch/Trick Tackle
+- Volt Switch
+- Meteor Assault
+
+Suvinero @ Power Herb
+Adamant Nature
+Ability: Galvanize
+- Giga Impact
+- Whip Smash/Extreme Speed
+- Magical Crash
+- Acrobatics/U-Turn
+
+Whiskers @ Eviolite
+Adamant Nature
+Ability: Guts/Moxie
+- Light Speed
+- Bulk Up
+- Beefy Bash/Drain Punch
+- Ice Spinner
+
+Whiskeroar @ Choice Band/Assault Vest
+Adamant Nature
+Ability: No Guard
+- Beefy Bash/Sky Uppercut
+- Trick Tackle
+- Dynamic Punch
+- Stone Edge/Will-O-Wisp
+
+Whiskeroar @ Power Herb
+Adamant Nature
+Ability: Adaptability
+- Beefy Bash/Sky Uppercut
+- Magical Crash
+- Acrobatics
+- Mach Punch
+
+Whiskeroar @ Clear Amulet/Shell Bell/Leftovers/Sitrus Berry/Enigma Berry
+Adamant Nature
+Ability: Justified/Adaptability
+- Bulk Up
+- Drain Punch
+- Crunch/Power-Up Punch
+- Mana Punch
+
+Ninjask @ Focus Sash
+Adamant Nature
+Ability: Speed Boost
+- X-Scissor
+- Protect/Sticky Web
+- Swords Dance
+- Baton Pass
+
+Ninjask @ Choice Band
+Adamant Nature
+Ability: Tinted Lens
+- U-Turn
+- Giga Impact
+- Aerial Ace/Shadow Claw
+- X-Scissor
+
+Ninjask @ Power Herb
+Adamant Nature
+Ability: Tinted Lens
+- U-Turn
+- Giga Impact
+- Acrobatics
+- Fell Stinger
+
+Ninjask @ Focus Sash
+Adamant Nature
+Ability: Swarm
+- U-Turn
+- X-Scissor
+- Fell Stinger
+- Acrobatics
+
+Shedinja @ Heavy-Duty Boots/Safety Goggles/Focus Sash/Lum Berry
+Adamant Nature
+Ability: Wonder Guard
+- Will-O-Wisp/Toxic
+- U-Turn
+- Shadow Sneak/Poltergeist
+- Arcane Spell/Sticky Web
+
+Shelnado @ Choice Specs
+Modest Nature
+Ability: Swift Swim
+- Water Spout
+- Shadow Ball
+- Hydro Vortex
+- Hurricane/Aeroblast/Focus Blast
+
+Shelnado @ Enigma Berry
+Timid/Bold Nature
+Ability: Regenerator
+- Will-O-Wisp/Toxic/Frostbind
+- Hex
+- Flip Turn/Volt Switch/U-Turn
+- Hydro Vortex/Scald
+
+Shelnado @ White Herb
+Modest Nature
+Ability: Shell Armor
+- Shell Smash
+- Hydro Vortex
+- Shadow Ball
+- Focus Blast/Freeze-Dry
+
+Daray @ Eviolite
+Bold Nature
+Ability: Unaware
+- Volt Switch
+- Whirlpool/Haze/Scald
+- Roost
+- Defog/Ice Beam
+
+Spinaquata @ Choice Scarf
+Modest Nature
+Ability: Drizzle
+- Water Spout
+- Volt Switch
+- Hurricane/Weather Ball
+- Draco Meteor/Dragon Pulse
+
+Spinaquata @ Damp Rock
+Jolly Nature
+Ability: Drizzle
+- Wave Crash/Liquidation
+- Dragon Dance/Flip Turn
+- Ice Spinner/Roost
+- Outrage
+
+Spinaquata @ Enigma Berry/Heavy-Duty Boots/Life Orb
+Naive/Hasty/Serious Nature
+Ability: Lightning Rod
+- Draco Meteor
+- Flip Turn
+- Scald/Wave Crash
+- Ice Beam/Roost/Defog
+
+Gyarados @ Cell Battery/Eject Pack/Heavy-Duty Boots
+Impish Nature
+Ability: Intimidate
+- Thunder Wave/Defog
+- Dragon Ascent
+- Liquidation
+- Earthquake
+
+Gyarados @ Choice Band
+Adamant/Jolly Nature
+Ability: Moxie
+- Liquidation
+- Dragon Ascent
+- Aqua Jet
+- Ice Spinner/Earthquake
+
+Gyarados @ Choice Scarf
+Adamant Nature
+Ability: Moxie
+- Waterfall
+- Dragon Ascent
+- Earthquake
+- Ice Spinner
+
+Gyarados @ White Herb/Clear Amulet
+Adamant Nature
+Ability: Moxie
+- Waterfall
+- Dragon Dance
+- Earthquake/Ice Spinner/Crunch
+- Dragon Ascent
+
+Gyarados @ Weakness Policy/Heavy-Duty Boots
+Jolly Nature
+Ability: Multiscale
+- Waterfall
+- Dragon Dance
+- Earthquake/Ice Spinner
+- Dragon Ascent
+
+Swalot-X @ Black Sludge
+Bold Nature
+Ability: Black Hole
+- Acid Spray/Belch
+- Toxic/Lava Surf
+- Slack Off
+- Radio Burst/Star Storm
+
+Swalot-X @ Black Sludge
+Calm Nature
+Ability: Black Hole
+- Calm Mind/Defog
+- Desolate Void
+- Disenchant/Focus Blast/Earth Power
+- Sludge Wave
+
+Swalot-X @ Black Sludge
+Relaxed Nature
+Ability: Black Hole/Sticky Hold/Cloud Nine
+- Trick Room
+- Abduct
+- Sludge Wave/Sludge Bomb
+- Focus Blast/Lava Surf
+
+Swalot-X @ Kee Berry
+Bold Nature
+Ability: Cloud Nine
+- Body Press
+- Acid Armor
+- Supernova Explosion/Spacial Rend
+- Sludge Bomb
+
+Swalot-X @ Leftovers
+Bold/Calm Nature
+Ability: Sticky Hold
+- Yawn
+- Whirlpool
+- Acid Spray
+- Abduct/Protect
+
+Poshorump @ Choice Specs
+Modest Nature
+Ability: Swift Swim
+- Hydro Pump/Thunder
+- Draco Meteor
+- Arcane Spell
+- Switcheroo/Alchemy
+
+Poshorump @ Life Orb
+Jolly Nature
+Ability: Magic Guard
+- Dragon Darts
+- Earthquake/Dragon Dance
+- Wave Crash
+- Hex Claw
+
+Poshorump @ Life Orb
+Timid Nature
+Ability: Magic Guard
+- Draco Meteor
+- Spacial Rend/Power Gem/Dark Pulse/Energy Ball/Thunderbolt/Disenchant/Photon Geyser
+- Arcane Spell
+- Magic Reflect
+
+Poshorump @ Binding Band
+Timid Nature
+Ability: Wonder Skin
+- Spellbind
+- Vanishing Act
+- Dragon Pulse
+- Alchemy
+
+Poshorump @ Power Herb
+Jolly Nature
+Ability: Wonder Skin
+- Magical Crash
+- Dragon Darts
+- Flip Turn
+- Healing Circle/Deck Change

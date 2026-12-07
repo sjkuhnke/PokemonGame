@@ -125,7 +125,7 @@
 147|Suvinero     |ELECTRIC|MAGIC   |ELECTRIC_SURGE    |MOTOR_DRIVE       |GALVANIZE         |[75, 105, 70, 95, 75, 125]    |51.0  |35 |FIELD       |FIELD       |Sky Guardian            |4|220|
 148|Whiskie      |FIGHTING|NORMAL  |GUTS              |MOXIE             |NO_GUARD          |[35, 65, 45, 15, 40, 45]      |35.6  |100|FIELD       |HUMAN$LIKE  |Scrapper                |4|45 |
 149|Whiskers     |FIGHTING|LIGHT   |GUTS              |MOXIE             |NO_GUARD          |[95, 125, 105, 25, 75, 50]    |100.9 |65 |FIELD       |HUMAN$LIKE  |Prizefighter            |4|135|
-150|Whiskeroar   |FIGHTING|MAGIC   |ADAPTABILITY      |JUSTIFIED         |NO_GUARD          |[95, 130, 100, 85, 75, 55]    |145.1 |35 |FIELD       |HUMAN$LIKE  |Heavyweight             |4|220|
+150|Whiskeroar   |FIGHTING|MAGIC   |ADAPTABILITY      |JUSTIFIED         |NO_GUARD          |[105, 160, 110, 35, 75, 55]   |145.1 |35 |FIELD       |HUMAN$LIKE  |Heavyweight             |4|220|
 78 |Nincada      |BUG     |GROUND  |COMPOUND_EYES     |TINTED_LENS       |SWARM             |[31, 45, 90, 30, 30, 40]      |12.1  |255|BUG         |BUG         |Trainee                 |1|53 |
 79 |Ninjask      |BUG     |FLYING  |SPEED_BOOST       |TINTED_LENS       |SWARM             |[61, 90, 45, 50, 50, 160]     |26.5  |120|BUG         |BUG         |Ninja                   |1|160|
 80 |Shedinja     |BUG     |GHOST   |WONDER_GUARD      |WONDER_GUARD      |WONDER_GUARD      |[1, 90, 45, 30, 30, 40]       |2.6   |45 |UNDISCOVERED|UNDISCOVERED|Shed                    |1|83 |
@@ -259,7 +259,7 @@
 -6 |Gulpin       |POISON  |null    |STICKY_HOLD       |GOOEY             |SIMPLE            |[80, 43, 53, 43, 53, 40]      |22.7  |225|AMORPHOUS   |AMORPHOUS   |Stomach                 |2|60 |
 -7 |Swalot       |POISON  |null    |STICKY_HOLD       |GOOEY             |SIMPLE            |[120, 73, 83, 73, 83, 55]     |176.4 |75 |AMORPHOUS   |AMORPHOUS   |Stomach                 |2|163|
 157|Gulpin-X     |GALACTIC|POISON  |BLACK_HOLE        |BLACK_HOLE        |BLACK_HOLE        |[75, 38, 63, 53, 58, 45]      |105.5 |200|AMORPHOUS   |ALIEN       |                        |2|90 |
-158|Swalot-X     |GALACTIC|POISON  |BLACK_HOLE        |STICKY_HOLD       |CLOUD_NINE        |[150, 39, 80, 93, 95, 40]     |999.9 |65 |AMORPHOUS   |ALIEN       |                        |2|223|
+158|Swalot-X     |GALACTIC|POISON  |BLACK_HOLE        |STICKY_HOLD       |CLOUD_NINE        |[150, 39, 80, 93, 95, 40]     |9999.9|65 |AMORPHOUS   |ALIEN       |                        |2|223|
 221|Plasamp      |GALACTIC|STEEL   |STARBORN          |LEVITATE          |MYSTIC_ABSORB     |[60, 55, 70, 90, 70, 65]      |88.1  |50 |ALIEN       |ALIEN       |                        |2|85 |
 222|Genieova     |GALACTIC|STEEL   |STARBORN          |LEVITATE          |DJINN1S_FAVOR     |[90, 70, 105, 120, 95, 90]    |619.2 |15 |ALIEN       |ALIEN       |                        |2|215|
 184|Elgyem       |GALACTIC|PSYCHIC |COSMIC_WARP       |PARASOCIAL        |ANALYTIC          |[55, 55, 55, 85, 55, 30]      |19.8  |125|ALIEN       |HUMAN$LIKE  |Cerebral                |0|67 |
