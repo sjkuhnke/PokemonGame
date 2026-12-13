@@ -80,16 +80,6 @@ public final class PlayerReader {
 		}
 	}
 
-	/**
-	 * The Protect family as this engine implements it (the {@code case DETECT / PROTECT / LAVA_LAIR / OBSTRUCT /
-	 * SPIKY_SHIELD / AQUA_VEIL} group in {@code Pokemon.move}): moves that give the user {@code Status.PROTECT} for the turn.
-	 * Add a new variant here when you add one to that group.
-	 */
-	public static boolean isProtectLike(Move m) {
-		return m == Move.PROTECT || m == Move.DETECT || m == Move.LAVA_LAIR || m == Move.OBSTRUCT || m == Move.SPIKY_SHIELD
-				|| m == Move.AQUA_VEIL;
-	}
-
 	// ---- reading a decision ----
 
 	/**
@@ -130,7 +120,7 @@ public final class PlayerReader {
 				switchColMask |= 1L << a.slot;
 			} else {
 				bestStayAll = Math.min(bestStayAll, v[j]);
-				if (isProtectLike(a.move)) protectAvailable = true;
+				if (a.move.isProtect()) protectAvailable = true;
 				else bestStay = Math.min(bestStay, v[j]);
 			}
 		}
@@ -141,7 +131,7 @@ public final class PlayerReader {
 			Action a = P.get(j);
 			if (a.kind == ActionKind.SWITCH) {
 				if (v[j] <= bestSwitch + BEST_TOL) bestBackMask |= 1L << a.slot;
-			} else if (a.move != null && !isProtectLike(a.move) && v[j] <= bestStay + BEST_TOL) {
+			} else if (a.move != null && !a.move.isProtect() && v[j] <= bestStay + BEST_TOL) {
 				bestMoves.add(a.move);
 			}
 		}
@@ -165,7 +155,7 @@ public final class PlayerReader {
 	static ActionClass classOf(Action p, Set<Move> bestMoves, long bestBackMask) {
 		if (p.kind == ActionKind.SWITCH) return (bestBackMask & (1L << p.slot)) != 0 ? ActionClass.SWITCH_BEST : ActionClass.SWITCH_OTHER;
 		if (p.move == null) return ActionClass.STAY_OTHER;
-		if (isProtectLike(p.move)) return ActionClass.STAY_PROTECT;
+		if (p.move.isProtect()) return ActionClass.STAY_PROTECT;
 		return bestMoves.contains(p.move) ? ActionClass.STAY_BEST : ActionClass.STAY_OTHER;
 	}
 
@@ -234,7 +224,7 @@ public final class PlayerReader {
 		String note;
 		if (used >= 0) {
 			Move m = prev.moveset[used].move;
-			if (m != null && isProtectLike(m)) {
+			if (m != null && m.isProtect()) {
 				cls = ActionClass.STAY_PROTECT;
 				note = "used " + m + " (a Protect move)";
 			} else if (m != null && bestMoves.contains(m)) {

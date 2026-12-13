@@ -308,7 +308,7 @@ public final class Phase6Tests {
 		for (int j = 0; j < cols; j++) {
 			for (int i = 0; i < p.eq.x.length; i++) v[j] += p.eq.x[i] * p.M[i][j];
 			if (p.P.get(j).kind == ActionKind.SWITCH) bestSwitch = Math.min(bestSwitch, v[j]);
-			else if (!PlayerReader.isProtectLike(p.P.get(j).move)) bestStay = Math.min(bestStay, v[j]);
+			else if (!p.P.get(j).move.isProtect()) bestStay = Math.min(bestStay, v[j]);
 		}
 		int stayBest = 0, switchBest = 0;
 		for (int j = 0; j < cols; j++) {
@@ -318,7 +318,7 @@ public final class Phase6Tests {
 				boolean inBand = v[j] <= bestSwitch + PlayerReader.BEST_TOL;
 				check("switch column " + j + " is SWITCH_BEST exactly when it is within BEST_TOL of the lowest AI payoff", (c == ActionClass.SWITCH_BEST) == inBand);
 				if (inBand) switchBest++;
-			} else if (PlayerReader.isProtectLike(a.move)) {
+			} else if (a.move.isProtect()) {
 				check("a Protect-family move is STAY_PROTECT, whatever its payoff", c == ActionClass.STAY_PROTECT);
 			} else {
 				boolean inBand = a.move != null && v[j] <= bestStay + PlayerReader.BEST_TOL;
@@ -329,7 +329,7 @@ public final class Phase6Tests {
 		boolean anyStay = false, anySwitch = false;
 		for (Action a : p.P) {
 			if (a.kind == ActionKind.SWITCH) anySwitch = true;
-			else if (!PlayerReader.isProtectLike(a.move)) anyStay = true;
+			else if (!a.move.isProtect()) anyStay = true;
 		}
 		check("a best stay is marked whenever there is a non-Protect stay column", !anyStay || stayBest >= 1);
 		check("a best switch is marked whenever there is a switch column", !anySwitch || switchBest >= 1);

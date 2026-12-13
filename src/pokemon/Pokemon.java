@@ -1875,6 +1875,7 @@ public class Pokemon implements Serializable {
 			if (contact) {
 				if (foe.lastMoveUsed == Move.OBSTRUCT) foe.stat(this, 1, -2, foe);
 				if (foe.lastMoveUsed == Move.LAVA_LAIR) burn(false, foe);
+				if (foe.lastMoveUsed == Move.BANEFUL_BUNKER) poison(false, foe);
 				if (foe.lastMoveUsed == Move.SPIKY_SHIELD) {
 					this.damage(this.getHPAmount(1.0/8), foe);
 					Task.addTask(Task.TEXT, this.nickname + " was hurt!");
@@ -4699,6 +4700,7 @@ public class Pokemon implements Serializable {
 		case DETECT:
 		case PROTECT:
 		case LAVA_LAIR:
+		case BANEFUL_BUNKER:
 		case OBSTRUCT:
 		case SPIKY_SHIELD:
 		case AQUA_VEIL:

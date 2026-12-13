@@ -54,6 +54,7 @@ public enum Move {
 	AURORA_VEIL(0,1000,0,0,2,0,PType.ICE,"Can only be used in SNOW, reduces both physical and special damage on user's team recieved for 5 turns",false,10),
 	AUTOTOMIZE(0,1000,0,0,2,0,PType.STEEL,"Raises user's Speed by 2 and reduces user's weight by 220 lbs",false,15),
 	BABY$DOLL_EYES(0,100,0,0,2,1,PType.LIGHT,"Lowers foe's Attack by 1, increased priority",false,30),
+	BANEFUL_BUNKER(0,1000,0,0,2,4,PType.POISON,"User protects itself, can't be used in succession. Poisons foe if they make contact",false,5),
 	BATON_PASS(0,1000,0,0,2,0,PType.NORMAL,"Causes user to switch and passes all stat changes and volatile status conditions with it",false,3),
 	BEAT_UP(12,100,0,0,0,0,PType.DARK,"Attacks once per healthy Pokemon on your team",false,10),
 	BEEFY_BASH(100,85,50,0,0,-1,PType.FIGHTING,"% chance to paralyze foe, moves last",true,5),
@@ -887,7 +888,7 @@ public enum Move {
 
 		// Description
 		JLabel descriptionLabel = new JLabel();
-		String text = Item.breakString(getDescription(user.getPlayer()), 65);
+		String text = Item.breakString(getDescription(Pokemon.gp == null ? null : user.getPlayer()), 65);
 		text = text.replace("\n", "<br>");
 		descriptionLabel.setText("<html>" + text + "</html>");
 		descriptionLabel.setOpaque(false);
@@ -1133,6 +1134,7 @@ public enum Move {
 		result.add(DETECT);
 		result.add(PROTECT);
 		result.add(LAVA_LAIR);
+		result.add(BANEFUL_BUNKER);
 		result.add(OBSTRUCT);
 		result.add(SPIKY_SHIELD);
 		result.add(ENDURE);
@@ -1554,6 +1556,7 @@ public enum Move {
 		result.add(PROTECT);
 		result.add(DETECT);
 		result.add(LAVA_LAIR);
+		result.add(BANEFUL_BUNKER);
 		result.add(OBSTRUCT);
 		result.add(SPIKY_SHIELD);
 		result.add(AQUA_VEIL);

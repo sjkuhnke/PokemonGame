@@ -2314,7 +2314,9 @@ public class UI extends AbstractUI {
 			}
 		}
 		
-		if (gp.keyH.sPressed && type != 7 && type != 18) {
+		boolean cancellable = type != 7 && type != 18;
+		
+		if (gp.keyH.sPressed && cancellable) {
 			gp.keyH.sPressed = false;
 			currentTask = null;
 			tasks.clear();
@@ -2326,7 +2328,7 @@ public class UI extends AbstractUI {
 			commandNum = 1 - Math.abs(commandNum);
 		}
 		
-		drawToolTips("OK", null, "Back", null);
+		drawToolTips("OK", null, cancellable ? "Back" : null, null);
 	}
 
 	private void drawFossilScreen(Bag bag) {

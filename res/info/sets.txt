@@ -1630,45 +1630,93 @@ Ability: Multiscale
 - Earthquake/Ice Spinner
 - Dragon Ascent
 
-Swalot-X @ Black Sludge
+Starmie @ Leftovers/Heavy-Duty Boots/Sitrus Berry
 Bold Nature
-Ability: Black Hole
-- Acid Spray/Belch
-- Toxic/Lava Surf
-- Slack Off
-- Radio Burst/Star Storm
+Ability: Illumination
+- Recover
+- Cosmic Power
+- Scald
+- Core Enforcer
 
-Swalot-X @ Black Sludge
-Calm Nature
-Ability: Black Hole
-- Calm Mind/Defog
-- Desolate Void
-- Disenchant/Focus Blast/Earth Power
-- Sludge Wave
+Starmie @ Choice Specs
+Timid Nature
+Ability: Illumination/Regenerator
+- Thunderbolt
+- Ice Beam
+- Core Enforcer
+- Hydro Pump
 
-Swalot-X @ Black Sludge
-Relaxed Nature
-Ability: Black Hole/Sticky Hold/Cloud Nine
-- Trick Room
-- Abduct
-- Sludge Wave/Sludge Bomb
-- Focus Blast/Lava Surf
+Starmie @ Assault Vest
+Timid Nature
+Ability: Illumination/Regenerator
+- Core Enforcer
+- Scald
+- Shadow Ball/Chromo Beam
+- Thunderbolt/Flip Turn/Rapid Spin
 
-Swalot-X @ Kee Berry
-Bold Nature
-Ability: Cloud Nine
-- Body Press
-- Acid Armor
-- Supernova Explosion/Spacial Rend
-- Sludge Bomb
+Starmie @ Heavy-Duty Boots
+Timid Nature
+Ability: Regenerator
+- Scald/Hydro Pump
+- Core Enforcer/Flip Turn
+- Ice Beam/Thunderbolt
+- Rapid Spin/Mirror Coat/Abduct
 
-Swalot-X @ Leftovers
-Bold/Calm Nature
-Ability: Sticky Hold
-- Yawn
-- Whirlpool
-- Acid Spray
-- Abduct/Protect
+Starmie @ Eject Pack
+Timid Nature
+Ability: Regenerator
+- Hydro Pump/Scald
+- Freeze-Dry/Thunderbolt
+- Draco Meteor
+- Photon Geyser
+
+Ali @ Choice Band
+Adamant Nature
+Ability: Ambush
+- Knock Off
+- Flip Turn/U-Turn
+- Wave Crash
+- Psychic Fangs
+
+Ali @ Eviolite
+Impish Nature
+Ability: Threatening
+- Flip Turn
+- Aqua Jet
+- Sucker Punch
+- Swords Dance/Close Combat
+
+Batorali @ Choice Band
+Adamant Nature
+Ability: Ambush
+- Brave Bird
+- Knock Off
+- Flip Turn
+- Meteor Assault/Close Combat
+
+Batorali @ Power Herb
+Adamant Nature
+Ability: Ambush
+- Sky Attack
+- Acrobatics
+- Flip Turn
+- Knock Off/Darkest Lariat
+
+Batorali @ Life Orb/Assault Vest
+Jolly Nature
+Ability: Strong Jaw
+- Jaw Lock
+- Magic Fang/Fire Fang/Thunder Fang
+- Ice Fang
+- Brave Bird
+
+Batorali @ Life Orb/Heavy-Duty Boots
+Jolly Nature
+Ability: Threatening
+- Unseen Strangle
+- Flip Turn
+- Extreme Speed/Sucker Punch
+- Brave Bird
 
 Poshorump @ Choice Specs
 Modest Nature
@@ -1709,3 +1757,341 @@ Ability: Wonder Skin
 - Dragon Darts
 - Flip Turn
 - Healing Circle/Deck Change
+
+Barbaracle @ Choice Scarf
+Jolly/Adamant Nature
+Ability: Tough Claws
+- Flip Turn
+- Mighty Cleave
+- Wave Crash
+- Close Combat/Knock Off/Hex Claw
+
+Barbaracle @ White Herb
+Jolly/Adamant Nature
+Ability: Tough Claws
+- Mighty Cleave
+- Wave Crash
+- Shell Smash
+- Close Combat/Knock Off/Drain Punch
+
+Barbaracle @ Scope Lens
+Jolly Nature
+Ability: Sniper
+- Stone Edge
+- Aqua Cutter
+- Cross Chop/X-Scissor/Shadow Claw/Dual Chop
+- Shell Smash
+
+Barbaracle @ Leftovers/Rindo Berry
+Jolly Nature
+Ability: Shell Armor
+- Bulk Up
+- Drain Punch/Body Press
+- Mighty Cleave
+- Accelerock
+
+Dompster @ Life Orb
+Adamant/Impish Nature
+Ability: Seabed Sifter
+- Wave Crash
+- Headlong Rush
+- Swords Dance
+- Aqua Jet/Sucker Punch/Ice Spinner
+
+Dompster @ Sitrus Berry
+Impish/Careful Nature
+Ability: Prankster
+- Unseen Strangle
+- Magic Reflect
+- Flip Turn
+- Shore Up/Spikes/Toxic
+
+Dompster @ Leftovers
+Careful Nature
+Ability: Prankster
+- Bulk Up
+- Shore Up/Topsy-Turvy
+- Earthquake
+- Drain Punch/Aqua Jet
+
+Dompster @ Sitrus Berry/Rindo Berry
+Impish/Careful Nature
+Ability: Prankster
+- Thunder Wave
+- Parting Shot
+- Headlong Rush
+- Disable/Knock Off
+
+Dompster @ Choice Band
+Adamant Nature
+Ability: Slipstream
+- Headlong Rush
+- Wave Crash
+- Magical Crash/Trick Tackle
+- Aqua Jet/Sucker Punch
+
+Kissyfishy @ Life Orb
+Timid Nature
+Ability: Swift Swim
+- Sparkling Water/Hydro Pump
+- Deep Sea Bubble
+- Sea Dragon
+- Supercharged Splash
+
+Kissyfishy @ Cell Battery/Sitrus Berry/Clear Amulet/Red Card
+Jolly Nature
+Ability: Regenerator
+- Flip Turn/Aqua Jet
+- Sea Dragon
+- Water Clap
+- Water Kick/Water Smack
+
+Kissyfishy @ Rocky Helmet/Enigma Berry/Sitrus Berry
+Timid Nature
+Ability: Wonder Skin
+- Flip Turn
+- Mirror Coat/Deck Change
+- Deep Sea Bubble
+- Sea Dragon
+
+Arbok @ Assault Vest
+Jolly Nature
+Ability: Intimidate/Corrosion
+- Sucker Punch 
+- Venom Spit
+- Abyssal Chop
+- Earthquake/Ice Spinner
+
+Arbok @ Black Sludge
+Careful/Adamant Nature
+Ability: Shed Skin
+- Coil
+- Rest
+- Dragon Rush/Earthquake
+- Gunk Shot/Earthquake
+
+Arbok @ Loaded Dice
+Adamant Nature
+Ability: Corrosion
+- Poison Tail/Gunk Shot
+- Scale Shot
+- Dragon Dance
+- Knock Off/Earthquake
+
+Crobat @ Enigma Berry/Heavy-Duty Boots
+Adamant Nature
+Ability: Poison Touch
+- Knock Off
+- U-Turn
+- Defog/Taunt/Roost
+- Cross Poison
+
+Crobat @ Choice Band
+Adamant Nature
+Ability: Poison Touch
+- Brave Bird
+- U-Turn
+- Cross Poison
+- Magic Fang
+
+Crobat @ Heavy-Duty Boots/Cell Battery/Snowball/Black Sludge
+Adamant Nature
+Ability: Strong Jaw
+- Magic Fang
+- Crunch/Leech Life
+- Ice Fang/Thunder Fang/Fire Fang/Psychic Fangs
+- Roost
+
+Crobat @ Sitrus Berry/Life Orb
+Modest Nature
+Ability: Inner Focus
+- Heat Wave
+- Hurricane
+- Giga Drain/Sludge Bomb
+- Nasty Plot
+
+Crobat @ Enigma Berry/Heavy-Duty Boots
+Adamant Nature
+Ability: Poison Touch
+Poison Touch
+- Knock Off
+- U-Turn
+- Defog/Taunt/Roost
+- Cross Poison
+
+Crobat @ Choice Band
+Adamant Nature
+Ability: 
+Poison Touch
+- Brave Bird
+- U-Turn
+- Cross Poison
+- Magic Fang
+
+Crobat @ Heavy-Duty Boots/Cell Battery/Snowball/Black Sludge
+Adamant Nature
+Ability: Strong Jaw
+- Magic Fang
+- Crunch/Leech Life
+- Ice Fang/Thunder Fang/Fire Fang/Psychic Fangs
+- Roost
+
+Crobat @ Sitrus Berry/Life Orb
+Modest Nature
+Ability: Inner Focus
+- Heat Wave
+- Hurricane
+- Giga Drain/Sludge Bomb
+- Nasty Plot
+
+Hast @ Leftovers
+Impish/Careful Nature
+Ability: Levitate/Friendly Ghost
+- Healing Circle
+- Baton Pass/Volt Switch
+- Spectral Thief
+- Arcane Spell
+
+Hast @ Leftovers
+Bold Nature
+Ability: Prankster/Levitate/Friendly Ghost
+- Iron Defense
+- Body Press
+- Night Shade
+- Moonlight
+
+Hast @ Leftovers
+Impish/Careful Nature
+Ability: Levitate/Friendly Ghost
+- Arcane Spell
+- Moonlight
+- Night Shade
+- Curse/Destiny Bond
+
+Hast @ Leftovers/Enigma Berry
+Impish Nature
+Ability: Prankster
+- Bulk Up
+- Moonlight
+- Baton Pass
+- Poltergeist
+
+Hast @ Leftovers/Enigma Berry
+Bold Nature
+Ability: Prankster
+- Calm Mind
+- Moonlight
+- Baton Pass
+- Shadow Ball
+
+Hast @ Leftovers/Enigma Berry
+Calm/Bold Nature
+Ability: Prankster
+- Thunder Wave/Will-O-Wisp
+- Moonlight
+- Night Shade/Hex
+- Volt Switch
+
+Grust @ Big Root
+Adamant Nature
+Ability: Perish Body
+- Bloodshed Cleave
+- Mean Look
+- Destiny Bond/Protect/Sucker Punch
+- X-Scissor
+
+Grust @ Life Orb
+Adamant Nature
+Ability: Anger Point
+- Bloodshed Cleave
+- Frostbind/Will-O-Wisp
+- Close Combat
+- Sucker Punch
+
+Grust @ Roseli Berry
+Relaxed/Sassy Nature
+Ability: Cursed Body
+- Hex/Bloodshed Cleave
+- Frostbind/Will-O-Wisp
+- Arcane Spell
+- U-Turn
+
+Grust @ Roseli Berry
+Adamant Nature
+Ability: Cursed Body
+- Bloodshed Cleave
+- Swords Dance
+- Sucker Punch
+- Shadow Sneak/X-Scissor
+
+Zurroaratr @ Leftovers
+Impish/Careful Nature
+Ability: Pressure
+- Rest
+- Earthquake
+- Toxic
+- Protect
+
+Zurroaratr @ Choice Band/Choice Scarf
+Jolly Nature
+Ability: Neutralizing Gas
+- Poltergeist
+- Earthquake
+- Rock Wrecker
+- Close Combat
+
+Zurroaratr @ White Herb
+Jolly Nature
+Ability: Neutralizing Gas/Levitate 
+- Poltergeist
+- Earthquake/Take Over
+- Rock Wrecker
+- Shell Smash
+
+Zurroaratr @ Leftovers/Red Card
+Relaxed Nature
+Ability: Neutralizing Gas 
+- Trick Room
+- Take Over/Will-O-Wisp
+- Rock Slide
+- Poltergeist
+
+Swalot-X @ Black Sludge
+Bold Nature
+Ability: Black Hole
+- Acid Spray/Belch
+- Toxic/Lava Surf
+- Slack Off
+- Radio Burst/Star Storm
+
+Swalot-X @ Black Sludge
+Calm Nature
+Ability: Black Hole
+- Calm Mind/Defog
+- Desolate Void
+- Disenchant/Focus Blast/Earth Power
+- Sludge Wave
+
+Swalot-X @ Black Sludge
+Relaxed Nature
+Ability: Black Hole/Sticky Hold/Cloud Nine
+- Trick Room
+- Abduct
+- Sludge Wave/Sludge Bomb
+- Focus Blast/Lava Surf
+
+Swalot-X @ Kee Berry
+Bold Nature
+Ability: Cloud Nine
+- Body Press
+- Acid Armor
+- Supernova Explosion/Spacial Rend
+- Sludge Bomb
+
+Swalot-X @ Leftovers
+Bold/Calm Nature
+Ability: Sticky Hold
+- Yawn
+- Whirlpool
+- Acid Spray
+- Abduct/Protect
