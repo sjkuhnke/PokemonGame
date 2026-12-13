@@ -419,20 +419,21 @@ public class Script {
 			GiftEncounter.GiftType.FIXED,
 			new int[] {243},
 			15,
-			"40% chance for hidden ability. Comes holding an Air Balloon."
+			"40% chance for hidden ability. Has 3 perfect IVs. Comes holding an Air Balloon."
 		));
 		scriptMap.put(10.0, (npc) -> { // ryder 1
 			Task.addTask(Task.DIALOGUE, npc, "That's hello where I come from. I'm Ryder, adventurer extraordinaire at the ripe old age of 16.");
 			Task.addTask(Task.DIALOGUE, npc, "Say, you look like a competent Pokemon trainer. Mind taking care of something for me?");
 			Pokemon abra = new Pokemon(243, 15, true, false);
-			abra.item = Item.AIR_BALLOON;
 			Random gift = new Random(gp.aSetter.generateSeed(p.getID(), npc.worldX / gp.tileSize, npc.worldY / gp.tileSize, gp.currentMap));
 			if (gift.nextDouble() < 0.4 && abra.getAbility(2) != Ability.NULL) {
 				abra.abilitySlot = 2;
 				abra.setAbility();
 			}
+			abra.setStaticIVs(true);
 			Task.addTask(Task.TEXT, "You recieved " + abra.name() + "!");
-			Task.addTask(Task.GIFT, "", abra);
+			Task t = Task.addTask(Task.GIFT, "", abra);
+			t.item = Item.AIR_BALLOON;
 			Task.addTask(Task.DIALOGUE, npc, "Yeah, I noticed Abra seems to gain a new ability here, probably because of that new magic type I've been hearing about.");
 			Task.addTask(Task.DIALOGUE, npc, "Anyways, it was pleasure doing business with you mate, I'm sure I'll see you around. I gotta see what the rest of the region has in store for me!");
 			Task.addTask(Task.FLASH_IN, "");
@@ -1569,7 +1570,7 @@ public class Script {
 			GiftEncounter.GiftType.FIXED,
 			new int[] {246},
 			35,
-			"40% chance for hidden ability. Comes holding a Yache Berry."
+			"40% chance for hidden ability. Has 3 perfect IVs. Comes holding a Yache Berry."
 		));
 		scriptMap.put(39.0, (npc) -> { // ryder 3
 			p.flag[3][0] = true;
@@ -1589,13 +1590,14 @@ public class Script {
 			Task.addTask(Task.DIALOGUE, npc, "I brought a couple Flamigo as travel buddies from my home region, and I'm entrusting one to help you out with the Ice-types!");
 			Task.addTask(Task.TEXT, "You received Flamigo!");
 			Pokemon p = new Pokemon(246, 35, true, false);
-			p.item = Item.YACHE_BERRY;
 			Random gift = new Random(gp.aSetter.generateSeed(p.getID(), npc.worldX / gp.tileSize, npc.worldY / gp.tileSize, gp.currentMap));
 			if (gift.nextDouble() < 0.4) {
 				p.abilitySlot = 2;
 				p.setAbility();
 			}
-			Task.addTask(Task.GIFT, "", p);
+			p.setStaticIVs(true);
+			t = Task.addTask(Task.GIFT, "", p);
+			t.item = Item.YACHE_BERRY;
 			Task.addTask(Task.DIALOGUE, npc, "...Just probably don't let it get hit by an Ice move. Anyways, toodles, and good luck kid!");
 			Task.addTask(Task.FLASH_IN, "");
 			Task.addTask(Task.UPDATE, "");

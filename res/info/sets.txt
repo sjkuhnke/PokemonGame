@@ -120,10 +120,10 @@ Ability: Mouthwater
 
 Hoghoncho @ Chople Berry/Rocky Helmet/Leftovers
 Impish/Careful Nature
-Ability: Rough Skin
+Ability: Mouthwater
 - Stealth Rock
 - Stone Edge/Body Slam
-- Stockpile/Sandstorm
+- Stockpile/Sandstorm/Slack Off
 - Close Combat/Ice Spinner
 
 Hoghoncho @ Choice Band/Assault Vest

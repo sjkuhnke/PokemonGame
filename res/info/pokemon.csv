@@ -15,7 +15,7 @@
 12 |Armoraven    |STEEL   |FLYING  |BATTLE_ARMOR      |TOUGH_CLAWS       |IRON_BARBS        |[76, 95, 100, 56, 80, 81]     |129.2 |85 |FLYING      |FLYING      |Cruel                   |3|235|
 16 |Hammo        |NORMAL  |null    |MOUTHWATER        |THICK_FAT         |UNAWARE           |[99, 61, 51, 40, 79, 20]      |125.6 |255|FIELD       |HUMAN$LIKE  |Piglet                  |0|150|
 17 |Grunswine    |NORMAL  |null    |MOUTHWATER        |THICK_FAT         |UNAWARE           |[150, 79, 75, 40, 106, 30]    |545.9 |190|FIELD       |HUMAN$LIKE  |Sumo Pig                |0|350|
-18 |Hoghoncho    |NORMAL  |ROCK    |ROUGH_SKIN        |ROCK_HEAD         |SOLID_ROCK        |[150, 105, 110, 40, 100, 40]  |985.5 |100|FIELD       |HUMAN$LIKE  |Mud Armor               |0|500|
+18 |Hoghoncho    |NORMAL  |ROCK    |MOUTHWATER        |ROCK_HEAD         |SOLID_ROCK        |[150, 105, 110, 40, 100, 40]  |985.5 |100|FIELD       |HUMAN$LIKE  |Mud Armor               |0|500|
 41 |Teddull      |NORMAL  |null    |ADAPTABILITY      |ANGER_POINT       |SCRAPPY           |[55, 55, 55, 55, 55, 55]      |65.7  |125|FIELD       |HUMAN$LIKE  |Teddy Bear              |1|70 |
 42 |Teddician    |NORMAL  |MAGIC   |ADAPTABILITY      |SHIELD_DUST       |SCRAPPY           |[75, 75, 75, 75, 75, 75]      |65.8  |100|FIELD       |HUMAN$LIKE  |Wonder Bear             |1|145|
 43 |Teddinaut    |NORMAL  |GALACTIC|ADAPTABILITY      |LEVITATE          |SCRAPPY           |[80, 55, 75, 135, 85, 90]     |90.9  |50 |FIELD       |HUMAN$LIKE  |Cosmic Bear             |1|299|

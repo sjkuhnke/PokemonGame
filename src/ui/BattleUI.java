@@ -1891,6 +1891,10 @@ public class BattleUI extends AbstractUI {
 	}
 	
 	private Move resolveFoeMove() {
+		if (foeMoveFuture == null) {
+			// precompute wasn't started (or was already consumed); compute now
+			foeMoveFuture = aiExecutor.submit(() -> foe.bestMove2(user, difficulty));
+		}
 		try {
 			MoveDecision d = foeMoveFuture.get();
 			foeMoveFuture = null;
