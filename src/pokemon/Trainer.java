@@ -195,6 +195,21 @@ public class Trainer implements Serializable {
 		}
 		return result;
 	}
+	
+	/** Brings in team slot {@code slot} as the current mon without any task or swapIn, like next(). null if the slot is not an alive teammate. */
+	public Pokemon nextAt(int slot) {
+		if (slot < 0 || slot >= team.length || team[slot] == null || team[slot].isFainted()) return null;
+		current = team[slot];
+		return current;
+	}
+
+	/**
+	 * Both actives fainted and both sides pick at once: the replacement is chosen from the player's TEAM only (never from
+	 * what the player picks), by the lead-selection game on the real field. -1 if there is no candidate.
+	 */
+	public int pickSimultaneousReplacement(Trainer playerTrainer, AIConfig cfg) {
+		return LeadSelection.chooseReplacementSlot(this, playerTrainer, Pokemon.field, cfg);
+	}
 
 	public Pokemon getCurrent() {
 		return current;

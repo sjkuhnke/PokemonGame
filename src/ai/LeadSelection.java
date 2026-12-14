@@ -77,12 +77,33 @@ public final class LeadSelection {
 		p.getFieldEffectList().clear();
 		return new SimState(new Field(), new SideState(a), new SideState(p), 0);
 	}
+	
+	/** Replacement mode: the REAL field, hazards and screens on both shells, real turn counter. */
+	public static SimState startState(Trainer ai, Trainer player, Field realField) {
+		return new SimState(realField.clone(), new SideState(ai.simShell()), new SideState(player.simShell()), realField.turns);
+	}
+	
+	public static Plan plan(Trainer ai, Trainer player, AIConfig cfg) {
+		return plan(ai, player, cfg, null);
+	}
+	
+	/** Both sides' actives have fainted and both pick a replacement at once. Same pipeline as a lead, on the real field. */
+	public static Plan planReplacement(Trainer ai, Trainer player, Field realField, AIConfig cfg) {
+		return plan(ai, player, cfg, realField);
+	}
+	
+	/** Team index of the AI's replacement, sampled from the shaped equilibrium. -1 if there is no candidate. Reads the player's TEAM only. */
+	public static int chooseReplacementSlot(Trainer ai, Trainer player, Field realField, AIConfig cfg) {
+		Plan p = planReplacement(ai, player, realField, cfg);
+		if (p == null) return -1;
+		return p.aiSlots.get(Shaper.sample(p.x));
+	}
 
 	/**
-	 * Pure. null when the AI has no selectable mon. Draws nothing from the real Rng (the whole computation runs in one
-	 * SimContext scope, so every internal draw, e.g. a speed tie, comes from the isolated stream).
+	 * Pure. null when the AI has no selectable mon. Draws nothing from the real Rng. {@code realField == null} is lead
+	 * selection (clean field); otherwise the same game is played on the real field and hazards.
 	 */
-	public static Plan plan(Trainer ai, Trainer player, AIConfig cfg) {
+	public static Plan plan(Trainer ai, Trainer player, AIConfig cfg, Field realField) {
 		long t0 = System.nanoTime();
 		List<Integer> aiSlots = selectable(ai);
 		List<Integer> pSlots = selectable(player);
@@ -90,12 +111,11 @@ public final class LeadSelection {
 
 		Field prevField = Pokemon.field;
 		try (SimContext.Scope sc = SimContext.enter(SimPolicy.DEFAULT)) {
-			SimState start = startState(ai, player);
+			SimState start = realField == null ? startState(ai, player) : startState(ai, player, realField);
 			Pokemon.field = start.field;
 			MonWeights w = MonWeights.compute(start);
 			int n = aiSlots.size(), m = pSlots.size();
 
-			// Nothing to play against, or nothing to choose between: no matrix. (m == 0 cannot happen in a real battle.)
 			if (n == 1 || m == 0) {
 				double[] x = new double[n];
 				int pick = 0;
@@ -117,7 +137,6 @@ public final class LeadSelection {
 					S[i][j] = evalPinned(entry[i][j], cfg, w);
 				}
 			}
-
 			long staticMs = (System.nanoTime() - tStatic) / 1_000_000;
 
 			// ---- refine the plausible region ----
@@ -147,7 +166,6 @@ public final class LeadSelection {
 			}
 			double shift = gapCount > 0 ? gapSum / gapCount : 0;
 			for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) L[i][j] = refined[i][j] ? R[i][j] : S[i][j] + shift;
-
 			long refineMs = (System.nanoTime() - tRefine) / 1_000_000;
 
 			// ---- solve + soften + shape ----

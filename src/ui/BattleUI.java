@@ -20,6 +20,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import ai.AIConfig;
 import ai.MoveDecision;
 import animation.AnimationFrame;
 import animation.AnimationFrame.Target;
@@ -51,6 +52,8 @@ public class BattleUI extends AbstractUI {
 	// TEMPORARY POKEMON POINTERS
 	public Pokemon tempUser;
 	public Pokemon tempFoe;
+	private int pendingUserSlot = -1;
+	private int pendingFoeSlot = -1;
 	
 	// TRAINER AI FIELDS
 	private final ExecutorService aiExecutor = Executors.newSingleThreadExecutor();
@@ -1907,6 +1910,19 @@ public class BattleUI extends AbstractUI {
 	}
 	
 	public void turn(Move uMove, Move fMove) {
+		boolean foeSwitchedFirst = false;
+		if (pendingUserSlot >= 0) {
+			int slot = pendingUserSlot;
+			pendingUserSlot = -1;
+			if (foe.trainer != null && foe.hasStatus(Status.SWAP) && foe.getFaster(user, 0, 0, field) == foe) {
+				foe = foe.trainer.swapOut2(user, foe.getStatusNum(Status.SWAP), false, false);
+				fMove = null;
+				foeMove = null;
+				foeSwitchedFirst = true;
+			}
+			performPlayerSwitch(slot, foe);
+		}
+
 		// Priority stuff
 		int uP, fP;
 		uP = uMove == null ? 0 : uMove.getPriority(user);
@@ -1931,7 +1947,7 @@ public class BattleUI extends AbstractUI {
 		slower = faster == user ? foe : user;
 		
 		boolean userCanMove = true;
-		boolean foeCanMove = true;
+		boolean foeCanMove = !foeSwitchedFirst;
 		int switchSlot = foe.hasStatus(Status.SWAP) ? foe.getStatusNum(Status.SWAP) : FREE_SWITCH;
 		
 		if (faster == user) { // player Pokemon is faster
@@ -1974,11 +1990,11 @@ public class BattleUI extends AbstractUI {
 				slower = foe.trainer.swapOut2(faster, FREE_SWITCH, slower.lastMoveUsed == Move.BATON_PASS, false);
 			}
 			// Check for swap (player)
- 			if (user.trainer.hasValidMembers(foe) && hasAlive() && faster.hasStatus(Status.SWITCHING)) {
- 				Task.addTask(Task.PARTY, "");
- 				subState = TASK_STATE;
- 				return;
- 			}
+			if (user.trainer.hasValidMembers(foe) && hasAlive() && faster.hasStatus(Status.SWITCHING)) {
+				Task.addTask(Task.PARTY, "");
+				subState = TASK_STATE;
+				return;
+			}
 		} else { // enemy Pokemon is faster
 			if (switchSlot > 0) { // AI wants to swap out
 				faster = foe.trainer.swapOut2(slower, switchSlot, false, false);
@@ -1997,12 +2013,12 @@ public class BattleUI extends AbstractUI {
 				foeMove = null;
 			}
 			// Check for swap (player)
- 			if (user.trainer.hasValidMembers(foe) && hasAlive() && slower.hasStatus(Status.SWITCHING)) {
- 				Task.addTask(Task.PARTY, "");
- 				subState = TASK_STATE;
- 				return;
- 			}
- 			// Check for swap (AI)
+			if (user.trainer.hasValidMembers(foe) && hasAlive() && slower.hasStatus(Status.SWITCHING)) {
+				Task.addTask(Task.PARTY, "");
+				subState = TASK_STATE;
+				return;
+			}
+			// Check for swap (AI)
 			if (foe.trainer != null && foe.trainer.hasValidMembers(foe) && faster.hasStatus(Status.SWITCHING)) {
 				faster = foe.trainer.swapOut2(slower, faster.getStatusNum(Status.SWITCHING), faster.lastMoveUsed == Move.BATON_PASS, false);
 				foeCanMove = false;
@@ -2040,8 +2056,14 @@ public class BattleUI extends AbstractUI {
 					if (!next.isFainted()) {
 						next = foe.trainer.swapOut2(user, FREE_SWITCH, false, false);
 					} else {
+						if (userNeedsReplacement()) {
+							// both sides need a replacement: the AI commits to a slot now, from the player's TEAM only, and
+							// does not enter until the player has picked theirs (drawParty -> enterSimultaneousReplacements).
+							pendingFoeSlot = foe.trainer.pickSimultaneousReplacement(user.trainer, AIConfig.forDifficulty(user.getPlayer().difficulty));
+							if (pendingFoeSlot >= 0) break;
+						}
 						next = foe.trainer.next(user, userSide);
-						Task.addSwapInTask(next, false);
+						Task.addSwapInTask(next, userSide);
 						next.swapIn(user, true);
 					}
 					user.getPlayer().clearBattled();
@@ -2076,6 +2098,7 @@ public class BattleUI extends AbstractUI {
 		}
 		if (user.getPlayer().wiped()) {
 			foeMoveFuture = null;
+			pendingFoeSlot = -1;
 			wipe();
 		}
 	}
@@ -2106,6 +2129,61 @@ public class BattleUI extends AbstractUI {
 		return false;
 	}
 	
+	/** player's switch. {@code opp} is the foe's mon that is out at this moment. */
+	private void performPlayerSwitch(int slot, Pokemon opp) {
+		if (baton && !gp.player.p.isDryPassing()) {
+			gp.player.p.team[slot].statStages = user.statStages.clone();
+			gp.player.p.team[slot].vStatuses = new ArrayList<>(user.vStatuses);
+			gp.player.p.team[slot].removeStatus(Status.SWITCHING);
+			gp.player.p.team[slot].removeStatus(Status.SWAP);
+			gp.player.p.team[slot].perishCount = user.perishCount;
+		}
+		gp.player.p.swapToFront(gp.player.p.team[slot], slot, opp);
+		opp.removeStatus(Status.TRAPPED);
+		opp.removeStatus(Status.SPUN);
+		opp.removeStatus(Status.SPELLBIND);
+		gp.player.p.getCurrent().swapIn(opp, true);
+		user = gp.player.p.getCurrent();
+	}
+
+	/** True when the player's active has fainted and they still have a mon to send (party screen will open). */
+	private boolean userNeedsReplacement() {
+		return user.trainer.getCurrent().isFainted() && !user.getPlayer().wiped();
+	}
+
+	/**
+	 * Both sides fainted: the player has now picked {@code slot}, and the AI's slot was chosen earlier (without seeing it).
+	 * Both enter together, faster first, so entry abilities and hazards resolve against the NEW mons, as in the main games.
+	 */
+	private void enterSimultaneousReplacements(int slot) {
+		int foeSlot = pendingFoeSlot;
+		pendingFoeSlot = -1;
+		Pokemon aiNew = foe.trainer.nextAt(foeSlot);
+		if (aiNew == null) { // defensive: the slot went stale, fall back to the old behaviour
+			performPlayerSwitch(slot, foe);
+			return;
+		}
+		Pokemon plNew = gp.player.p.team[slot];
+		boolean aiFirst = aiNew.getFaster(plNew, 0, 0, field) == aiNew;
+
+		if (aiFirst) Task.addSwapInTask(aiNew, false);
+		gp.player.p.swapToFront(plNew, slot, aiNew);
+		if (!aiFirst) Task.addSwapInTask(aiNew, false);
+		user = gp.player.p.getCurrent();
+
+		if (aiFirst) {
+			aiNew.swapIn(user, true);
+			user.swapIn(aiNew, true);
+		} else {
+			user.swapIn(aiNew, true);
+			aiNew.swapIn(user, true);
+		}
+		
+		user.getPlayer().clearBattled();
+		user.battled = true;
+		baton = false;
+	}
+	
 	@Override
 	public void drawParty(Item item) {
 		super.drawParty(item);
@@ -2127,35 +2205,41 @@ public class BattleUI extends AbstractUI {
 				if (hasValid) {
 					currentDialogue = select.nickname + " is over the level cap!";
 				} else {
+					pendingFoeSlot = -1;
 					wipe();
 				}
 			} else {
 				boolean fainted = user.isFainted();
 				if (fainted) foeMove = null;
-				if (cancellableParty && !fainted){
+
+				if (cancellableParty && !fainted) {
+					// Voluntary switch: the foe's move is already decided (precompute), the switch itself happens inside turn(),
+					// where it is ordered against the foe's own switch by speed.
 					foeMove = foe.trainerOwned() ? resolveFoeMove() : foe.randomMove();
+					pendingUserSlot = partyNum;
+					partyNum = 0;
+					moveNum = 0;
+					commandNum = 0;
+					dialogueCounter = 0;
+					baton = false;
+					subState = TASK_STATE;
+					turn(null, foeMove);
+					return;
 				}
-				if (baton && !gp.player.p.isDryPassing()) {
-					gp.player.p.team[partyNum].statStages = user.statStages.clone();
-					gp.player.p.team[partyNum].vStatuses = new ArrayList<>(user.vStatuses);
-					gp.player.p.team[partyNum].removeStatus(Status.SWITCHING);
-					gp.player.p.team[partyNum].removeStatus(Status.SWAP);
-					gp.player.p.team[partyNum].perishCount = user.perishCount;
+
+				if (fainted && pendingFoeSlot >= 0) {
+					// both sides fainted: enter the two replacements together.
+					enterSimultaneousReplacements(partyNum);
+				} else {
+					performPlayerSwitch(partyNum, foe);
 				}
-				gp.player.p.swapToFront(gp.player.p.team[partyNum], partyNum, foe);
-				foe.removeStatus(Status.TRAPPED);
-				foe.removeStatus(Status.SPUN);
-				foe.removeStatus(Status.SPELLBIND);
-				gp.player.p.getCurrent().swapIn(foe, true);
-				user = gp.player.p.getCurrent();
 				partyNum = 0;
 				moveNum = 0;
 				commandNum = 0;
 				dialogueCounter = 0;
 				baton = false;
 				subState = TASK_STATE;
-				if (!fainted) turn(null, foeMove);
-				//foeMove = null;
+				if (!fainted) turn(null, foeMove); // resumes the turn after a mid-turn pivot / Baton Pass
 				return;
 			}
 		}
@@ -2372,6 +2456,8 @@ public class BattleUI extends AbstractUI {
 	}
 
 	protected void startingState() {
+		pendingUserSlot = -1;
+		pendingFoeSlot = -1;
 		if (foe.trainerOwned() && staticID == -1) {
 			showMessage("You are challenged by " + foe.trainer.toString() + "!");
 			foeStatus = foe.status;
