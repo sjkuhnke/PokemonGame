@@ -375,10 +375,23 @@ public class Task {
 		t.start = id;
 	}
 	
-	public static void addAbilityTask(Pokemon p) {
-		if (p == null) return;
+	public static Task addAbilityTask(Pokemon p) {
+		if (p == null) return null;
 		Task t = addTask(Task.ABILITY, "[" + p.nickname + "'s " + p.ability + "]:", p);
 		t.setAbility(p.ability);
+		return t;
+	}
+	
+	public static void addAbilityTask(Pokemon p, Runnable effect) {
+		Task pop = addAbilityTask(p);
+		effect.run();
+		retractIfLast(pop);
+	}
+	
+	public static void retractIfLast(Task pop) {
+		if (pop == null || SimContext.active() || gp == null) return;
+		ArrayList<Task> q = gp.gameState == GamePanel.BATTLE_STATE ? gp.battleUI.tasks : gp.gameState == GamePanel.SIM_BATTLE_STATE ? gp.simBattleUI.tasks : null;
+		if (q != null && !q.isEmpty() && q.get(q.size() - 1) == pop) q.remove(q.size() - 1);
 	}
 	
 	public static void addTypeTask(String message, Pokemon p) {

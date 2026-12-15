@@ -2097,15 +2097,17 @@ public class Pokemon implements Serializable {
 				if (foe.getItem(field) == Item.RING_TARGET) {
 					// nothing
 				} else {
-					Task.addAbilityTask(foe);
-					if (foeAbility == Ability.MOTOR_DRIVE) stat(foe, 4, 1, this);
-					if (foeAbility == Ability.LIGHTNING_ROD) stat(foe, foe.getHighestAttackingStat(), 1, this);
-					if (foeAbility == Ability.DJINN1S_FAVOR) stat(foe, foe.getHighestAttackingStat(), 1, this);
-					if (foeAbility == Ability.SAP_SIPPER) stat(foe, foe.getHighestAttackingStat(), 1, this);
-					if (foeAbility == Ability.HEAT_COMPACTION) {
-						stat(foe, 1, 1, this);
-						stat(foe, 3, 1, this);
-					}
+					Ability foeAbilityF = foeAbility;
+					Task.addAbilityTask(foe, () -> {
+						if (foeAbilityF == Ability.MOTOR_DRIVE) stat(foe, 4, 1, this);
+						if (foeAbilityF == Ability.LIGHTNING_ROD) stat(foe, foe.getHighestAttackingStat(), 1, this);
+						if (foeAbilityF == Ability.DJINN1S_FAVOR) stat(foe, foe.getHighestAttackingStat(), 1, this);
+						if (foeAbilityF == Ability.SAP_SIPPER) stat(foe, foe.getHighestAttackingStat(), 1, this);
+						if (foeAbilityF == Ability.HEAT_COMPACTION) {
+							stat(foe, 1, 1, this);
+							stat(foe, 3, 1, this);
+						}
+					});
 					endMove();
 					this.moveMultiplier = 1;
 					this.rollCount = 1;
@@ -2587,8 +2589,7 @@ public class Pokemon implements Serializable {
 				damage *= 1.5;
 				if (this.getAbility(field) == Ability.SNIPER) damage *= 1.5;
 				if (foeAbility == Ability.ANGER_POINT) {
-					Task.addAbilityTask(foe);
-					stat(foe, foe.getHighestAttackingStat(), 12, this);
+					Task.addAbilityTask(foe, () -> stat(foe, foe.getHighestAttackingStat(), 12, this));
 				}
 			}
 			
@@ -2759,6 +2760,7 @@ public class Pokemon implements Serializable {
 				Task.addTask(Task.TEXT, foe.nickname + "'s shadow veil was broken!");
 			}
 			
+			int drainHeal = 0;
 			if (Move.getDraining().contains(move) && damage > 0) {
 				int healAmount = Math.min(damage, foe.currentHP);
 				if (move == Move.BLOODSHED_CLEAVE) {
@@ -2766,15 +2768,14 @@ public class Pokemon implements Serializable {
 				} else {
 					healAmount = Math.max((int) Math.ceil(healAmount / 2.0), 1);
 				}
-				
 				if (item == Item.BIG_ROOT) healAmount *= 1.3;
-				heal(healAmount, this.nickname + " sucked HP from " + foe.nickname + "!");
+				drainHeal = healAmount;
 			}
 			
-			if (!sheer && this.getItem(field) == Item.SHELL_BELL && this.currentHP < this.getStat(0) && damage > 0) {
+			int shellBellHeal = 0;
+			if (!sheer && this.getItem(field) == Item.SHELL_BELL && damage > 0) {
 				int healAmount = Math.min(damage, foe.currentHP);
-				healAmount = Math.max((int) Math.ceil(healAmount / 4.0), 1);
-				heal(healAmount, this.nickname + " recovered a little HP using its Shell Bell!");
+				shellBellHeal = Math.max((int) Math.ceil(healAmount / 4.0), 1);
 			}
 			
 			int recoil = 0;
@@ -2809,6 +2810,13 @@ public class Pokemon implements Serializable {
 				} else {
 					Task.addTask(Task.TEXT, damagePercentText);
 					foe.damage(damage, this, move, moveText, damageIndex, sturdy, this);
+				}
+			}
+			
+			if (this.currentHP > 0) {
+				if (drainHeal > 0) heal(drainHeal, this.nickname + " sucked HP from " + foe.nickname + "!");
+				if (shellBellHeal > 0 && this.currentHP < this.getStat(0)) {
+					heal(shellBellHeal, this.nickname + " recovered a little HP using its Shell Bell!");
 				}
 			}
 			
@@ -2862,12 +2870,10 @@ public class Pokemon implements Serializable {
 				}
 				if (!this.isFainted()) {
 					if (this.getAbility(field) == Ability.MOXIE) {
-						Task.addAbilityTask(this);
-						stat(this, getHighestAttackingStat(), 1, foe);
+						Task.addAbilityTask(this, () -> stat(this, getHighestAttackingStat(), 1, foe));
 					}
 					if (this.getAbility(field) == Ability.BEAST_BOOST) {
-						Task.addAbilityTask(this);
-						stat(this, getHighestStat(), 1, foe);
+						Task.addAbilityTask(this, () -> stat(this, getHighestStat(), 1, foe));
 					}
 				}
 			}
@@ -2925,8 +2931,7 @@ public class Pokemon implements Serializable {
 			
 			if (contact) {
 				if ((foeAbility == Ability.ROUGH_SKIN || foeAbility == Ability.IRON_BARBS) && this.getAbility(field) != Ability.MAGIC_GUARD && this.getAbility(field) != Ability.SCALY_SKIN) {
-					Task.addAbilityTask(foe);
-					this.damage(this.getHPAmount(1.0/8), foe, this.nickname + " was hurt!");
+					Task.addAbilityTask(foe, () -> this.damage(this.getHPAmount(1.0/8), foe, this.nickname + " was hurt!"));
 				}
 				if (foe.getItem(field) == Item.ROCKY_HELMET) {
 					this.damage(this.getHPAmount(1.0/6), foe, this.nickname + " was hurt by the Rocky Helmet!");
@@ -2936,7 +2941,6 @@ public class Pokemon implements Serializable {
 					if (move == Move.FELL_STINGER) stat(this, 0, 3, foe);
 				}
 				if (this.getAbility(field) == Ability.POISON_TOUCH && foe.status == Status.HEALTHY && checkSecondary(30)) {
-					Task.addAbilityTask(this);
 					foe.poison(false, this, this);
 				}
 				if (foeAbility == Ability.PERISH_BODY && this.perishCount == 0 && foe.perishCount == 0) {
@@ -2952,19 +2956,16 @@ public class Pokemon implements Serializable {
 					this.loseItem = true;
 				}
 				if (foeAbility == Ability.SMOKE_SESSION) {
-					Task.addAbilityTask(foe);
-					stat(this, 6, -1, foe);
+					Task.addAbilityTask(foe, () -> stat(this, 6, -1, foe));
 				}
 			}
 			
 			if (foeAbility == Ability.GOOEY) {
-				Task.addAbilityTask(foe);
-				stat(this, 4, -1, foe);
+				Task.addAbilityTask(foe, () -> stat(this, 4, -1, foe));
 			}
 			
-			if (foeAbility == Ability.STAMINA) {
-				Task.addAbilityTask(foe);
-				stat(foe, 1, 1, this);
+			if (!foe.isFainted() && foeAbility == Ability.STAMINA) {
+				Task.addAbilityTask(foe, () -> stat(foe, 1, 1, this));
 			}
 			
 			if (foeAbility == Ability.SCORCHING_SPIRIT) {
@@ -2973,26 +2974,24 @@ public class Pokemon implements Serializable {
 			
 			if (move.isPhysical()) {
 				if (foeAbility == Ability.WEAK_ARMOR && !foe.isFainted()) {
-					Task.addAbilityTask(foe);
-					stat(foe, 1, -1, this);
-					stat(foe, 4, 2, this);
+					Task.addAbilityTask(foe, () -> {
+						stat(foe, 1, -1, this);
+						stat(foe, 4, 2, this);
+					});
 				}
 				if (foeAbility == Ability.TOXIC_DEBRIS) {
 					if (field.getLayers(this.getFieldEffects(), Effect.TOXIC_SPIKES) < 2) {
-						Task.addAbilityTask(foe);
-						field.setHazard(this.getFieldEffects(), field.new FieldEffect(Effect.TOXIC_SPIKES));
+						Task.addAbilityTask(foe, () -> field.setHazard(this.getFieldEffects(), field.new FieldEffect(Effect.TOXIC_SPIKES)));
 					}
 				}
 			}
 			
 			if ((moveType == PType.BUG || moveType == PType.GHOST || moveType == PType.DARK) && foeAbility == Ability.RATTLED && !foe.isFainted()) {
-				Task.addAbilityTask(foe);
-				stat(foe, 4, 1, this);
+				Task.addAbilityTask(foe, () -> stat(foe, 4, 1, this));
 			}
 			
 			if (moveType == PType.DARK && foeAbility == Ability.JUSTIFIED && !foe.isFainted()) {
-				Task.addAbilityTask(foe);
-				stat(foe, 0, 2, this);
+				Task.addAbilityTask(foe, () -> stat(foe, 0, 2, this));
 			}
 			if (first && this.getItem(field) == Item.KING1S_ROCK && checkSecondary(10)) {
 				foe.flinch();
@@ -3012,8 +3011,7 @@ public class Pokemon implements Serializable {
 				}
 				if (!foeEject && aboveHalfHP && foe.currentHP < foe.getStat(0) / 2) {
 					if (foeAbility == Ability.BERSERK) {
-						Task.addAbilityTask(foe);
-						stat(foe, foe.getHighestAttackingStat(), 2, this);
+						Task.addAbilityTask(foe, () -> stat(foe, foe.getHighestAttackingStat(), 2, this));
 					}
 					if (foeAbility == Ability.SLIPSTREAM) {
 						if (foe.trainer != null && foe.trainer.hasValidMembers(this)) {
@@ -3056,8 +3054,7 @@ public class Pokemon implements Serializable {
 			secondaryEffect(foe, move, first, field);
 		}
 		if (!foe.isFainted() && this.getAbility(field) == Ability.RADIANT && moveType == PType.LIGHT) {
-			Task.addAbilityTask(this);
-			stat(foe, 5, -1, this);
+			Task.addAbilityTask(this, () -> stat(foe, 5, -1, this));
 		}
 		if (!foe.isFainted() && this.getAbility(field) == Ability.PYROMANCER && moveType == PType.FIRE) {
 			foe.burn(false, foe, this);
@@ -3734,7 +3731,7 @@ public class Pokemon implements Serializable {
 			foe.confuse(false, this);
 			break;
 		case CORE_ENFORCER:
-			if (!first && foe.lastMoveUsed != null && !foe.isFainted() && foe.getItem(field) != Item.ABILITY_SHIELD) {
+			if (!first && foe.lastMoveUsed != null && !foe.isFainted() && foe.getItem(field) != Item.ABILITY_SHIELD && foe.ability != Ability.NULL) {
 				foe.onAbilityChanged(field, this);
 				foe.ability = Ability.NULL;
 				Task.addTask(Task.TEXT, foe.nickname + "'s Ability was suppressed!");	
@@ -5749,8 +5746,7 @@ public class Pokemon implements Serializable {
 		
 		if (this != p) {
 			if (p.getAbility(field) == Ability.MIRROR_ARMOR && a < 0) {
-				Task.addAbilityTask(p);
-				stat(this, i, amt, foe);
+				Task.addAbilityTask(p, () -> stat(this, i, amt, foe));
 				return;
 			} else if (p.getAbility(field) == Ability.CLEAR_BODY && a < 0) {
 				Task.addAbilityTask(p);
@@ -5783,8 +5779,8 @@ public class Pokemon implements Serializable {
 			Task.addStatTask(p.nickname + "'s " + type + amount + "!", p, a);
 		}
 		if (foe != null && !bounced && foe.getAbility(field) == Ability.EMPATHIC_LINK && a > 0) {
-			Task.addAbilityTask(foe);
-			foe.stat(foe, foe.getHighestAttackingStat(), a, this, true);
+			int af = a;
+			Task.addAbilityTask(foe, () -> foe.stat(foe, foe.getHighestAttackingStat(), af, this, true));
 		}
 		p.statStages[i] += a;
 		p.statStages[i] = p.statStages[i] < -6 ? -6 : p.statStages[i];
@@ -5797,11 +5793,9 @@ public class Pokemon implements Serializable {
 		
 		if (this != p) {
 			if (p.getAbility(field) == Ability.DEFIANT && foe != null && foe.ability != Ability.CONTRARY && a < 0) {
-				Task.addAbilityTask(p);
-				stat(p, 0, 2, foe);
+				Task.addAbilityTask(p, () -> stat(p, 0, 2, foe));
 			} else if (p.getAbility(field) == Ability.COMPETITIVE && foe != null && foe.ability != Ability.CONTRARY && a < 0) {
-				Task.addAbilityTask(p);
-				stat(p, 2, 2, foe);
+				Task.addAbilityTask(p, () -> stat(p, 2, 2, foe));
 			}
 		}
 	}
@@ -7168,8 +7162,7 @@ public class Pokemon implements Serializable {
 		} else if (this.status == Status.POISONED) {
 			if (this.getAbility(field) == Ability.POISON_HEAL) {
 				if (this.currentHP < this.getStat(0)) {
-					Task.addAbilityTask(this);
-					heal(getHPAmount(1.0/8), this.nickname + " restored HP!");
+					Task.addAbilityTask(this, () -> heal(getHPAmount(1.0/8), this.nickname + " restored HP!"));
 				}
 			} else {
 				this.damage(getHPAmount(1.0/8), f, this.nickname + " was hurt by poison!");
@@ -7182,8 +7175,7 @@ public class Pokemon implements Serializable {
 		} else if (this.status == Status.TOXIC) {
 			if (this.getAbility(field) == Ability.POISON_HEAL) {
 				if (this.currentHP < this.getStat(0)) {
-					Task.addAbilityTask(this);
-					heal(getHPAmount(1.0/8), this.nickname + " restored HP!");
+					Task.addAbilityTask(this, () -> heal(getHPAmount(1.0/8), this.nickname + " restored HP!"));
 				}
 			} else {
 				this.damage(Math.max((this.getStat(0) * 1.0 / 16) * toxic, 1), f, this.nickname + " was hurt by poison!");
@@ -7222,8 +7214,8 @@ public class Pokemon implements Serializable {
 				&& (f.hasStatus(Status.POSSESSED) || f.hasStatus(Status.CONFUSED) || f.status == Status.ASLEEP)) {
 			int hp = (int) f.getHPAmount(1.0/8);
 			if (hp >= f.currentHP) hp = f.currentHP;
-			Task.addAbilityTask(this);
-			f.damage(hp, this, this.nickname + " sucked health from " + f.nickname + "!");
+			int hpf = hp;
+			Task.addAbilityTask(this, () -> f.damage(hpf, this, this.nickname + " sucked health from " + f.nickname + "!"));
 			if (this.getItem(field) == Item.BIG_ROOT) hp *= 1.3;
 			this.heal(hp, "");
 			if (f.currentHP <= 0) {
@@ -7261,18 +7253,15 @@ public class Pokemon implements Serializable {
 			}
 		} if (this.getAbility(field) == Ability.RAIN_DISH && field.equals(field.weather, Effect.RAIN, this)) {
 			if (this.currentHP < this.getStat(0)) {
-				Task.addAbilityTask(this);
-				heal(getHPAmount(1.0/8), this.nickname + " restored HP.");
+				Task.addAbilityTask(this, () -> heal(getHPAmount(1.0/8), this.nickname + " restored HP."));
 			}
 		} if (this.getAbility(field) == Ability.DRY_SKIN && field.equals(field.weather, Effect.RAIN, this)) {
 			if (this.currentHP < this.getStat(0)) {
-				Task.addAbilityTask(this);
-				heal(getHPAmount(1.0/8), this.nickname + " restored HP.");
+				Task.addAbilityTask(this, () -> heal(getHPAmount(1.0/8), this.nickname + " restored HP."));
 			}
 		} if (this.getAbility(field) == Ability.ICE_BODY && field.equals(field.weather, Effect.SNOW, this)) {
 			if (this.currentHP < this.getStat(0)) {
-				Task.addAbilityTask(this);
-				heal(getHPAmount(1.0/8), this.nickname + " restored HP.");
+				Task.addAbilityTask(this, () -> heal(getHPAmount(1.0/8), this.nickname + " restored HP."));
 			}
 		} if (this.getItem(field) == Item.LEFTOVERS) {
 			if (this.currentHP < this.getStat(0)) {
@@ -7328,8 +7317,7 @@ public class Pokemon implements Serializable {
 				return;
 			}
 		} if (this.getAbility(field) == Ability.DRY_SKIN && field.equals(field.weather, Effect.SUN, this)) {
-			Task.addAbilityTask(this);
-			this.damage(getHPAmount(1.0/8), f, this.nickname + " was hurt!");
+			Task.addAbilityTask(this, () -> this.damage(getHPAmount(1.0/8), f, this.nickname + " was hurt!"));
 			if (this.currentHP <= 0) { // Check for kill
 				this.faint(true, f);
 				return;
@@ -7337,8 +7325,7 @@ public class Pokemon implements Serializable {
 		}
 		
 		if (this.getAbility(field) == Ability.SOLAR_POWER && field.equals(field.weather, Effect.SUN, this) && field.weatherTurns > 1) {
-			Task.addAbilityTask(this);
-			this.damage(getHPAmount(1.0/8), f, this.nickname + " was hurt!");
+			Task.addAbilityTask(this, () -> this.damage(getHPAmount(1.0/8), f, this.nickname + " was hurt!"));
 			if (this.currentHP <= 0) { // Check for kill
 				this.faint(true, f);
 				return;
@@ -7390,16 +7377,14 @@ public class Pokemon implements Serializable {
 			this.removeStatus(Status.BONDED);
 		}
 		
-		if (this.getAbility(field) == Ability.SPEED_BOOST && !this.impressive && this.statStages[4] != 6) {
-			Task.addAbilityTask(this);
-			stat(this, 4, 1, f);
+		if (this.getAbility(field) == Ability.SPEED_BOOST && !this.impressive) {
+			Task.addAbilityTask(this, () -> stat(this, 4, 1, f));
 		}
 		
 		if (this.getAbility(field) == Ability.FORTIFY && !this.impressive && this.fortify < 2
 				&& (this.damageTaken == null || this.damageTaken.getFirst() == 0)
 				&& !this.hasStatus(Status.PROTECT)) {
-			Task.addAbilityTask(this);
-			stat(this, 1, 1, f);
+			Task.addAbilityTask(this, () -> stat(this, 1, 1, f));
 			fortify++;
 		}
 		
@@ -7742,6 +7727,10 @@ public class Pokemon implements Serializable {
 	}
 	
 	public boolean toxic(boolean announce, Pokemon foe) {
+		return toxic(announce, foe, null);
+	}
+	
+	public boolean toxic(boolean announce, Pokemon foe, Pokemon ability) {
 		if (this.isFainted()) return false;
 		if (field.contains(this.getFieldEffects(), Effect.SAFEGUARD)) {
 			if (announce) Task.addTask(Task.TEXT, this.nickname + " is protected by the Safeguard!");
@@ -7755,8 +7744,7 @@ public class Pokemon implements Serializable {
 			this.status = Status.TOXIC;
 			Task.addTask(Task.STATUS, Status.TOXIC, this.nickname + " was badly poisoned!", this);
 			if (this.getAbility(field) == Ability.SYNCHRONIZE && this != foe && foe != null) {
-				Task.addAbilityTask(this);
-				foe.toxic(false, this);
+				foe.toxic(false, this, this);
 			}
 			if (foe != null && (this.getItem(field) == Item.PECHA_BERRY || this.getItem(field) == Item.LUM_BERRY)) {
 				Task.addTask(Task.STATUS, Status.HEALTHY, this.nickname + " ate its " + this.item.toString() + " to cure its poison!", this);
@@ -7771,6 +7759,10 @@ public class Pokemon implements Serializable {
 	}
 	
 	public boolean freeze(boolean announce, Pokemon foe) {
+		return freeze(announce, foe, null);
+	}
+	
+	public boolean freeze(boolean announce, Pokemon foe, Pokemon ability) {
 		if (this.isFainted()) return false;
 		if (field.contains(this.getFieldEffects(), Effect.SAFEGUARD)) {
 			if (announce) Task.addTask(Task.TEXT, this.nickname + " is protected by the Safeguard!");
@@ -7795,8 +7787,7 @@ public class Pokemon implements Serializable {
 			this.status = Status.FROSTBITE;
 			Task.addTask(Task.STATUS, Status.FROSTBITE, this.nickname + " was frostbitten!", this);
 			if (this.getAbility(field) == Ability.SYNCHRONIZE && this != foe && foe != null) {
-				Task.addAbilityTask(this);
-				foe.freeze(false, this);
+				foe.freeze(false, this, this);
 			}
 			if (foe != null && (this.getItem(field) == Item.ASPEAR_BERRY || this.getItem(field) == Item.LUM_BERRY)) {
 				Task.addTask(Task.STATUS, Status.HEALTHY, this.nickname + " ate its " + this.item.toString() + " to cure its frostbite!", this);
@@ -7815,8 +7806,7 @@ public class Pokemon implements Serializable {
 		this.metronome = 0;
 		this.consumedItem = true;
 		if (!this.isFainted() && this.getAbility(field) == Ability.FULL_FORCE && foe != null) {
-			Task.addAbilityTask(this);
-			stat(this, 0, 2, foe);
+			Task.addAbilityTask(this, () -> stat(this, 0, 2, foe));
 		}
 	}
 	
@@ -8496,63 +8486,74 @@ public class Pokemon implements Serializable {
 		
 		this.checkOmniBoost();
 		if (this.getAbility(field) == Ability.DROUGHT && !field.equals(field.weather, Effect.SUN)) {
-			Task.addAbilityTask(this);
-			field.setWeather(field.new FieldEffect(Effect.SUN), this, foe);
-			if (this.getItem(field) == Item.HEAT_ROCK) field.weatherTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setWeather(field.new FieldEffect(Effect.SUN), this, foe);
+				if (this.getItem(field) == Item.HEAT_ROCK) field.weatherTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.DRIZZLE && !field.equals(field.weather, Effect.RAIN)) {
-			Task.addAbilityTask(this);
-			field.setWeather(field.new FieldEffect(Effect.RAIN), this, foe);
-			if (this.getItem(field) == Item.DAMP_ROCK) field.weatherTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setWeather(field.new FieldEffect(Effect.RAIN), this, foe);
+				if (this.getItem(field) == Item.DAMP_ROCK) field.weatherTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.SAND_STREAM && !field.equals(field.weather, Effect.SANDSTORM)) {
-			Task.addAbilityTask(this);
-			field.setWeather(field.new FieldEffect(Effect.SANDSTORM), this, foe);
-			if (this.getItem(field) == Item.SMOOTH_ROCK) field.weatherTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setWeather(field.new FieldEffect(Effect.SANDSTORM), this, foe);
+				if (this.getItem(field) == Item.SMOOTH_ROCK) field.weatherTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.SNOW_WARNING && !field.equals(field.weather, Effect.SNOW)) {
-			Task.addAbilityTask(this);
-			field.setWeather(field.new FieldEffect(Effect.SNOW), this, foe);
-			if (this.getItem(field) == Item.ICY_ROCK) field.weatherTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setWeather(field.new FieldEffect(Effect.SNOW), this, foe);
+				if (this.getItem(field) == Item.ICY_ROCK) field.weatherTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.CLOUD_NINE && field.weather != null) {
-			Task.addAbilityTask(this);
-			field.clearWeather(this, foe);
+			Task.addAbilityTask(this, () -> field.clearWeather(this, foe));
 		} else if (this.getAbility(field) == Ability.GRASSY_SURGE && !field.equals(field.terrain, Effect.GRASSY)) {
-			Task.addAbilityTask(this);
-			field.setTerrain(field.new FieldEffect(Effect.GRASSY));
-			if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setTerrain(field.new FieldEffect(Effect.GRASSY));
+				if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.ELECTRIC_SURGE && !field.equals(field.terrain, Effect.ELECTRIC)) {
-			Task.addAbilityTask(this);
-			field.setTerrain(field.new FieldEffect(Effect.ELECTRIC));
-			if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setTerrain(field.new FieldEffect(Effect.ELECTRIC));
+				if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.PSYCHIC_SURGE && !field.equals(field.terrain, Effect.PSYCHIC)) {
-			Task.addAbilityTask(this);
-			field.setTerrain(field.new FieldEffect(Effect.PSYCHIC));
-			if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setTerrain(field.new FieldEffect(Effect.PSYCHIC));
+				if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.SPARKLY_SURGE && !field.equals(field.terrain, Effect.SPARKLY)) {
-			Task.addAbilityTask(this);
-			field.setTerrain(field.new FieldEffect(Effect.SPARKLY));
-			if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			Task.addAbilityTask(this, () -> {
+				field.setTerrain(field.new FieldEffect(Effect.SPARKLY));
+				if (this.getItem(field) == Item.TERRAIN_EXTENDER) field.terrainTurns = 8;
+			});
 		} else if (this.getAbility(field) == Ability.GRAVITATION && !field.contains(field.fieldEffects, Effect.GRAVITY)) {
-			Task.addAbilityTask(this);
-			FieldEffect effect = field.new FieldEffect(Effect.GRAVITY);
-			effect.turns = 5;
-			field.setEffect(effect, false);
-			Task.addTask(Task.TEXT, "Gravity is intensified!");
+			Task.addAbilityTask(this, () -> {
+				FieldEffect effect = field.new FieldEffect(Effect.GRAVITY);
+				effect.turns = 5;
+				field.setEffect(effect, false);
+				Task.addTask(Task.TEXT, "Gravity is intensified!");
+			});
 		} else if (this.getAbility(field) == Ability.SEABED_SIFTER && field.terrain != null) {
-			Task.addAbilityTask(this);
-			field.clearTerrain(this, foe);
-			int healAmt = this.getStat(0) - this.currentHP;
-			if (healAmt > 0) {
-				this.heal(healAmt, this.nickname + "'s HP was restored!");
-			}
+			Task.addAbilityTask(this, () -> {
+				field.clearTerrain(this, foe);
+				int healAmt = this.getStat(0) - this.currentHP;
+				if (healAmt > 0) {
+					this.heal(healAmt, this.nickname + "'s HP was restored!");
+				}
+			});
 		} else if (this.getAbility(field) == Ability.COSMIC_WARP) {
-			Task.addAbilityTask(this);
-			FieldEffect effect = field.new FieldEffect(Effect.TRICK_ROOM);
-			effect.turns = 4;
-			field.setEffect(effect);
+			Task.addAbilityTask(this, () -> {
+				FieldEffect effect = field.new FieldEffect(Effect.TRICK_ROOM);
+				effect.turns = 4;
+				field.setEffect(effect);
+			});
 		} else if (this.getAbility(field) == Ability.MYSTIC_RIFT) {
-			Task.addAbilityTask(this);
-			FieldEffect effect = field.new FieldEffect(Effect.MAGIC_ROOM);
-			effect.turns = 5;
-			field.setEffect(effect);
+			Task.addAbilityTask(this, () -> {
+				FieldEffect effect = field.new FieldEffect(Effect.MAGIC_ROOM);
+				effect.turns = 5;
+				field.setEffect(effect);
+			});
 		} else if (this.getAbility(field) == Ability.NEUTRALIZING_GAS && !field.contains(field.fieldEffects, Effect.NEUTRALIZING_GAS)) {
 			Task.addAbilityTask(this);
 			Task.addTask(Task.TEXT, "Neutralizing gas filled the area!");
@@ -8564,13 +8565,14 @@ public class Pokemon implements Serializable {
 				Task.addTask(Task.TEXT, "A glowing Aurora surrounded " + this.nickname + "'s team!");
 			}
 		} else if (this.getAbility(field) == Ability.INTIMIDATE || this.getAbility(field) == Ability.SCALY_SKIN) {
-			Task.addAbilityTask(this);
-			if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
-				Task.addAbilityTask(foe);
-				Task.addTask(Task.TEXT, foe.nickname + "'s Attack was not lowered!");
-			} else {
-				stat(foe, 0, -1, this);
-			}
+			Task.addAbilityTask(this, () -> {
+				if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
+					Task.addAbilityTask(foe);
+					Task.addTask(Task.TEXT, foe.nickname + "'s Attack was not lowered!");
+				} else {
+					stat(foe, 0, -1, this);
+				}
+			});
 			if (foe.getItem(field) == Item.ADRENALINE_ORB) {
 				Task.addTask(Task.TEXT, foe.nickname + " used its " + foe.item.toString() + " to boost its Speed!");
 				stat(foe, 4, 1, this);
@@ -8581,13 +8583,14 @@ public class Pokemon implements Serializable {
 				stat(foe, 4, 1, this);
 			}
 		} else if (this.getAbility(field) == Ability.TERRIFY) {
-			Task.addAbilityTask(this);
-			if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
-				Task.addAbilityTask(foe);
-				Task.addTask(Task.TEXT, foe.nickname + "'s Sp. Atk was not lowered!");
-			} else {
-				stat(foe, 2, -1, this);
-			}
+			Task.addAbilityTask(this, () -> {
+				if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
+					Task.addAbilityTask(foe);
+					Task.addTask(Task.TEXT, foe.nickname + "'s Sp. Atk was not lowered!");
+				} else {
+					stat(foe, 2, -1, this);
+				}
+			});
 			if (foe.getItem(field) == Item.ADRENALINE_ORB) {
 				Task.addTask(Task.TEXT, foe.nickname + " used its " + foe.item.toString() + " to boost its Speed!");
 				stat(foe, 4, 1, this);
@@ -8598,13 +8601,14 @@ public class Pokemon implements Serializable {
 				stat(foe, 4, 1, this);
 			}
 		} else if (this.getAbility(field) == Ability.THREATENING) {
-			Task.addAbilityTask(this);
-			if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
-				Task.addAbilityTask(foe);
-				Task.addTask(Task.TEXT, foe.nickname + "'s Defense was not lowered!");
-			} else {
-				stat(foe, 1, -1, this);
-			}
+			Task.addAbilityTask(this, () -> {
+				if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
+					Task.addAbilityTask(foe);
+					Task.addTask(Task.TEXT, foe.nickname + "'s Defense was not lowered!");
+				} else {
+					stat(foe, 1, -1, this);
+				}
+			});
 			if (foe.getItem(field) == Item.ADRENALINE_ORB) {
 				Task.addTask(Task.TEXT, foe.nickname + " used its " + foe.item.toString() + " to boost its Speed!");
 				stat(foe, 4, 1, this);
@@ -8615,13 +8619,14 @@ public class Pokemon implements Serializable {
 				stat(foe, 4, 1, this);
 			}
 		} else if (this.getAbility(field) == Ability.SMOKE_SESSION) {
-			Task.addAbilityTask(this);
-			if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
-				Task.addAbilityTask(foe);
-				Task.addTask(Task.TEXT, foe.nickname + "'s Evasion was not lowered!");
-			} else {
-				stat(foe, 6, -1, this);
-			}
+			Task.addAbilityTask(this, () -> {
+				if (foe.getAbility(field) == Ability.INNER_FOCUS || foe.getAbility(field) == Ability.SCRAPPY || foe.getAbility(field) == Ability.UNWAVERING) {
+					Task.addAbilityTask(foe);
+					Task.addTask(Task.TEXT, foe.nickname + "'s Evasion was not lowered!");
+				} else {
+					stat(foe, 6, -1, this);
+				}
+			});
 			if (foe.getItem(field) == Item.ADRENALINE_ORB) {
 				Task.addTask(Task.TEXT, foe.nickname + " used its " + foe.item.toString() + " to boost its Speed!");
 				stat(foe, 4, 1, this);
@@ -8827,8 +8832,7 @@ public class Pokemon implements Serializable {
 
 	private void checkStarborn(Pokemon foe) {
 		if (this.getAbility(field) == Ability.STARBORN && field.contains(this.getFieldEffects(), Effect.AURORA_GLOW)) {
-			Task.addAbilityTask(this);
-			stat(this, getHighestAttackingStat(), 1, foe);
+			Task.addAbilityTask(this, () -> stat(this, getHighestAttackingStat(), 1, foe));
 		}
 	}
 	
@@ -8940,10 +8944,11 @@ public class Pokemon implements Serializable {
 		double hpRatio = this.currentHP * 1.0 / this.getStat(0);
 		
 		if (this.getAbility(field) == Ability.SECOND_HELPING && !this.abilityFlag && hpRatio <= 0.5) {
-			Task.addAbilityTask(this);
-			int healAmt = (int) this.getHPAmount(1.0/4);
-			heal(healAmt, this.nickname + " restored HP!");
-			this.abilityFlag = true;
+			Task.addAbilityTask(this, () -> {
+				int healAmt = (int) this.getHPAmount(1.0/4);
+				heal(healAmt, this.nickname + " restored HP!");
+				this.abilityFlag = true;
+			});
 		}
 		
 		if (this.getItem(field) == null) return;
@@ -11379,8 +11384,9 @@ public class Pokemon implements Serializable {
 			if (mode == 0) {
 				Task.addTask(Task.TEXT, "A critical hit!");
 				if (this.getAbility(field) == Ability.ANGER_POINT) {
-					Task.addAbilityTask(this);
-					stat(this, getHighestAttackingStat(), 12, this);
+					Task.addAbilityTask(this, () -> {
+						stat(this, getHighestAttackingStat(), 12, this);
+					});
 				}
 			}
 		}
@@ -11446,6 +11452,8 @@ public class Pokemon implements Serializable {
 					if (this.getItem(field) == Item.FOCUS_SASH) {
 						Task.addTask(Task.TEXT, this.nickname + " hung on using its Focus Sash!");
 						this.consumeItem(this);
+					} else {
+						Task.addTask(Task.TEXT, foe.nickname + " endured the hit!");
 					}
 				}
 				if (this.currentHP <= 0) { // Check for kill

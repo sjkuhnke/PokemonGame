@@ -34,7 +34,7 @@ public final class ExpGroup {
 	}
 	
 	public static int toNext(int group, int level) {
-		if (level >= 100) return 0;
+		if (level >= 100) return Integer.MAX_VALUE;
 		return (int) (total(group, level + 1) - total(group, level));
 	}
 	

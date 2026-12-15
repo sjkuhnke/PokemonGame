@@ -2027,8 +2027,8 @@ Ability: Cursed Body
 Zurroaratr @ Leftovers
 Impish/Careful Nature
 Ability: Pressure
-- Rest
-- Earthquake
+- Rest/Phantom Force
+- Earthquake/Stone Edge
 - Toxic
 - Protect
 
@@ -2055,6 +2055,158 @@ Ability: Neutralizing Gas
 - Take Over/Will-O-Wisp
 - Rock Slide
 - Poltergeist
+
+Conkeldurr @ Frost Orb
+Brave Nature
+Ability: Guts
+- Drain Punch/Hammer Arm
+- Mach Punch/Mana Punch
+- Knock Off
+- Earthquake/Stone Edge
+
+Conkeldurr @ Assault Vest
+Brave Nature
+Ability: Iron Fist
+- Mana Punch/Thunder Punch
+- Close Combat/Hammer Arm
+- Mach Punch
+- Knock Off
+
+Conkeldurr @ Shell Bell
+Adamant Nature
+Ability: Iron Fist
+- Bulk Up
+- Drain Punch
+- Stone Edge/Mach Punch
+- Knock Off
+
+Conkeldurr @ Assault Vest
+Brave/Relaxed/Sassy Nature
+Ability: Scrappy
+- Dynamic Punch
+- Counter
+- Rock Slide
+- Mach Punch
+
+Conkeldurr @ Sitrus Berry
+Jolly Nature
+Ability: Scrappy
+- Stone Edge/Acrobatics
+- Drain Punch
+- Rock Polish
+- Swords Dance/Power-Up Punch
+
+Rhypolar @ Assault Vest
+Brave/Relaxed Nature
+Ability: Sand Stream/Sand Force
+- Stone Edge
+- Body Press
+- U-Turn
+- Earthquake/Headlong Rush
+
+Rhypolar @ Galaxeed Berry/Leftovers/Smooth Rock/Rocky Helmet
+Relaxed Nature
+Ability: Sand Stream
+- Shore Up
+- Body Press
+- U-Turn
+- Stealth Rock
+
+Rhypolar @ Sitrus Berry
+Brave Nature
+Ability: Contrary
+- Shore Up/Draco Meteor
+- Trick Room
+- Superpower/Hammer Arm
+- Headlong Rush
+
+Drillatron @ Choice Band/Assault Vest
+Adamant Nature
+Ability: Tough Claws
+- Drill Run
+- Light Speed/Radiant Break
+- U-Turn
+- Poison Jab/Plasma Fists/Hex Claw/Trick Tackle
+
+Drillatron @ Life Orb/Assault Vest
+Adamant Nature
+Ability: Sand Force/Mold Breaker
+- Drain Punch
+- Sword of Dawn/Solstice Blade
+- Earthquake
+- Poison Jab/Plasma Fists/Hex Claw/Stone Edge
+
+Drillatron @ Life Orb
+Jolly Nature
+Ability: Tough Claws
+- Drill Run
+- Light Speed/Radiant Break
+- Swords Dance
+- Poison Jab/Plasma Fists/Hex Claw
+
+Drillatron @ Focus Sash
+Adamant Nature
+Ability: Tough Claws
+- Drill Run
+- Acrobatics
+- Hex Claw
+- Plasma Fists
+
+Wormbot @ Eviolite
+Impish/Careful Nature
+Ability: Regenerator
+- U-Turn
+- Stealth Rock/Spikes
+- Rapid Spin
+- Shore Up/Earthquake
+
+Wormatron @ Loaded Dice
+Jolly Nature
+Ability: Sand Veil/Regenerator
+- Scale Shot
+- Headlong Rush
+- Stone Edge/X-Scissor
+- U-Turn/Stealth Rock
+
+Wormatron @ Loaded Dice
+Jolly Nature
+Ability: Sand Veil/Regenerator
+- Scale Shot
+- Headlong Rush
+- Stone Edge/X-Scissor
+- Dragon Dance
+
+Wormatron @ Rocky Helmet
+Impish Nature
+Ability: Rough Skin
+- U-Turn
+- Stealth Rock/Spikes
+- Rapid Spin
+- Shore Up/Earthquake 
+
+Wormatron @ Eject Pack/Choice Specs/Choice Scarf
+Modest/Timid Nature
+Ability: Regenerator
+- Draco Meteor
+- Earth Power
+- Power Gem
+- Hyper Beam/Tri Attack
+
+Wormatron @ Leftovers
+Impish/Careful Nature
+Ability: Rough Skin
+- Shore Up
+- Fatal Bind
+- Wrap
+- Protect
+
+Wormatron @ Sitrus Berry/Kee Berry
+Adamant Nature
+Ability: Rough Skin
+- Dragon Rush
+- Iron Tail/Acrobatics/Smack Down/Shore Up
+- Coil
+- Earthquake
 
 Swalot-X @ Black Sludge
 Bold Nature

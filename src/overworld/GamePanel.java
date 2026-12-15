@@ -75,8 +75,8 @@ public class GamePanel extends JPanel implements Runnable {
 	// CONSTANTS
 	public static final int MAX_MAP = 240;
 	public static final int MAX_FLAG = 28; // should not be >31
-	public static final String GAME_VERSION = "0.9.1";
-	public static boolean DEBUG = true;
+	public static final String GAME_VERSION = "0.9.2";
+	public static boolean DEBUG = false;
 	
 	// SYSTEM
 	public LoadingScreen loadingScreen;
@@ -91,11 +91,11 @@ public class GamePanel extends JPanel implements Runnable {
 	public Font marumonica;
 	public boolean screenshotRequested;
 	public static final ExecutorService audioExec =
-		    Executors.newSingleThreadExecutor(r -> {
-		        Thread t = new Thread(r, "audio");
-		        t.setDaemon(true);
-		        return t;
-		    });
+		Executors.newSingleThreadExecutor(r -> {
+			Thread t = new Thread(r, "audio");
+			t.setDaemon(true);
+			return t;
+		});
 	
 	Thread gameThread;
 	
@@ -934,7 +934,6 @@ public class GamePanel extends JPanel implements Runnable {
 	
 	private void drawOverworldToolTips(Graphics2D g2) {
 		if (!keyH.shiftPressed || gameState != PLAY_STATE) return;
-		System.out.println(npc[232][0]);
 		int x = 0;
 		int y = (int) (tileSize * 7.5);
 		ArrayList<ToolTip> hotkeyTips = new ArrayList<>();

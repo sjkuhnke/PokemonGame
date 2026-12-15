@@ -2597,7 +2597,7 @@ public class AssetSetter {
 		
 		mapNum = 136;
 		index = 0;
-		gp.npc[mapNum][index] = NPCSetup(SHAE_E4_UP, "???", 31, 42, "", mapNum);
+		gp.npc[mapNum][index++] = null; // shae
 		
 		mapNum = 137;
 		index = 0;
@@ -4406,6 +4406,7 @@ public class AssetSetter {
 
 	public void updateNPC(int map) {
 		boolean[][] flag = gp.player.p.flag;
+		boolean champion = gp.player.p.champion;
 		
 		/**
 		 * First split
@@ -5017,7 +5018,7 @@ public class AssetSetter {
 				for (int i = 0; i <= 12; i++) gp.npc[199][i] = null;
 				for (int i = 2; i <= 6; i++) gp.npc[200][i] = null;
 				for (int i = 0; i <= 9; i++) gp.npc[201][i] = null;
-				gp.npc[201][11] = null;
+				gp.npc[201][12] = null;
 			}
 		}
 		
@@ -5208,6 +5209,12 @@ public class AssetSetter {
 		if (flag[7][13]) {
 			if (gp.npc[196][0] != null) ((NPC_Dragon)gp.npc[196][0]).awake();
 			if (gp.npc[202][0] != null) ((NPC_Dragon)gp.npc[202][0]).awake();
+		}
+		
+		if (!flag[7][21] || champion) {
+			gp.npc[136][0] = NPCSetup(SHAE_E4_UP, "???", 31, 42, "", 136);
+		} else {
+			gp.npc[136][0] = null;
 		}
 		
 		gp.setRenderableNPCs();

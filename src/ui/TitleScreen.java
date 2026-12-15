@@ -1985,7 +1985,7 @@ public class TitleScreen extends AbstractUI {
 	}
 	
 	private void drawDocumentationSection(Graphics2D g2, int x, int y) {
-		g2.setFont(g2.getFont().deriveFont(Font.BOLD, 20F));
+		g2.setFont(g2.getFont().deriveFont(Font.BOLD, 24F));
 		boolean inDocumentation = menuNum >= MAIN_EXCEL_MASTER && menuNum <= MAIN_DOC_END;
 		drawOutlinedText("Generate Documentation:", x, y, inDocumentation ? textColor : new Color(200, 200, 200), Color.BLACK);
 		
@@ -1995,8 +1995,14 @@ public class TitleScreen extends AbstractUI {
 		int rowHeight = gp.tileSize * 2 / 3;
 		
 		drawDocCheckbox("Master Excel Doc", x, y, menuNum == MAIN_EXCEL_MASTER, masterExcel, new Color(0, 200, 100));
-		y += rowHeight + gp.tileSize / 6;
+		y += rowHeight;
 		
+		g2.setFont(g2.getFont().deriveFont(Font.BOLD, 20F));
+		drawOutlinedText("Individual Text Docs", x, y, new Color(200, 200, 200), Color.BLACK);
+		
+		y += gp.tileSize / 2;
+		
+		g2.setFont(g2.getFont().deriveFont(18F));
 		String[] docNames = {
 			"Trainers", "Pokemon", "Encounters", "Moves",
 			"Abilities", "Items", "Defensive Types", "Offensive Types"
@@ -2008,8 +2014,7 @@ public class TitleScreen extends AbstractUI {
 		for (int i = 0; i < docNames.length; i++) {
 			int docX = (i < 4) ? col1X : col2X;
 			int docY = y + ((i % 4) * rowHeight);
-			drawDocCheckbox(docNames[i], docX, docY, menuNum == MAIN_DOC_START + i,
-					docOptions[i], new Color(200, 200, 200));
+			drawDocCheckbox(docNames[i], docX, docY, menuNum == MAIN_DOC_START + i, docOptions[i], new Color(200, 200, 200));
 		}
 	}
 	

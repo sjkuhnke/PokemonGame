@@ -2737,12 +2737,12 @@ public abstract class AbstractUI {
 	
 	public void drawControlsHint() {
 		int hintX = gp.tileSize / 2;
-		int hintY = gp.screenHeight - gp.tileSize * 3 / 4;
+		int hintY = gp.screenHeight - gp.tileSize / 2;
 		
 		float alpha = 0.5f + (float)(Math.sin(pulseCounter * 0.05) * 0.3);
 		g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
 		
-		g2.setFont(g2.getFont().deriveFont(Font.BOLD, 20F));
+		g2.setFont(g2.getFont().deriveFont(Font.BOLD, 24F));
 		
 		ToolTip tooltipKey = new ToolTip(gp, "", "", false, gp.config.tooltipsKey);
 		String hintText = "Hold " + tooltipKey.toString() + " to view controls";

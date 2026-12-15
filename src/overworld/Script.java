@@ -1063,7 +1063,9 @@ public class Script {
 		});
 		
 		scriptMap.put(136.0, (npc) -> { // shae rawwar city
-			if (!p.bag.contains(Item.ETERNAL_RELIC)) {
+			if (p.champion) {
+				
+			} else if (!p.bag.contains(Item.ETERNAL_RELIC)) {
 				if (!p.flag[2][17]) {
 					Task.addTask(Task.DIALOGUE, npc, "Took you long enough. I heard someone freed a caged god two towns over.");
 					Task.addTask(Task.DIALOGUE, npc, "Figured you'd wander up here eventually - they always do.");
@@ -1132,10 +1134,10 @@ public class Script {
 					}
 					
 				}
-			} else if (!p.flag[2][21]) { // haven't attempted UP test
-				Task.addTask(Task.DIALOGUE, npc, "Go on, she's waiting. I'll be here. I'm always here.");
+			} else if (!p.flag[2][19]) { // haven't attempted UP test
+				Task.addTask(Task.DIALOGUE, npc, "Go on, she's waiting. I'll be here.");
 			} else { // already attempted UP test
-				Task.addTask(Task.DIALOGUE, npc, "I'll be here. I'm always here.");
+				Task.addTask(Task.DIALOGUE, npc, "...");
 			}
 		});
 		
