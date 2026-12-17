@@ -140,91 +140,91 @@
 183|Starmie      |WATER   |GALACTIC|ILLUMINATION      |NATURAL_CURE      |REGENERATOR       |[60, 75, 85, 100, 85, 115]    |176.4 |60 |WATER_3     |ALIEN       |Mysterious              |5|182|
 212|Ali          |DARK    |WATER   |AMBUSH            |STRONG_JAW        |THREATENING       |[90, 120, 80, 45, 55, 60]     |410.9 |45 |WATER_1     |MONSTER     |Powerhouse              |5|110|
 213|Batorali     |DARK    |FLYING  |AMBUSH            |STRONG_JAW        |THREATENING       |[105, 130, 80, 75, 55, 95]    |476.0 |10 |WATER_1     |MONSTER     |Luchador                |5|275|
-159|Posho        |MAGIC   |DRAGON  |REGENERATOR       |MAGIC_GUARD       |WONDER_SKIN       |[35, 35, 35, 100, 45, 45]     |21.0  |30 |WATER_2     |FAIRY       |                        |2|75 |
-160|Shomp        |WATER   |DRAGON  |SWIFT_SWIM        |SNIPER            |STRONG_JAW        |[81, 93, 63, 93, 70, 60]      |835.9 |30 |WATER_2     |FAIRY       |                        |2|190|
-161|Poshorump    |MAGIC   |DRAGON  |SWIFT_SWIM        |MAGIC_GUARD       |WONDER_SKIN       |[100, 95, 90, 95, 90, 90]     |954.5 |10 |WATER_2     |FAIRY       |                        |2|305|
+159|Posho        |MAGIC   |DRAGON  |REGENERATOR       |MAGIC_GUARD       |WONDER_SKIN       |[35, 35, 35, 100, 45, 45]     |21.0  |30 |WATER_2     |FAIRY       |Symbiote                |2|75 |
+160|Shomp        |WATER   |DRAGON  |SWIFT_SWIM        |SNIPER            |STRONG_JAW        |[81, 93, 63, 93, 70, 60]      |835.9 |30 |WATER_2     |FAIRY       |Dormant Shark           |2|190|
+161|Poshorump    |MAGIC   |DRAGON  |SWIFT_SWIM        |MAGIC_GUARD       |WONDER_SKIN       |[100, 95, 90, 95, 90, 90]     |954.5 |10 |WATER_2     |FAIRY       |Awakening               |2|305|
 174|Binacle      |WATER   |ROCK    |TOUGH_CLAWS       |SNIPER            |SHELL_ARMOR       |[42, 52, 67, 39, 56, 50]      |68.3  |120|WATER_3     |MINERAL     |Two-Handed              |0|61 |
 175|Barbaracle   |WATER   |ROCK    |TOUGH_CLAWS       |SNIPER            |SHELL_ARMOR       |[72, 105, 115, 54, 86, 68]    |211.6 |45 |WATER_3     |MINERAL     |Collective              |0|175|
-176|Durfish      |WATER   |GROUND  |ILLUMINATION      |PRANKSTER         |SLIPSTREAM        |[55, 60, 64, 62, 55, 49]      |6.8   |95 |WATER_2     |MONSTER     |                        |3|50 |
-177|Dompster     |WATER   |GROUND  |SEABED_SIFTER     |PRANKSTER         |SLIPSTREAM        |[70, 115, 100, 60, 80, 60]    |67.9  |35 |WATER_2     |MONSTER     |                        |3|200|
+176|Durfish      |WATER   |GROUND  |ILLUMINATION      |PRANKSTER         |SLIPSTREAM        |[55, 60, 64, 62, 55, 49]      |6.8   |95 |WATER_2     |MONSTER     |Seabed                  |3|50 |
+177|Dompster     |WATER   |GROUND  |SEABED_SIFTER     |PRANKSTER         |SLIPSTREAM        |[70, 115, 100, 60, 80, 60]    |67.9  |35 |WATER_2     |MONSTER     |Seabed                  |3|200|
 217|Kissyfishy   |WATER   |MAGIC   |SWIFT_SWIM        |REGENERATOR       |WONDER_SKIN       |[45, 45, 75, 60, 75, 100]     |10.6  |25 |WATER_2     |MONSTER     |                        |1|99 |
 44 |Ekans        |POISON  |DRAGON  |INTIMIDATE        |SHED_SKIN         |CORROSION         |[35, 60, 44, 40, 54, 55]      |15.2  |255|FIELD       |DRAGON      |Snake                   |0|58 |
 45 |Arbok        |POISON  |DRAGON  |INTIMIDATE        |SHED_SKIN         |CORROSION         |[60, 110, 70, 55, 80, 80]     |143.3 |90 |FIELD       |DRAGON      |Cobra                   |0|157|
 119|Zubat        |POISON  |FLYING  |STRONG_JAW        |INNER_FOCUS       |POISON_TOUCH      |[40, 45, 35, 30, 40, 55]      |16.5  |255|FLYING      |FLYING      |Bat                     |0|49 |
 120|Golbat       |POISON  |FLYING  |STRONG_JAW        |INNER_FOCUS       |POISON_TOUCH      |[75, 80, 70, 65, 75, 90]      |121.3 |90 |FLYING      |FLYING      |Bat                     |0|159|
 121|Crobat       |POISON  |FLYING  |STRONG_JAW        |INNER_FOCUS       |POISON_TOUCH      |[85, 90, 80, 70, 80, 130]     |165.3 |90 |FLYING      |FLYING      |Bat                     |0|268|
-194|Poof         |GHOST   |null    |FRIENDLY_GHOST    |LEVITATE          |PRANKSTER         |[55, 60, 80, 75, 65, 65]      |0.2   |135|AMORPHOUS   |AMORPHOUS   |                        |4|78 |
-195|Hast         |GHOST   |STEEL   |FRIENDLY_GHOST    |LEVITATE          |PRANKSTER         |[65, 70, 120, 60, 120, 65]    |200.5 |45 |AMORPHOUS   |AMORPHOUS   |                        |4|198|
-196|Poov         |GHOST   |DARK    |CURSED_BODY       |ADAPTABILITY      |PERISH_BODY       |[75, 85, 45, 60, 55, 79]      |3.4   |95 |AMORPHOUS   |AMORPHOUS   |                        |4|79 |
-197|Grust        |GHOST   |DARK    |CURSED_BODY       |ANGER_POINT       |PERISH_BODY       |[130, 105, 55, 80, 60, 69]    |20.7  |35 |AMORPHOUS   |AMORPHOUS   |                        |4|199|
-169|Cluuz        |GHOST   |POISON  |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[60, 42, 58, 105, 97, 73]     |0.5   |175|AMORPHOUS   |MINERAL     |                        |5|65 |
-170|Zurrclu      |GHOST   |ROCK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[80, 90, 96, 71, 85, 58]      |199.1 |55 |AMORPHOUS   |MINERAL     |                        |5|170|
-171|Zurroaratr   |GHOST   |ROCK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[100, 109, 110, 67, 99, 55]   |600.3 |15 |AMORPHOUS   |MINERAL     |                        |5|246|
+194|Poof         |GHOST   |null    |FRIENDLY_GHOST    |LEVITATE          |PRANKSTER         |[55, 60, 80, 75, 65, 65]      |0.2   |135|AMORPHOUS   |AMORPHOUS   |Friendly                |4|78 |
+195|Hast         |GHOST   |STEEL   |FRIENDLY_GHOST    |LEVITATE          |PRANKSTER         |[65, 70, 120, 60, 120, 65]    |200.5 |45 |AMORPHOUS   |AMORPHOUS   |Armor                   |4|198|
+196|Poov         |GHOST   |DARK    |CURSED_BODY       |ADAPTABILITY      |PERISH_BODY       |[75, 85, 45, 60, 55, 79]      |3.4   |95 |AMORPHOUS   |AMORPHOUS   |Malice                  |4|79 |
+197|Grust        |GHOST   |DARK    |CURSED_BODY       |ANGER_POINT       |PERISH_BODY       |[130, 105, 55, 80, 60, 69]    |20.7  |35 |AMORPHOUS   |AMORPHOUS   |Executioner             |4|199|
+169|Cluuz        |GHOST   |POISON  |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[60, 42, 58, 105, 97, 73]     |0.5   |175|AMORPHOUS   |MINERAL     |Warning                 |5|65 |
+170|Zurrclu      |GHOST   |ROCK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[80, 90, 96, 71, 85, 58]      |199.1 |55 |AMORPHOUS   |MINERAL     |Cage                    |5|170|
+171|Zurroaratr   |GHOST   |ROCK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[100, 109, 110, 67, 99, 55]   |600.3 |15 |AMORPHOUS   |MINERAL     |Omen                    |5|246|
 72 |Timburr      |FIGHTING|null    |GUTS              |IRON_FIST         |SCRAPPY           |[75, 80, 55, 25, 35, 35]      |27.6  |180|HUMAN$LIKE  |HUMAN$LIKE  |Muscular                |3|61 |
 73 |Gurdurr      |FIGHTING|null    |GUTS              |IRON_FIST         |SCRAPPY           |[85, 105, 85, 40, 50, 40]     |88.2  |90 |HUMAN$LIKE  |HUMAN$LIKE  |Muscular                |3|142|
 74 |Conkeldurr   |FIGHTING|null    |GUTS              |IRON_FIST         |SCRAPPY           |[105, 140, 95, 55, 65, 45]    |191.8 |45 |HUMAN$LIKE  |HUMAN$LIKE  |Muscular                |3|253|
-75 |Rhypo        |GROUND  |null    |RATTLED           |SAND_FORCE        |ROUGH_SKIN        |[51, 65, 89, 30, 66, 15]      |49.5  |235|FIELD       |MINERAL     |                        |3|60 |
-76 |Rhynee       |GROUND  |null    |SAND_STREAM       |SAND_FORCE        |ROUGH_SKIN        |[57, 73, 112, 55, 95, 20]     |295.1 |175|FIELD       |MINERAL     |                        |3|151|
-77 |Rhypolar     |GROUND  |FIGHTING|SAND_STREAM       |SAND_FORCE        |CONTRARY          |[75, 100, 145, 70, 95, 25]    |889.1 |45 |FIELD       |MINERAL     |                        |3|286|
-115|Diggie       |GROUND  |null    |SAND_RUSH         |TOUGH_CLAWS       |MOLD_BREAKER      |[37, 85, 47, 23, 63, 78]      |29.0  |200|FIELD       |FIELD       |                        |0|55 |
-116|Drillatron   |GROUND  |LIGHT   |SAND_FORCE        |TOUGH_CLAWS       |MOLD_BREAKER      |[65, 128, 55, 80, 55, 120]    |55.1  |45 |FIELD       |FIELD       |                        |0|221|
-69 |Wormite      |GROUND  |null    |SAND_VEIL         |RATTLED           |REGENERATOR       |[45, 60, 55, 35, 25, 55]      |40.3  |255|FIELD       |MINERAL     |                        |4|52 |
-70 |Wormbot      |GROUND  |STEEL   |SAND_VEIL         |RATTLED           |REGENERATOR       |[50, 80, 100, 60, 35, 60]     |163.6 |195|FIELD       |MINERAL     |                        |4|130|
-71 |Wormatron    |GROUND  |DRAGON  |SAND_VEIL         |ROUGH_SKIN        |REGENERATOR       |[60, 100, 120, 105, 70, 65]   |245.3 |45 |FIELD       |MINERAL     |                        |4|247|
+75 |Rhypo        |GROUND  |null    |RATTLED           |SAND_FORCE        |ROUGH_SKIN        |[51, 65, 89, 30, 66, 15]      |49.5  |235|FIELD       |MINERAL     |Horn                    |3|60 |
+76 |Rhynee       |GROUND  |null    |SAND_STREAM       |SAND_FORCE        |ROUGH_SKIN        |[57, 73, 112, 55, 95, 20]     |295.1 |175|FIELD       |MINERAL     |Ocarina                 |3|151|
+77 |Rhypolar     |GROUND  |FIGHTING|SAND_STREAM       |SAND_FORCE        |CONTRARY          |[75, 100, 145, 70, 95, 25]    |889.1 |45 |FIELD       |MINERAL     |Tank                    |3|286|
+115|Diggie       |GROUND  |null    |SAND_RUSH         |TOUGH_CLAWS       |MOLD_BREAKER      |[37, 85, 47, 23, 63, 78]      |29.0  |200|FIELD       |FIELD       |Star-Nose               |0|55 |
+116|Drillatron   |GROUND  |LIGHT   |SAND_FORCE        |TOUGH_CLAWS       |MOLD_BREAKER      |[65, 128, 55, 80, 55, 120]    |55.1  |45 |FIELD       |FIELD       |Crossing Guard          |0|221|
+69 |Wormite      |GROUND  |null    |SAND_VEIL         |RATTLED           |REGENERATOR       |[45, 60, 55, 35, 25, 55]      |40.3  |255|FIELD       |MINERAL     |Larva                   |4|52 |
+70 |Wormbot      |GROUND  |STEEL   |SAND_VEIL         |RATTLED           |REGENERATOR       |[50, 80, 100, 60, 35, 60]     |163.6 |195|FIELD       |MINERAL     |Cocoon                  |4|130|
+71 |Wormatron    |GROUND  |DRAGON  |SAND_VEIL         |ROUGH_SKIN        |REGENERATOR       |[60, 100, 120, 105, 70, 65]   |245.3 |45 |FIELD       |MINERAL     |Drill Wyrm              |4|247|
 57 |Cleffa       |GALACTIC|LIGHT   |MAGIC_GUARD       |UNAWARE           |CLOUD_NINE        |[50, 25, 28, 45, 55, 15]      |6.6   |150|FAIRY       |ALIEN       |Star Shape              |4|44 |
 58 |Clefairy     |GALACTIC|LIGHT   |MAGIC_GUARD       |UNAWARE           |CLOUD_NINE        |[70, 45, 48, 60, 65, 35]      |16.5  |150|FAIRY       |ALIEN       |Fairy                   |4|113|
 59 |Clefable     |GALACTIC|LIGHT   |MAGIC_GUARD       |UNAWARE           |CLOUD_NINE        |[95, 70, 73, 95, 90, 60]      |88.2  |25 |FAIRY       |ALIEN       |Fairy                   |4|242|
-67 |Minishoo     |MAGIC   |FLYING  |SERENE_GRACE      |NATURAL_CURE      |MYSTIC_RIFT       |[40, 45, 65, 100, 105, 65]    |12.9  |100|FAIRY       |FLYING      |                        |3|98 |
-68 |Glittleshoo  |MAGIC   |FLYING  |SERENE_GRACE      |NATURAL_CURE      |MYSTIC_RIFT       |[70, 45, 75, 135, 115, 80]    |75.1  |55 |FAIRY       |FLYING      |                        |3|215|
+67 |Minishoo     |MAGIC   |FLYING  |SERENE_GRACE      |NATURAL_CURE      |MYSTIC_RIFT       |[40, 45, 65, 100, 105, 65]    |12.9  |100|FAIRY       |FLYING      |Pixie                   |3|98 |
+68 |Glittleshoo  |MAGIC   |FLYING  |SERENE_GRACE      |NATURAL_CURE      |MYSTIC_RIFT       |[70, 45, 75, 135, 115, 80]    |75.1  |55 |FAIRY       |FLYING      |Healing                 |3|215|
 117|Zorua        |NORMAL  |GHOST   |ILLUSION          |ILLUMINATION      |ADAPTABILITY      |[35, 60, 40, 85, 40, 70]      |27.6  |75 |FIELD       |FIELD       |Spiteful Fox            |3|66 |
 118|Zoroark      |NORMAL  |GHOST   |ILLUSION          |ILLUMINATION      |ADAPTABILITY      |[55, 100, 60, 125, 60, 110]   |178.8 |45 |FIELD       |FIELD       |Baneful Fox             |3|179|
-214|Droid        |STEEL   |null    |SNIPER            |VOLT_ABSORB       |FULL_FORCE        |[50, 70, 55, 50, 50, 55]      |99.9  |135|HUMAN$LIKE  |HUMAN$LIKE  |                        |5|60 |
-215|Armoid       |STEEL   |null    |SNIPER            |VOLT_ABSORB       |FULL_FORCE        |[65, 75, 105, 50, 75, 60]     |149.9 |95 |HUMAN$LIKE  |HUMAN$LIKE  |                        |5|120|
-216|Soldrota     |STEEL   |null    |SNIPER            |VOLT_ABSORB       |FULL_FORCE        |[70, 115, 115, 90, 75, 65]    |199.9 |45 |HUMAN$LIKE  |HUMAN$LIKE  |                        |5|240|
-228|Tinkie       |MAGIC   |GALACTIC|SPARKLY_SURGE     |SKILL_LINK        |SUPER_LUCK        |[55, 76, 55, 54, 90, 60]      |10.0  |45 |FAIRY       |ALIEN       |                        |5|60 |
-229|Shawar       |MAGIC   |GALACTIC|SPARKLY_SURGE     |SKILL_LINK        |SUPER_LUCK        |[75, 80, 75, 60, 90, 75]      |100.0 |35 |FAIRY       |ALIEN       |                        |5|145|
-230|Shaboom      |MAGIC   |GALACTIC|SPARKLY_SURGE     |SKILL_LINK        |SUPER_LUCK        |[100, 100, 100, 100, 100, 100]|292.3 |25 |FAIRY       |ALIEN       |                        |5|300|
-231|Dragee       |DRAGON  |LIGHT   |MULTISCALE        |ILLUMINATION      |COMPOUND_EYES     |[80, 40, 57, 63, 59, 51]      |50.2  |45 |WATER_1     |DRAGON      |                        |5|65 |
-232|Draga        |DRAGON  |LIGHT   |MULTISCALE        |ILLUMINATION      |COMPOUND_EYES     |[85, 75, 80, 90, 75, 60]      |103.4 |35 |WATER_1     |DRAGON      |                        |5|153|
-233|Drageye      |DRAGON  |LIGHT   |MULTISCALE        |ILLUMINATION      |COMPOUND_EYES     |[95, 85, 90, 115, 125, 90]    |247.2 |25 |WATER_1     |DRAGON      |                        |5|300|
-225|Blobmo       |GALACTIC|null    |SHIELD_DUST       |REGENERATOR       |LEVITATE          |[90, 30, 30, 30, 100, 30]     |100.2 |85 |ALIEN       |AMORPHOUS   |                        |2|87 |
-226|Nebulimb     |GALACTIC|null    |SHIELD_DUST       |REGENERATOR       |GRAVITATION       |[125, 45, 50, 45, 115, 40]    |759.2 |65 |ALIEN       |AMORPHOUS   |                        |2|280|
-227|Galactasolder|GALACTIC|FIGHTING|SNIPER            |SHEER_FORCE       |GRAVITATION       |[170, 135, 70, 55, 115, 50]   |7950.5|35 |ALIEN       |AMORPHOUS   |                        |2|460|
-218|Consodust    |GALACTIC|ICE     |SNOW_WARNING      |SLUSH_RUSH        |RECKLESS          |[70, 33, 76, 58, 93, 85]      |90.3  |100|ALIEN       |ALIEN       |                        |3|70 |
-219|Cosmocrash   |GALACTIC|ICE     |SNOW_WARNING      |SLUSH_RUSH        |RECKLESS          |[90, 150, 60, 65, 60, 100]    |378.2 |45 |ALIEN       |ALIEN       |                        |3|189|
-223|Rockmite     |GALACTIC|ROCK    |GRAVITATION       |HUGE_POWER        |SOUNDPROOF        |[70, 65, 130, 55, 75, 55]     |2632.5|75 |ALIEN       |MINERAL     |                        |3|170|
-224|Stellarock   |GALACTIC|ROCK    |GRAVITATION       |HUGE_POWER        |SOUNDPROOF        |[80, 75, 180, 65, 80, 60]     |8905.5|35 |ALIEN       |MINERAL     |                        |3|340|
--10|Poof-E       |GHOST   |ELECTRIC|FRIENDLY_GHOST    |COMPETITIVE       |LEVITATE          |[40, 35, 70, 85, 85, 85]      |1.0   |135|AMORPHOUS   |AMORPHOUS   |                        |4|78 |
--11|Hast-E       |GHOST   |ELECTRIC|FRIENDLY_GHOST    |COMPETITIVE       |LEVITATE          |[45, 75, 70, 150, 45, 115]    |145.2 |45 |AMORPHOUS   |AMORPHOUS   |                        |4|198|
--7 |Droid-E      |FIGHTING|ELECTRIC|SNIPER            |IRON_FIST         |FULL_FORCE        |[40, 75, 70, 30, 30, 85]      |94.9  |135|HUMAN$LIKE  |HUMAN$LIKE  |                        |5|60 |
--8 |Armoid-E     |FIGHTING|ELECTRIC|SNIPER            |IRON_FIST         |FULL_FORCE        |[50, 100, 75, 45, 55, 105]    |144.9 |95 |HUMAN$LIKE  |HUMAN$LIKE  |                        |5|120|
--9 |Soldrota-E   |FIGHTING|ELECTRIC|SNIPER            |IRON_FIST         |FULL_FORCE        |[75, 145, 85, 50, 65, 110]    |194.9 |45 |HUMAN$LIKE  |HUMAN$LIKE  |                        |5|240|
--14|Flamehox-E   |FIRE    |ELECTRIC|STATIC            |FLAME_BODY        |ADAPTABILITY      |[60, 65, 50, 75, 50, 60]      |97.4  |55 |FIELD       |MONSTER     |                        |5|65 |
--15|Fireshard-E  |FIRE    |ELECTRIC|LEVITATE          |FLAME_BODY        |ADAPTABILITY      |[90, 70, 80, 85, 65, 70]      |301.3 |35 |FIELD       |MONSTER     |                        |5|130|
--16|Blastflames-E|FIRE    |ELECTRIC|LEVITATE          |FLAME_BODY        |ADAPTABILITY      |[95, 90, 90, 120, 90, 75]     |345.0 |15 |FIELD       |MONSTER     |                        |5|265|
--1 |Sedinister-E |ROCK    |ELECTRIC|STURDY            |LIGHTNING_ROD     |UNERODIBLE        |[40, 65, 74, 49, 53, 44]      |94.4  |200|MINERAL     |MINERAL     |                        |3|70 |
--2 |Metaslate-E  |ROCK    |ELECTRIC|STURDY            |LIGHTNING_ROD     |UNERODIBLE        |[80, 77, 90, 77, 56, 45]      |246.3 |130|MINERAL     |MINERAL     |                        |3|155|
--3 |Sedisoftra-E |ROCK    |ELECTRIC|STURDY            |LIGHTNING_ROD     |UNERODIBLE        |[120, 66, 92, 122, 80, 45]    |357.4 |40 |MINERAL     |MINERAL     |                        |3|263|
--4 |Prismodon-E  |LIGHT   |ELECTRIC|CLEAR_BODY        |GALVANIZE         |FILTER            |[120, 95, 70, 65, 130, 45]    |770.5 |35 |MINERAL     |MINERAL     |                        |3|260|
--5 |Magikarp-E   |WATER   |ELECTRIC|SWIFT_SWIM        |RATTLED           |MULTISCALE        |[20, 10, 25, 45, 30, 70]      |16.5  |155|WATER_2     |DRAGON      |                        |5|40 |
--6 |Gyarados-E   |WATER   |ELECTRIC|VOLT_VORTEX       |MOTOR_DRIVE       |DEFIANT           |[105, 135, 80, 25, 110, 85]   |510.9 |35 |WATER_2     |DRAGON      |                        |5|189|
--17|Shockfang    |DRAGON  |ELECTRIC|STATIC            |REGENERATOR       |HYDRATION         |[80, 65, 65, 105, 65, 50]     |102.6 |45 |WATER_3     |DRAGON      |                        |1|72 |
--18|Electrocobra |DRAGON  |ELECTRIC|STATIC            |REGENERATOR       |HYDRATION         |[90, 75, 75, 114, 70, 106]    |237.6 |45 |WATER_3     |DRAGON      |                        |1|185|
--17|Nightrex     |DRAGON  |DARK    |MOXIE             |DEFIANT           |PRESSURE          |[95, 105, 65, 35, 55, 75]     |145.8 |45 |WATER_3     |DRAGON      |                        |1|74 |
--18|Shadowsaur   |DRAGON  |DARK    |MOXIE             |DEFIANT           |PRESSURE          |[134, 110, 101, 35, 85, 65]   |394.5 |45 |WATER_3     |DRAGON      |                        |1|195|
--15|Durfish-S    |GROUND  |GHOST   |ILLUMINATION      |PRANKSTER         |SLIPSTREAM        |[60, 45, 52, 64, 65, 59]      |2.5   |90 |WATER_2     |MONSTER     |                        |3|50 |
--16|Dompster-S   |DRAGON  |GHOST   |SHADOW_VEIL       |PRANKSTER         |SLIPSTREAM        |[65, 135, 65, 50, 70, 100]    |94.2  |30 |WATER_2     |MONSTER     |                        |3|200|
--1 |Wormite-S    |GROUND  |DARK    |ADAPTABILITY      |SAND_RUSH         |REGENERATOR       |[20, 50, 50, 35, 50, 70]      |5.6   |255|FIELD       |MINERAL     |                        |4|52 |
--2 |Wormbot-S    |GROUND  |DARK    |ADAPTABILITY      |SAND_RUSH         |REGENERATOR       |[40, 75, 75, 60, 50, 85]      |46.6  |195|FIELD       |MINERAL     |                        |4|130|
--3 |Wormatron-S  |GROUND  |DARK    |ADAPTABILITY      |SAND_RUSH         |REGENERATOR       |[100, 115, 90, 85, 50, 80]    |165.2 |45 |FIELD       |MINERAL     |                        |4|247|
--12|Cluuz-S      |POISON  |DARK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[55, 42, 38, 110, 110, 80]    |0.4   |175|AMORPHOUS   |AMORPHOUS   |                        |5|65 |
--13|Zurrclu-S    |POISON  |DARK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[80, 70, 50, 100, 100, 80]    |36.5  |55 |AMORPHOUS   |AMORPHOUS   |                        |5|170|
--14|Zurroaratr-S |POISON  |DARK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[95, 75, 65, 123, 97, 85]     |80.5  |15 |AMORPHOUS   |AMORPHOUS   |                        |5|246|
--4 |Sember-S     |FIRE    |DARK    |FLASH_FIRE        |SUPER_LUCK        |FLAME_BODY        |[30, 20, 40, 83, 50, 83]      |19.4  |195|FIELD       |HUMAN$LIKE  |                        |0|51 |
--5 |Kaboon-S     |FIGHTING|DARK    |GUTS              |SUPER_LUCK        |FLAME_BODY        |[67, 88, 70, 40, 72, 63]      |78.5  |100|FIELD       |HUMAN$LIKE  |                        |0|120|
--6 |Detonape-S   |FIGHTING|DARK    |GUTS              |SUPER_LUCK        |FLAME_BODY        |[115, 115, 75, 46, 90, 75]    |205.3 |50 |FIELD       |HUMAN$LIKE  |                        |0|223|
--7 |Ekans-S      |FLYING  |GHOST   |SHED_SKIN         |LIGHTNING_ROD     |PRESSURE          |[35, 40, 54, 65, 64, 30]      |3.9   |255|FLYING      |DRAGON      |                        |0|58 |
--8 |Arbok-S      |FLYING  |GHOST   |SHED_SKIN         |LIGHTNING_ROD     |PRESSURE          |[80, 40, 90, 115, 90, 75]     |17.5  |90 |FLYING      |DRAGON      |                        |0|157|
+214|Droid        |STEEL   |null    |SNIPER            |VOLT_ABSORB       |FULL_FORCE        |[50, 70, 55, 50, 50, 55]      |99.9  |135|HUMAN$LIKE  |HUMAN$LIKE  |Combat Robot            |5|60 |
+215|Armoid       |STEEL   |null    |SNIPER            |VOLT_ABSORB       |FULL_FORCE        |[65, 75, 105, 50, 75, 60]     |149.9 |95 |HUMAN$LIKE  |HUMAN$LIKE  |Battle Robot            |5|120|
+216|Soldrota     |STEEL   |null    |SNIPER            |VOLT_ABSORB       |FULL_FORCE        |[70, 115, 115, 90, 75, 65]    |199.9 |45 |HUMAN$LIKE  |HUMAN$LIKE  |War Machine             |5|240|
+228|Tinkie       |MAGIC   |GALACTIC|SPARKLY_SURGE     |SKILL_LINK        |SUPER_LUCK        |[55, 76, 55, 54, 90, 60]      |10.0  |45 |FAIRY       |ALIEN       |Wishing Star            |5|60 |
+229|Shawar       |MAGIC   |GALACTIC|SPARKLY_SURGE     |SKILL_LINK        |SUPER_LUCK        |[75, 80, 75, 60, 90, 75]      |100.0 |35 |FAIRY       |ALIEN       |Falling Star            |5|145|
+230|Shaboom      |MAGIC   |GALACTIC|SPARKLY_SURGE     |SKILL_LINK        |SUPER_LUCK        |[100, 100, 100, 100, 100, 100]|292.3 |25 |FAIRY       |ALIEN       |Meteor Clown            |5|300|
+231|Dragee       |DRAGON  |LIGHT   |MULTISCALE        |ILLUMINATION      |COMPOUND_EYES     |[80, 40, 57, 63, 59, 51]      |50.2  |45 |WATER_1     |DRAGON      |Luminous                |5|65 |
+232|Draga        |DRAGON  |LIGHT   |MULTISCALE        |ILLUMINATION      |COMPOUND_EYES     |[85, 75, 80, 90, 75, 60]      |103.4 |35 |WATER_1     |DRAGON      |Luminous                |5|153|
+233|Drageye      |DRAGON  |LIGHT   |MULTISCALE        |ILLUMINATION      |COMPOUND_EYES     |[95, 85, 90, 115, 125, 90]    |247.2 |25 |WATER_1     |DRAGON      |Luminous                |5|300|
+225|Blobmo       |GALACTIC|null    |SHIELD_DUST       |REGENERATOR       |LEVITATE          |[90, 30, 30, 30, 100, 30]     |100.2 |85 |ALIEN       |AMORPHOUS   |Star Cluster            |2|87 |
+226|Nebulimb     |GALACTIC|null    |SHIELD_DUST       |REGENERATOR       |GRAVITATION       |[125, 45, 50, 45, 115, 40]    |759.2 |65 |ALIEN       |AMORPHOUS   |Scales                  |2|280|
+227|Galactasolder|GALACTIC|FIGHTING|SNIPER            |SHEER_FORCE       |GRAVITATION       |[170, 135, 70, 55, 115, 50]   |7950.5|35 |ALIEN       |AMORPHOUS   |Celestial Hunter        |2|460|
+218|Consodust    |GALACTIC|ICE     |SNOW_WARNING      |SLUSH_RUSH        |RECKLESS          |[70, 33, 76, 58, 93, 85]      |90.3  |100|ALIEN       |ALIEN       |Comet                   |3|70 |
+219|Cosmocrash   |GALACTIC|ICE     |SNOW_WARNING      |SLUSH_RUSH        |RECKLESS          |[90, 150, 60, 65, 60, 100]    |378.2 |45 |ALIEN       |ALIEN       |Meteor Falcon           |3|189|
+223|Rockmite     |GALACTIC|ROCK    |GRAVITATION       |HUGE_POWER        |SOUNDPROOF        |[70, 65, 130, 55, 75, 55]     |2632.5|75 |ALIEN       |MINERAL     |Planetoid               |3|170|
+224|Stellarock   |GALACTIC|ROCK    |GRAVITATION       |HUGE_POWER        |SOUNDPROOF        |[80, 75, 180, 65, 80, 60]     |8905.5|35 |ALIEN       |MINERAL     |Giant Planet            |3|340|
+-10|Poof-E       |GHOST   |ELECTRIC|FRIENDLY_GHOST    |COMPETITIVE       |LEVITATE          |[40, 35, 70, 85, 85, 85]      |1.0   |135|AMORPHOUS   |AMORPHOUS   |Static                  |4|78 |
+-11|Hast-E       |GHOST   |ELECTRIC|FRIENDLY_GHOST    |COMPETITIVE       |LEVITATE          |[45, 75, 70, 150, 45, 115]    |145.2 |45 |AMORPHOUS   |AMORPHOUS   |Stormbound Armor        |4|198|
+-7 |Droid-E      |FIGHTING|ELECTRIC|SNIPER            |IRON_FIST         |FULL_FORCE        |[40, 75, 70, 30, 30, 85]      |94.9  |135|HUMAN$LIKE  |HUMAN$LIKE  |Cyber Runner            |5|60 |
+-8 |Armoid-E     |FIGHTING|ELECTRIC|SNIPER            |IRON_FIST         |FULL_FORCE        |[50, 100, 75, 45, 55, 105]    |144.9 |95 |HUMAN$LIKE  |HUMAN$LIKE  |Cyber Soldier           |5|120|
+-9 |Soldrota-E   |FIGHTING|ELECTRIC|SNIPER            |IRON_FIST         |FULL_FORCE        |[75, 145, 85, 50, 65, 110]    |194.9 |45 |HUMAN$LIKE  |HUMAN$LIKE  |Cyber Soldier           |5|240|
+-14|Flamehox-E   |FIRE    |ELECTRIC|STATIC            |FLAME_BODY        |ADAPTABILITY      |[60, 65, 50, 75, 50, 60]      |97.4  |55 |FIELD       |MONSTER     |Thunderhorn             |5|65 |
+-15|Fireshard-E  |FIRE    |ELECTRIC|LEVITATE          |FLAME_BODY        |ADAPTABILITY      |[90, 70, 80, 85, 65, 70]      |301.3 |35 |FIELD       |MONSTER     |Thunderwing             |5|130|
+-16|Blastflames-E|FIRE    |ELECTRIC|LEVITATE          |FLAME_BODY        |ADAPTABILITY      |[95, 90, 90, 120, 90, 75]     |345.0 |15 |FIELD       |MONSTER     |Stormwing               |5|265|
+-1 |Sedinister-E |ROCK    |ELECTRIC|STURDY            |LIGHTNING_ROD     |UNERODIBLE        |[40, 65, 74, 49, 53, 44]      |94.4  |200|MINERAL     |MINERAL     |Chargestone             |3|70 |
+-2 |Metaslate-E  |ROCK    |ELECTRIC|STURDY            |LIGHTNING_ROD     |UNERODIBLE        |[80, 77, 90, 77, 56, 45]      |246.3 |130|MINERAL     |MINERAL     |Thunderstone            |3|155|
+-3 |Sedisoftra-E |ROCK    |ELECTRIC|STURDY            |LIGHTNING_ROD     |UNERODIBLE        |[120, 66, 92, 122, 80, 45]    |357.4 |40 |MINERAL     |MINERAL     |Volt Cannon             |3|263|
+-4 |Prismodon-E  |LIGHT   |ELECTRIC|CLEAR_BODY        |GALVANIZE         |FILTER            |[120, 95, 70, 65, 130, 45]    |770.5 |35 |MINERAL     |MINERAL     |Prism Core              |3|260|
+-5 |Magikarp-E   |WATER   |ELECTRIC|SWIFT_SWIM        |RATTLED           |MULTISCALE        |[20, 10, 25, 45, 30, 70]      |16.5  |155|WATER_2     |DRAGON      |Dynamo Fish             |5|40 |
+-6 |Gyarados-E   |WATER   |ELECTRIC|VOLT_VORTEX       |MOTOR_DRIVE       |DEFIANT           |[105, 135, 80, 25, 110, 85]   |510.9 |35 |WATER_2     |DRAGON      |Volt Vortex             |5|189|
+-17|Shockfang    |DRAGON  |ELECTRIC|STATIC            |REGENERATOR       |HYDRATION         |[80, 65, 65, 105, 65, 50]     |102.6 |45 |WATER_3     |DRAGON      |Lightning Fossil        |1|72 |
+-18|Electrocobra |DRAGON  |ELECTRIC|STATIC            |REGENERATOR       |HYDRATION         |[90, 75, 75, 114, 70, 106]    |237.6 |45 |WATER_3     |DRAGON      |Thunder Fossil          |1|185|
+-17|Nightrex     |DRAGON  |DARK    |MOXIE             |DEFIANT           |PRESSURE          |[95, 105, 65, 35, 55, 75]     |145.8 |45 |WATER_3     |DRAGON      |Shadow Fossil           |1|74 |
+-18|Shadowsaur   |DRAGON  |DARK    |MOXIE             |DEFIANT           |PRESSURE          |[134, 110, 101, 35, 85, 65]   |394.5 |45 |WATER_3     |DRAGON      |Tyrant Fossil           |1|195|
+-15|Durfish-S    |GROUND  |GHOST   |ILLUMINATION      |PRANKSTER         |SLIPSTREAM        |[60, 45, 52, 64, 65, 59]      |2.5   |90 |WATER_2     |MONSTER     |Seabed Phantom          |3|50 |
+-16|Dompster-S   |DRAGON  |GHOST   |SHADOW_VEIL       |PRANKSTER         |SLIPSTREAM        |[65, 135, 65, 50, 70, 100]    |94.2  |30 |WATER_2     |MONSTER     |Abyssal Phantom         |3|200|
+-1 |Wormite-S    |GROUND  |DARK    |ADAPTABILITY      |SAND_RUSH         |REGENERATOR       |[20, 50, 50, 35, 50, 70]      |5.6   |255|FIELD       |MINERAL     |Shadow Worm             |4|52 |
+-2 |Wormbot-S    |GROUND  |DARK    |ADAPTABILITY      |SAND_RUSH         |REGENERATOR       |[40, 75, 75, 60, 50, 85]      |46.6  |195|FIELD       |MINERAL     |Scythe Worm             |4|130|
+-3 |Wormatron-S  |GROUND  |DARK    |ADAPTABILITY      |SAND_RUSH         |REGENERATOR       |[100, 115, 90, 85, 50, 80]    |165.2 |45 |FIELD       |MINERAL     |Devourer                |4|247|
+-12|Cluuz-S      |POISON  |DARK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[55, 42, 38, 110, 110, 80]    |0.4   |175|AMORPHOUS   |AMORPHOUS   |Omen                    |5|65 |
+-13|Zurrclu-S    |POISON  |DARK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[80, 70, 50, 100, 100, 80]    |36.5  |55 |AMORPHOUS   |AMORPHOUS   |Toxic Cage              |5|170|
+-14|Zurroaratr-S |POISON  |DARK    |LEVITATE          |NEUTRALIZING_GAS  |PRESSURE          |[95, 75, 65, 123, 97, 85]     |80.5  |15 |AMORPHOUS   |AMORPHOUS   |Plague                  |5|246|
+-4 |Sember-S     |FIRE    |DARK    |FLASH_FIRE        |SUPER_LUCK        |FLAME_BODY        |[30, 20, 40, 83, 50, 83]      |19.4  |195|FIELD       |HUMAN$LIKE  |Fuse                    |0|51 |
+-5 |Kaboon-S     |FIGHTING|DARK    |GUTS              |SUPER_LUCK        |FLAME_BODY        |[67, 88, 70, 40, 72, 63]      |78.5  |100|FIELD       |HUMAN$LIKE  |Fuse                    |0|120|
+-6 |Detonape-S   |FIGHTING|DARK    |GUTS              |SUPER_LUCK        |FLAME_BODY        |[115, 115, 75, 46, 90, 75]    |205.3 |50 |FIELD       |HUMAN$LIKE  |Fuse                    |0|223|
+-7 |Ekans-S      |FLYING  |GHOST   |SHED_SKIN         |LIGHTNING_ROD     |PRESSURE          |[35, 40, 54, 65, 64, 30]      |3.9   |255|FLYING      |DRAGON      |Shed Skin               |0|58 |
+-8 |Arbok-S      |FLYING  |GHOST   |SHED_SKIN         |LIGHTNING_ROD     |PRESSURE          |[80, 40, 90, 115, 90, 75]     |17.5  |90 |FLYING      |DRAGON      |Shed Skin               |0|157|
 244|Blohadel     |FIRE    |WATER   |GLASS_GUARD       |GLASS_GUARD       |GLASS_GUARD       |[140, 25, 150, 77, 150, 58]   |9500.4|3  |UNDISCOVERED|UNDISCOVERED|                        |5|310|
 240|Perilyte     |ROCK    |MAGIC   |TYPE_MASTER       |TYPE_MASTER       |TYPE_MASTER       |[70, 125, 60, 125, 75, 145]   |820.6 |3  |UNDISCOVERED|UNDISCOVERED|                        |5|320|
 241|Faulette     |DARK    |MAGIC   |JACKPOT           |JACKPOT           |JACKPOT           |[80, 75, 85, 155, 85, 120]    |251.9 |3  |UNDISCOVERED|UNDISCOVERED|                        |5|305|
